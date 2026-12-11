@@ -60,3 +60,24 @@ body { background: radial-gradient(circle at 10% 0%, #ede9fe 0, transparent 40%)
 .x-jump button { width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--grad); color: #fff; font-size: 16px; cursor: pointer; box-shadow: 0 6px 16px rgba(46,16,101,.3); }
 @media (min-width: 600px) { .x-jump { bottom: 24px; } }
 html { scroll-behavior: smooth; }
+/* Services grid like banner */
+.x-svc { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+.x-svc__card { color: #fff; border-radius: 20px; padding: 18px; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 8px 24px rgba(30,27,75,.18); }
+.x-svc__card h3 { color: #fff; margin: 0; }
+.x-svc__card ul { margin: 0; padding-left: 18px; flex: 1; }
+.x-svc__card li { margin: 3px 0; }
+.x-svc__card .btn { align-self: flex-start; background: #fff !important; color: #1e1b4b !important; box-shadow: none; }
+.x-svc__ico { font-size: 30px; }
+.x-svc--id { background: linear-gradient(135deg,#1d4ed8,#3b82f6); }
+.x-svc--cert { background: linear-gradient(135deg,#ea580c,#f59e0b); }
+.x-svc--stu { background: linear-gradient(135deg,#15803d,#22c55e); }
+.x-svc--bank { background: linear-gradient(135deg,#ca8a04,#eab308); }
+.x-svc--tech { background: linear-gradient(135deg,#7e22ce,#a855f7); }
+.x-svc--job { background: linear-gradient(135deg,#b91c1c,#ef4444); }
+.x-trust { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 18px; font-weight: 600; }
+.x-trust span { background: #fff; border: 1px solid var(--stroke-primary); padding: 8px 14px; border-radius: 999px; }
+.x-contact { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+/* Language switcher */
+.x-lang { display: flex; gap: 2px; background: rgba(255,255,255,.18); border-radius: 999px; padding: 3px; flex-shrink: 0; }
+.x-lang button { border: 0; background: transparent; color: #fff; padding: 6px 10px; border-radius: 999px; font-size: 13px; cursor: pointer; }
+.x-lang button[aria-pressed="true"] { background: #fff; color: #6d28d9; font-weight: 600; }
