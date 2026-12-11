@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>BOSC – Baski Online Service Center, Tech &amp; Education</title>
+    <title>BOSC – Baski Online Service Center</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -13,6 +13,13 @@
     <link rel="stylesheet" href="hark.css" />
     <link rel="stylesheet" href="hark-hero.css" />
     <link rel="stylesheet" href="theme.css" />
+    <link rel="manifest" href="manifest.json" />
+    <link rel="icon" href="icon-192.png" />
+    <link rel="apple-touch-icon" href="icon-192.png" />
+    <meta name="description" content="Baski Online Service Center (BOSC): Aadhaar, PAN, certificates, scholarship, banking, recharge, job forms aur free photo/document tools. Call 9110977117." />
+    <meta property="og:title" content="BOSC – Baski Online Service Center" />
+    <meta property="og:description" content="Sarkari forms, ID cards, digital services aur free tools, sab ek jagah." />
+    <meta property="og:image" content="https://bosctech.pages.dev/bosc-hero.jpg" />
     <meta name="theme-color" content="#6d28d9" />
     <style>
       .x-search { display: grid; gap: 8px; }
@@ -383,7 +390,7 @@
 </section>
       </main>
       <footer class="foot">
-        <p>© 2026 BaskionlineServiceCenter Tech &amp; Education (BOSC)</p>
+        <p>© 2026 Baski Online Service Center (BOSC) · 9110977117</p>
         <nav aria-label="Back to sections" data-auto></nav>
       </footer>
       <div class="x-tabspace" aria-hidden="true"></div>
@@ -1419,5 +1426,6 @@ Online form = ₹50 se</textarea></div>
 window.BOSC_set=set;document.querySelectorAll("[data-lang]").forEach(function(b){b.onclick=function(){set(+b.getAttribute("data-lang"))};});var l=1;try{var x=localStorage.getItem("bosc-lang");if(x!==null)l=+x}catch(e){}set(l);})();
 </script>
 <script src="admin.js" defer></script>
+<script>if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("/sw.js")});</script>
 </body>
 </html>
