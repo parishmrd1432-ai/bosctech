@@ -362,10 +362,10 @@
           </form>
           <aside class="callout" id="enq-done" aria-label="Enquiry taiyaar" hidden tabindex="-1">
             <p class="callout__head"><span class="chip chip--solid">Taiyaar</span> Aapki enquiry</p>
-            <p class="callout__lead"><strong>Enquiry taiyaar hai.</strong> Text copy karke humein bhejein ya center par dikhayein.</p>
+            <p class="callout__lead"><strong>Enquiry taiyaar hai.</strong> WhatsApp par bhejein, ya copy karke center par dikhayein.</p>
             <p class="x-result" id="enq-text"></p>
-            <button class="btn x-copy" type="button" id="enq-copy">Copy</button>
-            <p class="fineprint">WhatsApp number jald jodenge.</p>
+            <div class="x-contact"><a class="btn" id="enq-wa" href="https://wa.me/919110977117" target="_blank" rel="noopener">💬 WhatsApp par bhejein</a><button class="btn x-copy" type="button" id="enq-copy">Copy</button></div>
+            <p class="fineprint">WhatsApp: 9110977117</p>
           </aside>
         </section>
 
@@ -762,6 +762,7 @@ Online form = ₹50 se</textarea></div>
             (msg ? "\nMessage: " + msg : "");
           done.hidden = false;
           document.getElementById("enq-copy").textContent = "Copy";
+          document.getElementById("enq-wa").href = "https://wa.me/919110977117?text=" + encodeURIComponent(out.textContent);
           done.focus();
           done.scrollIntoView({ block: "center" });
         });
