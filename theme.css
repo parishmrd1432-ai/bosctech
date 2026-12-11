@@ -81,3 +81,13 @@ html { scroll-behavior: smooth; }
 .x-lang { display: flex; gap: 2px; background: rgba(255,255,255,.18); border-radius: 999px; padding: 3px; flex-shrink: 0; }
 .x-lang button { border: 0; background: transparent; color: #fff; padding: 6px 10px; border-radius: 999px; font-size: 13px; cursor: pointer; }
 .x-lang button[aria-pressed="true"] { background: #fff; color: #6d28d9; font-weight: 600; }
+/* Admin */
+.x-admin-link { display: inline-block; margin-top: 8px; font-size: 12px; opacity: .5; color: inherit; }
+.x-admin-bar { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding: 8px 14px; background: #111827; color: #fff; font-size: 13px; }
+.x-admin-bar span { opacity: .7; flex: 1; }
+.x-admin-bar button { border: 0; border-radius: 8px; padding: 7px 12px; cursor: pointer; font-weight: 600; }
+#ad-save { background: #22c55e; color: #fff; }
+.x-admin .x-top { top: 44px; }
+.x-admin [contenteditable="true"] { outline: 1px dashed rgba(124,58,237,.6); outline-offset: 2px; cursor: text; }
+.x-del { margin-left: 8px; border: 0; background: rgba(0,0,0,.35); color: #fff; border-radius: 50%; width: 22px; height: 22px; cursor: pointer; font-size: 11px; }
+.x-add { margin-top: 6px; border: 1px dashed #fff; background: transparent; color: #fff; border-radius: 10px; padding: 6px 10px; cursor: pointer; }
