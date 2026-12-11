@@ -135,10 +135,15 @@
   </head>
   <body>
     <div class="page" id="top">
-      <header class="nav glass" data-auto></header>
+      <header class="x-top" id="x-top">
+        <a class="x-brand" href="#home"><span class="x-logo">B</span><span><b>BOSC</b><small>Online Service Center</small></span></a>
+        <nav class="x-menu" aria-label="Main menu">
+          <a href="#home">Home</a><a href="#tools">Tools</a><a href="#services">Services</a><a href="#enquiry">Enquiry</a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
+        </nav>
+      </header>
       <main class="main">
         <section class="hero" id="home">
-          <img class="hero__img" src="bosc-hero.jpg" alt="BOSC ka service counter aur computer training room" />
+          <img class="hero__img" src="bosc-hero.jpg" alt="BOSC ka service counter" />
           <div class="hero__copy">
             <p class="hero__eyebrow">BOSC – Baski Online Service Center · Tech &amp; Education</p>
             <h1>BOSC Smart Tools</h1>
@@ -151,7 +156,7 @@
           </div>
           <aside class="callout" aria-label="Agla kadam">
             <p class="callout__head">Center ka kaam chahiye?</p>
-            <p class="callout__lead"><strong>Sarkari service ya course ke liye Enquiry bhejein.</strong> Form bharein, hum sampark karenge.</p>
+            <p class="callout__lead"><strong>Sarkari service ke liye Enquiry bhejein.</strong> Form bharein, hum sampark karenge.</p>
             <a class="btn" href="#enquiry">Enquiry bhejein</a>
           </aside>
         </section>
@@ -159,7 +164,6 @@
         <section class="stats" aria-label="BOSC ek nazar mein">
           <div class="stat"><span class="stat__fig">20</span><span class="stat__label">Free tools</span></div>
           <div class="stat"><span class="stat__fig">26</span><span class="stat__label">Online services</span></div>
-          <div class="stat"><span class="stat__fig">8</span><span class="stat__label">Computer courses</span></div>
           <div class="stat"><span class="stat__fig">₹0</span><span class="stat__label">Tools ki fees</span></div>
         </section>
 
@@ -207,7 +211,7 @@
 
         <section class="section" id="search" aria-label="Search">
           <div class="x-search">
-            <label for="q">Service ya course dhoondhein</label>
+            <label for="q">Service dhoondhein</label>
             <input class="x-input" id="q" type="search" placeholder="Jaise: PAN, Aadhaar, Tally, Typing…" autocomplete="off" />
             <p class="x-count" id="q-count" aria-live="polite"></p>
           </div>
@@ -420,72 +424,7 @@
           <p class="x-empty" id="services-empty" hidden>Is naam se koi service nahi mili. Enquiry bhejein, hum batayenge.</p>
         </section>
 
-        <section class="section" id="courses" data-nav="Courses">
-          <div class="head">
-            <p class="head__eyebrow">Tech &amp; Education</p>
-            <h2>Computer courses, practical training ke saath.</h2>
-            <p class="head__sub">Course poora hone par certificate milega.</p>
-          </div>
-          <div class="cards" data-group>
-            <div data-item="Basic Computer / DCA">
-              <h3>Basic Computer / DCA</h3>
-              <p><span class="pill">3 mahine</span></p>
-              <details class="x-docs" open><summary>Kya seekhenge</summary>
-                <ul><li>Computer basics, Windows</li><li>MS Word, Excel, PowerPoint</li><li>Internet aur email</li></ul></details>
-              <div class="x-course-foot"><p class="fineprint">Fees ke liye enquiry karein</p><a class="btn" href="#enquiry" data-pick="Basic Computer / DCA">Enquiry</a></div>
-            </div>
-            <div data-item="ADCA">
-              <h3>ADCA</h3>
-              <p><span class="pill">6–12 mahine</span></p>
-              <details class="x-docs" open><summary>Kya seekhenge</summary>
-                <ul><li>Poora DCA</li><li>Tally, DTP</li><li>HTML basics</li></ul></details>
-              <div class="x-course-foot"><p class="fineprint">Fees ke liye enquiry karein</p><a class="btn" href="#enquiry" data-pick="ADCA">Enquiry</a></div>
-            </div>
-            <div data-item="Tally Prime with GST">
-              <h3>Tally Prime with GST</h3>
-              <p><span class="pill">3 mahine</span></p>
-              <details class="x-docs" open><summary>Kya seekhenge</summary>
-                <ul><li>Tally Prime mein accounting</li><li>GST entries aur billing</li></ul></details>
-              <div class="x-course-foot"><p class="fineprint">Fees ke liye enquiry karein</p><a class="btn" href="#enquiry" data-pick="Tally Prime with GST">Enquiry</a></div>
-            </div>
-            <div data-item="Typing Hindi &amp; English">
-              <h3>Typing Hindi &amp; English</h3>
-              <p><span class="pill">1–2 mahine</span></p>
-              <details class="x-docs" open><summary>Kya seekhenge</summary>
-                <ul><li>Hindi typing</li><li>English typing</li><li>Speed aur accuracy</li></ul></details>
-              <div class="x-course-foot"><p class="fineprint">Fees ke liye enquiry karein</p><a class="btn" href="#enquiry" data-pick="Typing Hindi &amp; English">Enquiry</a></div>
-            </div>
-            <div data-item="DTP – Photoshop, CorelDRAW, PageMaker">
-              <h3>DTP</h3>
-              <p><span class="pill">3 mahine</span></p>
-              <details class="x-docs" open><summary>Kya seekhenge</summary>
-                <ul><li>Photoshop</li><li>CorelDRAW</li><li>PageMaker</li></ul></details>
-              <div class="x-course-foot"><p class="fineprint">Fees ke liye enquiry karein</p><a class="btn" href="#enquiry" data-pick="DTP – Photoshop, CorelDRAW, PageMaker">Enquiry</a></div>
-            </div>
-            <div data-item="Basic Coding – HTML, CSS, JavaScript, Python intro">
-              <h3>Basic Coding</h3>
-              <p><span class="pill">3 mahine</span></p>
-              <details class="x-docs" open><summary>Kya seekhenge</summary>
-                <ul><li>HTML, CSS</li><li>JavaScript</li><li>Python intro</li></ul></details>
-              <div class="x-course-foot"><p class="fineprint">Fees ke liye enquiry karein</p><a class="btn" href="#enquiry" data-pick="Basic Coding – HTML, CSS, JavaScript, Python intro">Enquiry</a></div>
-            </div>
-            <div data-item="Spoken English &amp; Personality Development">
-              <h3>Spoken English &amp; Personality Development</h3>
-              <p><span class="pill">3 mahine</span></p>
-              <details class="x-docs" open><summary>Kya seekhenge</summary>
-                <ul><li>Roz ki English bolna</li><li>Confidence aur interview tayari</li></ul></details>
-              <div class="x-course-foot"><p class="fineprint">Fees ke liye enquiry karein</p><a class="btn" href="#enquiry" data-pick="Spoken English &amp; Personality Development">Enquiry</a></div>
-            </div>
-            <div data-item="Online Safety &amp; Digital Payments">
-              <h3>Online Safety &amp; Digital Payments</h3>
-              <p><span class="pill">1 mahina</span></p>
-              <details class="x-docs" open><summary>Kya seekhenge</summary>
-                <ul><li>UPI aur digital payment</li><li>Online fraud se bachav</li></ul></details>
-              <div class="x-course-foot"><p class="fineprint">Fees ke liye enquiry karein</p><a class="btn" href="#enquiry" data-pick="Online Safety &amp; Digital Payments">Enquiry</a></div>
-            </div>
-          </div>
-          <p class="x-empty" id="courses-empty" hidden>Is naam se koi course nahi mila.</p>
-        </section>
+        
 
         <section class="section" id="why" data-nav="Why BOSC">
           <div class="head"><h2>Kyun BOSC? Sab kaam ek jagah, bharose ke saath.</h2></div>
@@ -493,8 +432,6 @@
             <div><h3>Fast service</h3><p>Kaam jaldi aur sahi tarike se.</p></div>
             <div><h3>Trained staff</h3><p>Har form aur portal ki samajh rakhne wale log.</p></div>
             <div><h3>Sab kaam ek jagah</h3><p>Sarkari form se Xerox tak, alag-alag jagah jaane ki zarurat nahi.</p></div>
-            <div><h3>Practical training</h3><p>Students computer par khud karke seekhte hain.</p></div>
-            <div><h3>Certificate</h3><p>Course poora hone par certificate milta hai.</p></div>
           </div>
         </section>
 
@@ -503,7 +440,7 @@
           <div class="steps">
             <article class="step">
               <div class="step__intro"><p class="step__num">1</p></div>
-              <div><h3>Service / course chunein</h3><p>Upar search karein ya list mein dekhein.</p></div>
+              <div><h3>Service chunein</h3><p>Upar search karein ya list mein dekhein.</p></div>
             </article>
             <article class="step">
               <div class="step__intro"><p class="step__num">2</p></div>
@@ -537,7 +474,7 @@
               <p class="x-error" id="e-mobile"></p>
             </div>
             <div class="x-field">
-              <label for="f-item">Service ya Course</label>
+              <label for="f-item">Service</label>
               <select class="x-input" id="f-item" name="item" required>
                 <option value="">Chunein…</option>
               </select>
@@ -564,7 +501,6 @@
             <details class="x-faq"><summary>Kitna time lagta hai?</summary><p>Service ke hisaab se: same day se 7–15 din.</p></details>
             <details class="x-faq"><summary>Documents original laane hain?</summary><p>Original + photocopy dono laayein.</p></details>
             <details class="x-faq"><summary>Online payment hota hai?</summary><p>Haan, UPI aur cash dono.</p></details>
-            <details class="x-faq"><summary>Course ka certificate milega?</summary><p>Haan, course poora hone par.</p></details>
             <details class="x-faq"><summary>Kya ghar baithe enquiry ho sakti hai?</summary><p>Haan, <a class="link" href="#enquiry">enquiry form</a> bharein.</p></details>
           </div>
         </section>
@@ -881,6 +817,10 @@ Online form = ₹50 se</textarea></div>
       </div>
     </div>
     <div class="x-doc-print" id="x-print" aria-hidden="true"></div>
+    <div class="x-jump" aria-label="Jump">
+      <button type="button" id="go-top" aria-label="Home (upar jaayein)">▲</button>
+      <button type="button" id="go-end" aria-label="End (neeche jaayein)">▼</button>
+    </div>
     <nav class="x-tabbar" aria-label="App menu">
       <a href="#home">Home</a>
       <a href="#tools">Tools</a>
@@ -891,11 +831,10 @@ Online form = ₹50 se</textarea></div>
     <script>
       (function () {
         var services = document.getElementById("services");
-        var courses = document.getElementById("courses");
         var select = document.getElementById("f-item");
 
         // Dropdown from every service and course card
-        [["Online Services", services], ["Computer Courses", courses]].forEach(function (g) {
+        [["Online Services", services]].forEach(function (g) {
           var og = document.createElement("optgroup");
           og.label = g[0];
           g[1].querySelectorAll("[data-item]").forEach(function (el) {
@@ -924,7 +863,6 @@ Online form = ₹50 se</textarea></div>
             g.hidden = !g.querySelector("[data-item]:not([hidden])");
           });
           document.getElementById("services-empty").hidden = !!services.querySelector("[data-item]:not([hidden])");
-          document.getElementById("courses-empty").hidden = !!courses.querySelector("[data-item]:not([hidden])");
           count.textContent = term ? shown + " result mile" : "";
         }
         q.addEventListener("input", filter);
@@ -947,12 +885,12 @@ Online form = ₹50 se</textarea></div>
           var msg = document.getElementById("f-msg").value.trim();
           var ok = err("e-name", name ? "" : "Apna naam likhein.");
           ok = err("e-mobile", /^[6-9]\d{9}$/.test(mobile) ? "" : "Sahi 10-digit mobile number likhein.") && ok;
-          ok = err("e-item", item ? "" : "Service ya course chunein.") && ok;
+          ok = err("e-item", item ? "" : "Service chunein.") && ok;
           if (!ok) { form.querySelector(".x-error:not(:empty)").previousElementSibling.focus(); return; }
           out.textContent =
             "Namaste BOSC,\nMujhe enquiry karni hai.\n\nNaam: " + name +
             "\nMobile: " + mobile +
-            "\nService/Course: " + item +
+            "\nService: " + item +
             (msg ? "\nMessage: " + msg : "");
           done.hidden = false;
           document.getElementById("enq-copy").textContent = "Copy";
@@ -975,6 +913,8 @@ Online form = ₹50 se</textarea></div>
           }
         });
 
+        document.getElementById("go-top").onclick = function () { window.scrollTo({ top: 0, behavior: "smooth" }); };
+        document.getElementById("go-end").onclick = function () { window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "smooth" }); };
         // Bottom tab bar: highlight current section
         var tabs = document.querySelectorAll(".x-tabbar a");
         var ids = ["home", "tools", "search", "services", "courses", "why", "enquiry"];
