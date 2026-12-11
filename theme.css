@@ -1,0 +1,46 @@
+/* BOSC colourful app theme */
+:root {
+  color-scheme: light;
+  --brand: #6d28d9; --brand-2: #2563eb; --accent: #f97316; --pink: #ec4899; --teal: #0d9488; --amber: #f59e0b; --green: #16a34a;
+  --grad: linear-gradient(135deg, #7c3aed 0%, #2563eb 55%, #06b6d4 100%);
+  --fill-primary: #6d28d9;
+  --text-primary-on: #ffffff;
+  --fill-primary-on: #f7f5ff;
+  --fill-tertiary: #ede9fe;
+  --text-primary: #1e1b4b;
+  --text-secondary: #5b5880;
+  --stroke-primary: #6d28d92e;
+  --stroke-secondary: #6d28d914;
+  --mat-inverse: rgba(109, 40, 217, 0.92);
+  --hero-surface: #2e1065;
+  --hark-shadow: 0 10px 30px rgba(76, 29, 149, 0.18);
+}
+body { background: radial-gradient(circle at 10% 0%, #ede9fe 0, transparent 40%), radial-gradient(circle at 95% 20%, #dbeafe 0, transparent 35%), #f7f5ff; }
+.nav.glass, header.nav { background: var(--grad) !important; color: #fff !important; }
+.nav.glass a, header.nav a, header.nav * { color: #fff !important; }
+.btn { background: var(--grad) !important; color: #fff !important; border: 0 !important; box-shadow: 0 6px 16px rgba(37, 99, 235, 0.25); }
+.x-filter[aria-pressed="true"] { background: var(--grad) !important; border-color: transparent !important; color: #fff !important; }
+.x-tools > div { background: #fff !important; border-radius: 20px !important; border: 1px solid var(--stroke-secondary) !important; box-shadow: 0 6px 20px rgba(76, 29, 149, 0.08); position: relative; overflow: hidden; }
+.x-tools > div::before { content: ""; display: block; width: 46px; height: 46px; border-radius: 14px; font-size: 24px; line-height: 46px; text-align: center; color: #fff; margin-bottom: 4px; }
+.x-tools > div[data-cat="photo"]::before { content: "📷"; background: linear-gradient(135deg, #ec4899, #f97316); }
+.x-tools > div[data-cat="doc"]::before { content: "📄"; background: linear-gradient(135deg, #0d9488, #22c55e); }
+.x-tools > div[data-cat="calc"]::before { content: "🧮"; background: linear-gradient(135deg, #f59e0b, #ef4444); }
+.x-tools > div[data-cat="util"]::before { content: "💬"; background: linear-gradient(135deg, #16a34a, #84cc16); }
+.x-tools > div[data-cat="photo"] .x-cat { color: #db2777 !important; font-weight: 600; }
+.x-tools > div[data-cat="doc"] .x-cat { color: #0f766e !important; font-weight: 600; }
+.x-tools > div[data-cat="calc"] .x-cat { color: #d97706 !important; font-weight: 600; }
+.x-tools > div[data-cat="util"] .x-cat { color: #15803d !important; font-weight: 600; }
+.x-tools > div[data-cat="photo"] .btn { background: linear-gradient(135deg, #ec4899, #f97316) !important; }
+.x-tools > div[data-cat="doc"] .btn { background: linear-gradient(135deg, #0d9488, #22c55e) !important; }
+.x-tools > div[data-cat="calc"] .btn { background: linear-gradient(135deg, #f59e0b, #ef4444) !important; }
+.x-tools > div[data-cat="util"] .btn { background: linear-gradient(135deg, #16a34a, #84cc16) !important; }
+.x-panel__bar { background: var(--grad) !important; color: #fff; }
+.x-panel__bar h2 { color: #fff; }
+.x-out { background: #ede9fe !important; }
+.x-input:focus-visible { outline-color: #7c3aed !important; }
+.stat__fig, .step__num { color: #6d28d9 !important; }
+.head__eyebrow { color: #ea580c !important; font-weight: 600; }
+.x-tabbar { background: var(--grad) !important; }
+.x-tabbar a { color: #fff !important; }
+.x-tabbar a[aria-current="true"] { background: #fff !important; color: #6d28d9 !important; }
+.badge, .hark-mark { display: none !important; }
