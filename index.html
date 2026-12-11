@@ -1,0 +1,1616 @@
+<!doctype html>
+<html lang="hi-Latn">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>BOSC – Baski Online Service Center, Tech &amp; Education</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&display=swap"
+    />
+    <link rel="stylesheet" href="hark.css" />
+    <link rel="stylesheet" href="hark-hero.css" />
+    <style>
+      .x-search { display: grid; gap: 8px; }
+      .x-search label, .x-field label { font: var(--type-label); color: var(--text-secondary); }
+      .x-input {
+        width: 100%;
+        min-height: var(--tap);
+        padding: 10px 14px;
+        border: 1px solid var(--stroke-primary);
+        border-radius: var(--r-s);
+        background: var(--fill-primary-on);
+        color: var(--text-primary);
+        font: var(--type-body);
+        font-size: 16px;
+      }
+      .x-input:focus-visible { outline: 2px solid var(--fill-primary); outline-offset: 1px; }
+      textarea.x-input { min-height: 96px; resize: vertical; }
+      .x-count { font: var(--type-caption); color: var(--text-secondary); }
+      .x-group { display: grid; gap: 12px; }
+      .x-group + .x-group { margin-top: 20px; }
+      .x-group__title { font: var(--type-label); color: var(--text-secondary); }
+      .x-card-line { color: var(--text-secondary); margin-bottom: 10px; }
+      .x-docs { border-top: 1px solid var(--stroke-secondary); padding-top: 8px; }
+      .x-docs summary, .x-faq summary {
+        display: flex; align-items: center; justify-content: space-between; gap: 12px;
+        min-height: var(--tap); cursor: pointer; list-style: none; font: var(--type-label);
+      }
+      .x-docs summary::-webkit-details-marker, .x-faq summary::-webkit-details-marker { display: none; }
+      .x-docs summary::after, .x-faq summary::after { content: "+"; font: var(--type-heading); color: var(--text-secondary); line-height: 1; }
+      .x-docs[open] summary::after, .x-faq[open] summary::after { content: "\2212"; }
+      .cards .x-docs ul li { padding: 6px 0; font: var(--type-small); }
+      .x-course-foot { display: grid; gap: 10px; margin-top: 14px; }
+      .x-form { display: grid; gap: 14px; max-width: 560px; }
+      .x-field { display: grid; gap: 6px; }
+      .x-error { font: var(--type-caption); color: var(--fill-system-red); min-height: 1em; }
+      .x-form button.btn, .x-copy { cursor: pointer; justify-self: start; }
+      .x-result { white-space: pre-wrap; font: var(--type-small); padding: 12px 14px; border-radius: var(--r-s); background: var(--fill-tertiary); color: var(--text-primary); }
+      .x-faqs { display: grid; max-width: 760px; }
+      .x-faq { border-bottom: 1px solid var(--stroke-secondary); padding: 6px 0; }
+      .x-faq summary { font: var(--type-body-strong); }
+      .x-faq p { padding: 0 0 12px; color: var(--text-secondary); }
+      .x-empty { color: var(--text-secondary); }
+      /* Tools: filter chips, cards, full-screen panel */
+      .x-filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 18px; }
+      .x-filter {
+        min-height: var(--tap); padding: 0 16px; border-radius: var(--r-pill); cursor: pointer;
+        border: 1px solid var(--stroke-primary); background: var(--fill-primary-on); color: var(--text-primary); font: var(--type-label);
+      }
+      .x-filter[aria-pressed="true"] { background: var(--fill-primary); color: var(--text-primary-on); border-color: var(--fill-primary); }
+      .x-tools > div { display: flex; flex-direction: column; gap: 8px; }
+      .x-tools > div h3 { margin-bottom: 0; }
+      .x-tools .x-cat { font: var(--type-caption); color: var(--text-secondary); }
+      .x-tools > div p:not(.x-cat) { color: var(--text-secondary); flex: 1; }
+      .x-tools button.btn { cursor: pointer; align-self: flex-start; }
+      .x-panel { position: fixed; inset: 0; z-index: 60; background: var(--fill-primary-on); overflow-y: auto; overscroll-behavior: contain; }
+      .x-panel__bar {
+        position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 12px;
+        padding: 8px var(--gutter); background: var(--mat-agent); -webkit-backdrop-filter: var(--hark-blur); backdrop-filter: var(--hark-blur);
+        border-bottom: 1px solid var(--stroke-secondary);
+      }
+      .x-panel__bar h2 { font: var(--type-heading); margin: 0; }
+      .x-panel__bar button { cursor: pointer; }
+      .x-panel__body { max-width: 720px; margin: 0 auto; padding: 24px var(--gutter) 120px; }
+      .x-tool { display: grid; gap: 14px; }
+      .x-tool > p.x-hint { color: var(--text-secondary); }
+      .x-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; }
+      .x-tool button.btn { cursor: pointer; justify-self: start; }
+      .x-check { display: flex; align-items: center; gap: 10px; min-height: var(--tap); font: var(--type-small); }
+      .x-check input { width: 20px; height: 20px; }
+      .x-out { display: grid; gap: 10px; padding: 16px; border-radius: var(--r-m); background: var(--fill-tertiary); }
+      .x-out:empty { display: none; }
+      .x-out img, .x-out canvas { max-width: 100%; height: auto; justify-self: start; border-radius: var(--r-s); border: 1px solid var(--stroke-primary); background: white; }
+      .x-big { font: var(--type-figure); }
+      .x-kv { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; font: var(--type-small); }
+      .x-kv dt { color: var(--text-secondary); }
+      .x-kv dd { margin: 0; font: var(--type-body-strong); text-align: right; }
+      .x-items { display: grid; gap: 10px; }
+      .x-item { display: grid; grid-template-columns: 2fr 1fr 0.7fr 1fr 0.8fr auto; gap: 6px; align-items: end; }
+      .x-item button { min-height: var(--tap); cursor: pointer; }
+      @media (max-width: 599px) { .x-item { grid-template-columns: 1fr 1fr 1fr; } }
+      .x-tool .links { display: flex; flex-wrap: wrap; gap: 8px; }
+      .x-panel[hidden], .x-panel [hidden] { display: none !important; }
+      .x-doc-print { display: none; }
+      @media print {
+        body > *:not(.x-doc-print) { display: none !important; }
+        body { background: white; }
+        .x-doc-print { display: block !important; color: black; background: white; font: 12pt/1.45 var(--sans); }
+        .x-doc-print h1 { font-size: 20pt; margin: 0 0 4pt; }
+        .x-doc-print h2 { font-size: 13pt; margin: 14pt 0 4pt; border-bottom: 1px solid black; padding-bottom: 2pt; }
+        .x-doc-print table { width: 100%; border-collapse: collapse; margin: 8pt 0; }
+        .x-doc-print th, .x-doc-print td { border: 1px solid black; padding: 4pt 6pt; text-align: left; vertical-align: top; }
+        .x-doc-print .r { text-align: right; }
+        .x-doc-print .c { text-align: center; }
+        .x-doc-print .top { display: flex; justify-content: space-between; gap: 16pt; align-items: flex-start; }
+        .x-doc-print .photo { width: 32mm; height: 40mm; object-fit: cover; border: 1px solid black; }
+        .x-doc-print .sheet { width: 100%; }
+        .x-doc-print .rate td { font-size: 16pt; }
+        .x-doc-print p { margin: 0 0 8pt; white-space: pre-wrap; }
+        @page { margin: 12mm; }
+      }
+      .x-tabbar, .x-tabspace { display: none; }
+      .main [hidden] { display: none !important; }
+      @media (max-width: 599px) {
+        .x-tabspace { display: block; height: 72px; }
+        .x-tabbar {
+          display: flex; position: fixed; z-index: 30;
+          left: 12px; right: 12px; bottom: calc(env(safe-area-inset-bottom, 0px) + 12px);
+          padding: 5px; gap: 4px; border-radius: var(--r-pill);
+          background: var(--fill-primary);
+          border: 1px solid var(--stroke-primary-on); box-shadow: var(--hark-shadow);
+        }
+        .x-tabbar a {
+          flex: 1; display: flex; align-items: center; justify-content: center;
+          min-height: var(--tap); border-radius: var(--r-pill);
+          font: var(--type-label); color: var(--text-primary-on); text-decoration: none;
+        }
+        .x-tabbar a[aria-current="true"] { background: var(--fill-primary-on); color: var(--text-primary); }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page" id="top">
+      <header class="nav glass" data-auto></header>
+      <main class="main">
+        <section class="hero" id="home">
+          <img class="hero__img" src="bosc-hero.jpg" alt="BOSC ka service counter aur computer training room" />
+          <div class="hero__copy">
+            <p class="hero__eyebrow">BOSC – Baski Online Service Center · Tech &amp; Education</p>
+            <h1>BOSC Smart Tools</h1>
+            <p class="hero__sub">CSC ke roz ke kaam ke free tools: photo resize, passport photo, resume, biodata, GST bill aur calculators. Sab aapke phone mein chalta hai, koi upload nahi.</p>
+            <div class="links">
+              <a class="btn" href="#tools">Tools kholein</a>
+              <a class="btn" href="#services">Services dekhein</a>
+              <a class="btn" href="#enquiry">Enquiry bhejein</a>
+            </div>
+          </div>
+          <aside class="callout" aria-label="Agla kadam">
+            <p class="callout__head">Center ka kaam chahiye?</p>
+            <p class="callout__lead"><strong>Sarkari service ya course ke liye Enquiry bhejein.</strong> Form bharein, hum sampark karenge.</p>
+            <a class="btn" href="#enquiry">Enquiry bhejein</a>
+          </aside>
+        </section>
+
+        <section class="stats" aria-label="BOSC ek nazar mein">
+          <div class="stat"><span class="stat__fig">20</span><span class="stat__label">Free tools</span></div>
+          <div class="stat"><span class="stat__fig">26</span><span class="stat__label">Online services</span></div>
+          <div class="stat"><span class="stat__fig">8</span><span class="stat__label">Computer courses</span></div>
+          <div class="stat"><span class="stat__fig">₹0</span><span class="stat__label">Tools ki fees</span></div>
+        </section>
+
+        <section class="section" id="tools" data-nav="Tools">
+          <div class="head">
+            <p class="head__eyebrow">Smart Tools</p>
+            <h2>20 tools, seedha browser mein. Card dabayein, tool khulega.</h2>
+            <p class="head__sub">Photo aur data aapke phone se bahar nahi jaata.</p>
+          </div>
+          <div class="x-search">
+            <label for="tq">Tool dhoondhein</label>
+            <input class="x-input" id="tq" type="search" placeholder="Jaise: KB, passport, resume, EMI…" autocomplete="off" />
+          </div>
+          <div class="x-filters" role="group" aria-label="Category">
+            <button class="x-filter" type="button" data-cat="all" aria-pressed="true">All</button>
+            <button class="x-filter" type="button" data-cat="photo" aria-pressed="false">Photo Tools</button>
+            <button class="x-filter" type="button" data-cat="doc" aria-pressed="false">Document Makers</button>
+            <button class="x-filter" type="button" data-cat="calc" aria-pressed="false">Calculators</button>
+            <button class="x-filter" type="button" data-cat="util" aria-pressed="false">Utilities</button>
+          </div>
+          <div class="cards x-tools" id="tool-grid">
+            <div data-tool="resize" data-cat="photo"><p class="x-cat">Photo Tools</p><h3>Image Resizer to KB</h3><p>Photo ko 20 KB, 50 KB jaisi exact size mein laayein.</p><button class="btn" type="button">Kholein</button></div>
+            <div data-tool="passport" data-cat="photo"><p class="x-cat">Photo Tools</p><h3>Passport Photo Sheet</h3><p>Ek photo se A4 par 6 se 30 passport photo.</p><button class="btn" type="button">Kholein</button></div>
+            <div data-tool="joiner" data-cat="photo"><p class="x-cat">Photo Tools</p><h3>Photo + Signature Joiner</h3><p>Photo aur sign ek image mein, forms ke liye.</p><button class="btn" type="button">Kholein</button></div>
+            <div data-tool="compress" data-cat="photo"><p class="x-cat">Photo Tools</p><h3>Image Compressor</h3><p>Quality chunkar photo ka size kam karein.</p><button class="btn" type="button">Kholein</button></div>
+            <div data-tool="convert" data-cat="photo"><p class="x-cat">Photo Tools</p><h3>Image Converter</h3><p>JPG, PNG aur WEBP ke beech badlein.</p><button class="btn" type="button">Kholein</button></div>
+            <div data-tool="crop" data-cat="photo"><p class="x-cat">Photo Tools</p><h3>Image Cropper</h3><p>Passport, square ya apne size mein crop.</p><button class="btn" type="button">Kholein</button></div>
+            <div data-tool="namedate" data-cat="photo"><p class="x-cat">Photo Tools</p><h3>Name &amp; Date on Photo</h3><p>SSC jaise forms ke liye photo ke neeche naam aur date.</p><button class="btn" type="button">Kholein</button></div>
+            <div data-tool="sign" data-cat="photo"><p class="x-cat">Photo Tools</p><h3>Signature / Thumb Resizer</h3><p>Sign ya angootha form ke pixel aur KB mein.</p><button class="btn" type="button">Kholein</button></div>
+            <div data-tool="resume" data-cat="doc"><p class="x-cat">Document Makers</p><h3>Resume / CV Maker</h3><p>Details bharein, saaf resume print ya PDF karein.</p><button class="btn" type="button">Kholein</button></div>
+            <div data-tool="biodata" data-cat="doc"><p class="x-cat">Document Makers</p><h3>Marriage Biodata Maker</h3><p>Photo ke saath shaadi ka biodata, print ke liye.</p><button class="btn" type="button">Kholein</button></div>
+            <div data-tool="invoice" data-cat="doc"><p class="x-cat">Document Makers</p><h3>GST Invoice</h3><p>CGST/SGST ya IGST ke saath tax invoice.</p><button class="btn" type="button">Kholein</button></div>
+            <div data-tool="bank" data-cat="doc"><p class="x-cat">Document Makers</p><h3>Bank Application</h3><p>ATM, KYC, mobile badalna, statement ki arzi.</p><button class="btn" type="button">Kholein</button></div>
+            <div data-tool="affidavit" data-cat="doc"><p class="x-cat">Document Makers</p><h3>Affidavit / Self-declaration</h3><p>Naam, janm tithi, aay ya niwas ka shapath patra.</p><button class="btn" type="button">Kholein</button></div>
+            <div data-tool="rates" data-cat="doc"><p class="x-cat">Document Makers</p><h3>Rate List</h3><p>Dukaan ki rate list, bade akshar mein print.</p><button class="btn" type="button">Kholein</button></div>
+            <div data-tool="age" data-cat="calc"><p class="x-cat">Calculators</p><h3>Age Calculator</h3><p>Kisi bhi tareekh par umar saal, mahine, din mein.</p><button class="btn" type="button">Kholein</button></div>
+            <div data-tool="emi" data-cat="calc"><p class="x-cat">Calculators</p><h3>EMI Calculator</h3><p>Loan ki mahine ki kist aur kul byaaj.</p><button class="btn" type="button">Kholein</button></div>
+            <div data-tool="gst" data-cat="calc"><p class="x-cat">Calculators</p><h3>GST Calculator</h3><p>GST jodein ya nikaalein, CGST/SGST ke saath.</p><button class="btn" type="button">Kholein</button></div>
+            <div data-tool="percent" data-cat="calc"><p class="x-cat">Calculators</p><h3>Percentage / CGPA</h3><p>Marks se %, CGPA se % aur % se CGPA.</p><button class="btn" type="button">Kholein</button></div>
+            <div data-tool="datediff" data-cat="calc"><p class="x-cat">Calculators</p><h3>Date Difference</h3><p>Do tareekhon ke beech din, ya din jodkar tareekh.</p><button class="btn" type="button">Kholein</button></div>
+            <div data-tool="whatsapp" data-cat="util"><p class="x-cat">Utilities</p><h3>WhatsApp Direct Message</h3><p>Number save kiye bina WhatsApp message bhejein.</p><button class="btn" type="button">Kholein</button></div>
+          </div>
+          <p class="x-empty" id="tools-empty" hidden>Is naam se koi tool nahi mila.</p>
+        </section>
+
+        <section class="section" id="search" aria-label="Search">
+          <div class="x-search">
+            <label for="q">Service ya course dhoondhein</label>
+            <input class="x-input" id="q" type="search" placeholder="Jaise: PAN, Aadhaar, Tally, Typing…" autocomplete="off" />
+            <p class="x-count" id="q-count" aria-live="polite"></p>
+          </div>
+        </section>
+
+        <section class="section" id="services" data-nav="Services">
+          <div class="head">
+            <p class="head__eyebrow">Online Services</p>
+            <h2>Sarkari aur online kaam, documents ki list ke saath.</h2>
+            <p class="head__sub">Card kholkar dekhein kaun se documents laane hain.</p>
+          </div>
+
+          <div class="x-group" data-group>
+            <h3 class="x-group__title">Identity</h3>
+            <div class="cards">
+              <div data-item="Aadhaar update / print">
+                <h3>Aadhaar update / print</h3>
+                <p class="x-card-line">Naam, pata, mobile update aur Aadhaar print.</p>
+                <details class="x-docs"><summary>Documents chahiye</summary>
+                  <ul><li>Aadhaar card</li><li>Mobile number</li></ul></details>
+              </div>
+              <div data-item="PAN card new / correction">
+                <h3>PAN card new / correction</h3>
+                <p class="x-card-line">Naya PAN card ya galti sudhar.</p>
+                <details class="x-docs"><summary>Documents chahiye</summary>
+                  <ul><li>Aadhaar</li><li>Photo</li><li>Signature</li></ul></details>
+              </div>
+              <div data-item="Voter ID">
+                <h3>Voter ID</h3>
+                <p class="x-card-line">Naya voter card ya correction.</p>
+                <details class="x-docs"><summary>Documents chahiye</summary>
+                  <ul><li>Aadhaar</li><li>Photo</li><li>Address proof</li></ul></details>
+              </div>
+              <div data-item="Ration card apply / update">
+                <h3>Ration card apply / update</h3>
+                <p class="x-card-line">Naya ration card ya member jodna/hatana.</p>
+                <details class="x-docs"><summary>Documents chahiye</summary>
+                  <ul><li>Sabhi members ka Aadhaar</li><li>Bank passbook</li></ul></details>
+              </div>
+            </div>
+          </div>
+
+          <div class="x-group" data-group>
+            <h3 class="x-group__title">Certificates (Jharkhand e-District / JharSewa)</h3>
+            <div class="cards">
+              <div data-item="Income certificate">
+                <h3>Income certificate</h3>
+                <p class="x-card-line">Aay praman patra ke liye apply.</p>
+                <details class="x-docs"><summary>Documents chahiye</summary>
+                  <ul><li>Aadhaar</li><li>Photo</li><li>Ration card</li><li>Self-declaration</li></ul></details>
+              </div>
+              <div data-item="Caste certificate">
+                <h3>Caste certificate</h3>
+                <p class="x-card-line">Jati praman patra ke liye apply.</p>
+                <details class="x-docs"><summary>Documents chahiye</summary>
+                  <ul><li>Aadhaar</li><li>Photo</li><li>Ration card</li><li>Self-declaration</li></ul></details>
+              </div>
+              <div data-item="Residence / Domicile certificate">
+                <h3>Residence / Domicile</h3>
+                <p class="x-card-line">Awasiya / sthaniya praman patra.</p>
+                <details class="x-docs"><summary>Documents chahiye</summary>
+                  <ul><li>Aadhaar</li><li>Photo</li><li>Ration card</li><li>Self-declaration</li></ul></details>
+              </div>
+              <div data-item="Birth / Death certificate">
+                <h3>Birth / Death certificate</h3>
+                <p class="x-card-line">Janm ya mrityu praman patra apply.</p>
+                <details class="x-docs"><summary>Documents chahiye</summary>
+                  <ul><li>Aadhaar</li><li>Photo</li><li>Ration card</li><li>Self-declaration</li></ul></details>
+              </div>
+            </div>
+          </div>
+
+          <div class="x-group" data-group>
+            <h3 class="x-group__title">Banking &amp; Payments</h3>
+            <div class="cards">
+              <div data-item="Bill payment / recharge">
+                <h3>Bill payment / recharge</h3>
+                <p class="x-card-line">Bijli bill, mobile aur DTH recharge.</p>
+                <details class="x-docs"><summary>Documents chahiye</summary>
+                  <ul><li>Bill ya consumer number</li><li>Mobile / DTH number</li></ul></details>
+              </div>
+              <div data-item="Money transfer / AEPS cash withdrawal">
+                <h3>Money transfer / AEPS</h3>
+                <p class="x-card-line">Paisa bhejein ya Aadhaar se cash nikalein.</p>
+                <details class="x-docs"><summary>Documents chahiye</summary>
+                  <ul><li>Aadhaar</li><li>Aadhaar se linked bank account</li></ul></details>
+              </div>
+              <div data-item="Insurance &amp; PM schemes (PMJJBY, PMSBY, Ayushman card)">
+                <h3>Insurance &amp; PM schemes</h3>
+                <p class="x-card-line">PMJJBY, PMSBY aur Ayushman card.</p>
+                <details class="x-docs"><summary>Documents chahiye</summary>
+                  <ul><li>Aadhaar</li><li>Bank passbook</li></ul></details>
+              </div>
+            </div>
+          </div>
+
+          <div class="x-group" data-group>
+            <h3 class="x-group__title">Jobs &amp; Education forms</h3>
+            <div class="cards">
+              <div data-item="Govt job / exam online form">
+                <h3>Govt job / exam form</h3>
+                <p class="x-card-line">Sarkari naukri aur exam ke online form.</p>
+                <details class="x-docs"><summary>Documents chahiye</summary>
+                  <ul><li>Marksheets</li><li>Photo</li><li>Signature</li><li>Aadhaar</li><li>Caste / income certificate</li></ul></details>
+              </div>
+              <div data-item="Admission form">
+                <h3>Admission form</h3>
+                <p class="x-card-line">School, college aur university admission.</p>
+                <details class="x-docs"><summary>Documents chahiye</summary>
+                  <ul><li>Marksheets</li><li>Photo</li><li>Signature</li><li>Aadhaar</li><li>Caste / income certificate</li></ul></details>
+              </div>
+              <div data-item="Scholarship form">
+                <h3>Scholarship form</h3>
+                <p class="x-card-line">State aur central scholarship apply.</p>
+                <details class="x-docs"><summary>Documents chahiye</summary>
+                  <ul><li>Marksheets</li><li>Photo</li><li>Signature</li><li>Aadhaar</li><li>Caste / income certificate</li></ul></details>
+              </div>
+              <div data-item="Result &amp; admit card download">
+                <h3>Result &amp; admit card</h3>
+                <p class="x-card-line">Result aur admit card download + print.</p>
+                <details class="x-docs"><summary>Documents chahiye</summary>
+                  <ul><li>Roll / registration number</li><li>Janm tithi</li></ul></details>
+              </div>
+            </div>
+          </div>
+
+          <div class="x-group" data-group>
+            <h3 class="x-group__title">Travel &amp; Tickets</h3>
+            <div class="cards">
+              <div data-item="Train ticket">
+                <h3>Train ticket</h3>
+                <p class="x-card-line">Reservation aur tatkal booking.</p>
+                <details class="x-docs"><summary>Documents chahiye</summary>
+                  <ul><li>Yatriyon ka naam aur umar</li><li>ID proof (Aadhaar)</li></ul></details>
+              </div>
+              <div data-item="Bus ticket">
+                <h3>Bus ticket</h3>
+                <p class="x-card-line">Online bus booking.</p>
+                <details class="x-docs"><summary>Documents chahiye</summary>
+                  <ul><li>Yatriyon ka naam</li><li>Mobile number</li></ul></details>
+              </div>
+              <div data-item="Passport apply help">
+                <h3>Passport apply help</h3>
+                <p class="x-card-line">Online form aur appointment mein madad.</p>
+                <details class="x-docs"><summary>Documents chahiye</summary>
+                  <ul><li>Aadhaar</li><li>Janm tithi proof</li><li>Address proof</li></ul></details>
+              </div>
+            </div>
+          </div>
+
+          <div class="x-group" data-group>
+            <h3 class="x-group__title">Office services</h3>
+            <div class="cards">
+              <div data-item="Printout / photocopy / scanning / lamination">
+                <h3>Print, Xerox, scan, lamination</h3>
+                <p class="x-card-line">Printout, photocopy, scanning aur lamination.</p>
+                <details class="x-docs"><summary>Documents chahiye</summary>
+                  <ul><li>Apna document, pen drive ya mobile file</li></ul></details>
+              </div>
+              <div data-item="Passport photo">
+                <h3>Passport photo</h3>
+                <p class="x-card-line">Forms ke liye turant photo.</p>
+                <details class="x-docs"><summary>Documents chahiye</summary>
+                  <ul><li>Kuch nahi, bas aa jaayein</li></ul></details>
+              </div>
+              <div data-item="Typing (Hindi / English)">
+                <h3>Typing (Hindi / English)</h3>
+                <p class="x-card-line">Application, letter aur document typing.</p>
+                <details class="x-docs"><summary>Documents chahiye</summary>
+                  <ul><li>Likha hua matter ya draft</li></ul></details>
+              </div>
+              <div data-item="Resume / biodata making">
+                <h3>Resume / biodata</h3>
+                <p class="x-card-line">Naukri ke liye resume, shaadi ke liye biodata.</p>
+                <details class="x-docs"><summary>Documents chahiye</summary>
+                  <ul><li>Padhai aur kaam ki details</li><li>Photo</li></ul></details>
+              </div>
+            </div>
+          </div>
+
+          <div class="x-group" data-group>
+            <h3 class="x-group__title">Business</h3>
+            <div class="cards">
+              <div data-item="GST registration">
+                <h3>GST registration</h3>
+                <p class="x-card-line">Naya GST number.</p>
+                <details class="x-docs"><summary>Documents chahiye</summary>
+                  <ul><li>PAN</li><li>Aadhaar</li><li>Bank details</li><li>Business address proof</li></ul></details>
+              </div>
+              <div data-item="Udyam (MSME) registration">
+                <h3>Udyam (MSME) registration</h3>
+                <p class="x-card-line">Chhote vyapar ka Udyam certificate.</p>
+                <details class="x-docs"><summary>Documents chahiye</summary>
+                  <ul><li>PAN</li><li>Aadhaar</li><li>Bank details</li><li>Business address proof</li></ul></details>
+              </div>
+              <div data-item="ITR filing help">
+                <h3>ITR filing help</h3>
+                <p class="x-card-line">Income tax return bharne mein madad.</p>
+                <details class="x-docs"><summary>Documents chahiye</summary>
+                  <ul><li>PAN</li><li>Aadhaar</li><li>Bank details</li><li>Business address proof</li></ul></details>
+              </div>
+              <div data-item="FSSAI food licence">
+                <h3>FSSAI food licence</h3>
+                <p class="x-card-line">Khane ke vyapar ke liye licence.</p>
+                <details class="x-docs"><summary>Documents chahiye</summary>
+                  <ul><li>PAN</li><li>Aadhaar</li><li>Bank details</li><li>Business address proof</li></ul></details>
+              </div>
+            </div>
+          </div>
+          <p class="x-empty" id="services-empty" hidden>Is naam se koi service nahi mili. Enquiry bhejein, hum batayenge.</p>
+        </section>
+
+        <section class="section" id="courses" data-nav="Courses">
+          <div class="head">
+            <p class="head__eyebrow">Tech &amp; Education</p>
+            <h2>Computer courses, practical training ke saath.</h2>
+            <p class="head__sub">Course poora hone par certificate milega.</p>
+          </div>
+          <div class="cards" data-group>
+            <div data-item="Basic Computer / DCA">
+              <h3>Basic Computer / DCA</h3>
+              <p><span class="pill">3 mahine</span></p>
+              <details class="x-docs" open><summary>Kya seekhenge</summary>
+                <ul><li>Computer basics, Windows</li><li>MS Word, Excel, PowerPoint</li><li>Internet aur email</li></ul></details>
+              <div class="x-course-foot"><p class="fineprint">Fees ke liye enquiry karein</p><a class="btn" href="#enquiry" data-pick="Basic Computer / DCA">Enquiry</a></div>
+            </div>
+            <div data-item="ADCA">
+              <h3>ADCA</h3>
+              <p><span class="pill">6–12 mahine</span></p>
+              <details class="x-docs" open><summary>Kya seekhenge</summary>
+                <ul><li>Poora DCA</li><li>Tally, DTP</li><li>HTML basics</li></ul></details>
+              <div class="x-course-foot"><p class="fineprint">Fees ke liye enquiry karein</p><a class="btn" href="#enquiry" data-pick="ADCA">Enquiry</a></div>
+            </div>
+            <div data-item="Tally Prime with GST">
+              <h3>Tally Prime with GST</h3>
+              <p><span class="pill">3 mahine</span></p>
+              <details class="x-docs" open><summary>Kya seekhenge</summary>
+                <ul><li>Tally Prime mein accounting</li><li>GST entries aur billing</li></ul></details>
+              <div class="x-course-foot"><p class="fineprint">Fees ke liye enquiry karein</p><a class="btn" href="#enquiry" data-pick="Tally Prime with GST">Enquiry</a></div>
+            </div>
+            <div data-item="Typing Hindi &amp; English">
+              <h3>Typing Hindi &amp; English</h3>
+              <p><span class="pill">1–2 mahine</span></p>
+              <details class="x-docs" open><summary>Kya seekhenge</summary>
+                <ul><li>Hindi typing</li><li>English typing</li><li>Speed aur accuracy</li></ul></details>
+              <div class="x-course-foot"><p class="fineprint">Fees ke liye enquiry karein</p><a class="btn" href="#enquiry" data-pick="Typing Hindi &amp; English">Enquiry</a></div>
+            </div>
+            <div data-item="DTP – Photoshop, CorelDRAW, PageMaker">
+              <h3>DTP</h3>
+              <p><span class="pill">3 mahine</span></p>
+              <details class="x-docs" open><summary>Kya seekhenge</summary>
+                <ul><li>Photoshop</li><li>CorelDRAW</li><li>PageMaker</li></ul></details>
+              <div class="x-course-foot"><p class="fineprint">Fees ke liye enquiry karein</p><a class="btn" href="#enquiry" data-pick="DTP – Photoshop, CorelDRAW, PageMaker">Enquiry</a></div>
+            </div>
+            <div data-item="Basic Coding – HTML, CSS, JavaScript, Python intro">
+              <h3>Basic Coding</h3>
+              <p><span class="pill">3 mahine</span></p>
+              <details class="x-docs" open><summary>Kya seekhenge</summary>
+                <ul><li>HTML, CSS</li><li>JavaScript</li><li>Python intro</li></ul></details>
+              <div class="x-course-foot"><p class="fineprint">Fees ke liye enquiry karein</p><a class="btn" href="#enquiry" data-pick="Basic Coding – HTML, CSS, JavaScript, Python intro">Enquiry</a></div>
+            </div>
+            <div data-item="Spoken English &amp; Personality Development">
+              <h3>Spoken English &amp; Personality Development</h3>
+              <p><span class="pill">3 mahine</span></p>
+              <details class="x-docs" open><summary>Kya seekhenge</summary>
+                <ul><li>Roz ki English bolna</li><li>Confidence aur interview tayari</li></ul></details>
+              <div class="x-course-foot"><p class="fineprint">Fees ke liye enquiry karein</p><a class="btn" href="#enquiry" data-pick="Spoken English &amp; Personality Development">Enquiry</a></div>
+            </div>
+            <div data-item="Online Safety &amp; Digital Payments">
+              <h3>Online Safety &amp; Digital Payments</h3>
+              <p><span class="pill">1 mahina</span></p>
+              <details class="x-docs" open><summary>Kya seekhenge</summary>
+                <ul><li>UPI aur digital payment</li><li>Online fraud se bachav</li></ul></details>
+              <div class="x-course-foot"><p class="fineprint">Fees ke liye enquiry karein</p><a class="btn" href="#enquiry" data-pick="Online Safety &amp; Digital Payments">Enquiry</a></div>
+            </div>
+          </div>
+          <p class="x-empty" id="courses-empty" hidden>Is naam se koi course nahi mila.</p>
+        </section>
+
+        <section class="section" id="why" data-nav="Why BOSC">
+          <div class="head"><h2>Kyun BOSC? Sab kaam ek jagah, bharose ke saath.</h2></div>
+          <div class="cards">
+            <div><h3>Fast service</h3><p>Kaam jaldi aur sahi tarike se.</p></div>
+            <div><h3>Trained staff</h3><p>Har form aur portal ki samajh rakhne wale log.</p></div>
+            <div><h3>Sab kaam ek jagah</h3><p>Sarkari form se Xerox tak, alag-alag jagah jaane ki zarurat nahi.</p></div>
+            <div><h3>Practical training</h3><p>Students computer par khud karke seekhte hain.</p></div>
+            <div><h3>Certificate</h3><p>Course poora hone par certificate milta hai.</p></div>
+          </div>
+        </section>
+
+        <section class="section" id="how" data-nav="Kaise">
+          <div class="head"><h2>Chaar aasaan steps mein kaam poora.</h2></div>
+          <div class="steps">
+            <article class="step">
+              <div class="step__intro"><p class="step__num">1</p></div>
+              <div><h3>Service / course chunein</h3><p>Upar search karein ya list mein dekhein.</p></div>
+            </article>
+            <article class="step">
+              <div class="step__intro"><p class="step__num">2</p></div>
+              <div><h3>Documents ki list check karein</h3><p>Har service card mein "Documents chahiye" kholein.</p></div>
+            </article>
+            <article class="step">
+              <div class="step__intro"><p class="step__num">3</p></div>
+              <div><h3>Enquiry bhejein ya center aayein</h3><p>Neeche form bharein, ya documents lekar seedha aayein.</p></div>
+            </article>
+            <article class="step">
+              <div class="step__intro"><p class="step__num">4</p></div>
+              <div><h3>Kaam poora, receipt milegi</h3><p>Har kaam ki receipt di jaati hai.</p></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="section" id="enquiry" data-nav="Enquiry">
+          <div class="head">
+            <h2>Enquiry bhejein.</h2>
+            <p class="head__sub">Form bharein, enquiry ka text taiyaar ho jaayega.</p>
+          </div>
+          <form class="x-form" id="enq-form" novalidate>
+            <div class="x-field">
+              <label for="f-name">Naam</label>
+              <input class="x-input" id="f-name" name="name" autocomplete="name" required />
+              <p class="x-error" id="e-name"></p>
+            </div>
+            <div class="x-field">
+              <label for="f-mobile">Mobile number</label>
+              <input class="x-input" id="f-mobile" name="mobile" type="tel" inputmode="numeric" maxlength="10" placeholder="10 ank" autocomplete="tel-national" required />
+              <p class="x-error" id="e-mobile"></p>
+            </div>
+            <div class="x-field">
+              <label for="f-item">Service ya Course</label>
+              <select class="x-input" id="f-item" name="item" required>
+                <option value="">Chunein…</option>
+              </select>
+              <p class="x-error" id="e-item"></p>
+            </div>
+            <div class="x-field">
+              <label for="f-msg">Message</label>
+              <textarea class="x-input" id="f-msg" name="message" placeholder="Apna sawal ya zarurat likhein"></textarea>
+            </div>
+            <button class="btn" type="submit">Enquiry bhejein</button>
+          </form>
+          <aside class="callout" id="enq-done" aria-label="Enquiry taiyaar" hidden tabindex="-1">
+            <p class="callout__head"><span class="chip chip--solid">Taiyaar</span> Aapki enquiry</p>
+            <p class="callout__lead"><strong>Enquiry taiyaar hai.</strong> Text copy karke humein bhejein ya center par dikhayein.</p>
+            <p class="x-result" id="enq-text"></p>
+            <button class="btn x-copy" type="button" id="enq-copy">Copy</button>
+            <p class="fineprint">WhatsApp number jald jodenge.</p>
+          </aside>
+        </section>
+
+        <section class="section" id="faq" data-nav="FAQ">
+          <div class="head"><h2>Aksar puchhe jaane wale sawal.</h2></div>
+          <div class="x-faqs">
+            <details class="x-faq"><summary>Kitna time lagta hai?</summary><p>Service ke hisaab se: same day se 7–15 din.</p></details>
+            <details class="x-faq"><summary>Documents original laane hain?</summary><p>Original + photocopy dono laayein.</p></details>
+            <details class="x-faq"><summary>Online payment hota hai?</summary><p>Haan, UPI aur cash dono.</p></details>
+            <details class="x-faq"><summary>Course ka certificate milega?</summary><p>Haan, course poora hone par.</p></details>
+            <details class="x-faq"><summary>Kya ghar baithe enquiry ho sakti hai?</summary><p>Haan, <a class="link" href="#enquiry">enquiry form</a> bharein.</p></details>
+          </div>
+        </section>
+
+        <section class="section" id="contact" data-nav="Contact">
+          <div class="head">
+            <p class="head__eyebrow">Contact</p>
+            <h2>BaskionlineServiceCenter Tech &amp; Education (BOSC)</h2>
+          </div>
+          <div class="aside">
+            <h3>Address, phone aur timings</h3>
+            <p class="fineprint">Address, phone aur timings jald update honge.</p>
+          </div>
+        </section>
+      </main>
+      <footer class="foot">
+        <p>© 2026 BaskionlineServiceCenter Tech &amp; Education (BOSC)</p>
+        <nav aria-label="Back to sections" data-auto></nav>
+        <a class="badge" href="https://hark.com/" target="_blank" rel="noopener"><span class="hark-mark"></span><span>built by hark</span></a>
+      </footer>
+      <div class="x-tabspace" aria-hidden="true"></div>
+    </div>
+    <div class="x-panel" id="panel" role="dialog" aria-modal="true" aria-labelledby="panel-title" hidden>
+      <div class="x-panel__bar">
+        <button class="btn" type="button" id="panel-back">← Back</button>
+        <h2 id="panel-title">Tool</h2>
+      </div>
+      <div class="x-panel__body">
+        <!-- Image Resizer to KB -->
+        <div class="x-tool" data-panel="resize" hidden>
+          <p class="x-hint">Photo chunein aur max KB likhein. Quality aur size tool khud set karega.</p>
+          <div class="x-field"><label for="rs-file">Photo</label><input class="x-input" type="file" id="rs-file" accept="image/*" /></div>
+          <div class="x-row">
+            <div class="x-field"><label for="rs-kb">Max size (KB)</label><input class="x-input" id="rs-kb" type="number" min="5" value="50" /></div>
+            <div class="x-field"><label for="rs-w">Width px (optional)</label><input class="x-input" id="rs-w" type="number" min="10" /></div>
+            <div class="x-field"><label for="rs-h">Height px (optional)</label><input class="x-input" id="rs-h" type="number" min="10" /></div>
+          </div>
+          <button class="btn" type="button" id="rs-go">Resize karein</button>
+          <div class="x-out" id="rs-out"></div>
+        </div>
+
+        <!-- Passport Photo Sheet -->
+        <div class="x-tool" data-panel="passport" hidden>
+          <p class="x-hint">Saamne se kheenchi photo chunein. Beech ka hissa size ke hisaab se crop hoga.</p>
+          <div class="x-field"><label for="pp-file">Photo</label><input class="x-input" type="file" id="pp-file" accept="image/*" /></div>
+          <div class="x-row">
+            <div class="x-field"><label for="pp-size">Photo size</label>
+              <select class="x-input" id="pp-size"><option value="35,45">35 × 45 mm (India passport)</option><option value="51,51">51 × 51 mm (2 × 2 inch, visa)</option><option value="25,35">25 × 35 mm (stamp)</option></select></div>
+            <div class="x-field"><label for="pp-count">Kitni photo</label>
+              <select class="x-input" id="pp-count"><option>6</option><option selected>8</option><option>12</option><option>16</option><option value="99">Poora A4</option></select></div>
+          </div>
+          <label class="x-check"><input type="checkbox" id="pp-border" checked /> Har photo par patli border</label>
+          <button class="btn" type="button" id="pp-go">Sheet banayein</button>
+          <div class="x-out" id="pp-out"></div>
+        </div>
+
+        <!-- Photo + Signature Joiner -->
+        <div class="x-tool" data-panel="joiner" hidden>
+          <p class="x-hint">Photo aur signature dono chunein; ek hi image banegi.</p>
+          <div class="x-row">
+            <div class="x-field"><label for="jn-photo">Photo</label><input class="x-input" type="file" id="jn-photo" accept="image/*" /></div>
+            <div class="x-field"><label for="jn-sign">Signature</label><input class="x-input" type="file" id="jn-sign" accept="image/*" /></div>
+          </div>
+          <div class="x-row">
+            <div class="x-field"><label for="jn-layout">Layout</label>
+              <select class="x-input" id="jn-layout"><option value="v">Photo upar, sign neeche</option><option value="h">Photo aur sign agal-bagal</option></select></div>
+            <div class="x-field"><label for="jn-w">Width px</label><input class="x-input" id="jn-w" type="number" value="300" min="50" /></div>
+            <div class="x-field"><label for="jn-kb">Max KB</label><input class="x-input" id="jn-kb" type="number" value="50" min="5" /></div>
+          </div>
+          <button class="btn" type="button" id="jn-go">Jodein</button>
+          <div class="x-out" id="jn-out"></div>
+        </div>
+
+        <!-- Image Compressor -->
+        <div class="x-tool" data-panel="compress" hidden>
+          <div class="x-field"><label for="cp-file">Photo</label><input class="x-input" type="file" id="cp-file" accept="image/*" /></div>
+          <div class="x-row">
+            <div class="x-field"><label for="cp-q">Quality: <span id="cp-qv">70</span>%</label><input id="cp-q" type="range" min="10" max="95" value="70" /></div>
+            <div class="x-field"><label for="cp-max">Max width px</label><input class="x-input" id="cp-max" type="number" value="1600" min="100" /></div>
+          </div>
+          <button class="btn" type="button" id="cp-go">Compress karein</button>
+          <div class="x-out" id="cp-out"></div>
+        </div>
+
+        <!-- Image Converter -->
+        <div class="x-tool" data-panel="convert" hidden>
+          <div class="x-field"><label for="cv-file">Photo</label><input class="x-input" type="file" id="cv-file" accept="image/*" /></div>
+          <div class="x-field"><label for="cv-fmt">Kis format mein</label>
+            <select class="x-input" id="cv-fmt"><option value="image/jpeg">JPG</option><option value="image/png">PNG</option><option value="image/webp">WEBP</option></select></div>
+          <button class="btn" type="button" id="cv-go">Convert karein</button>
+          <div class="x-out" id="cv-out"></div>
+        </div>
+
+        <!-- Image Cropper -->
+        <div class="x-tool" data-panel="crop" hidden>
+          <div class="x-field"><label for="cr-file">Photo</label><input class="x-input" type="file" id="cr-file" accept="image/*" /></div>
+          <div class="x-row">
+            <div class="x-field"><label for="cr-ratio">Shape</label>
+              <select class="x-input" id="cr-ratio"><option value="0.7778">Passport 3.5 × 4.5</option><option value="1">Square 1 × 1</option><option value="0.75">Portrait 3 × 4</option><option value="1.3333">Landscape 4 × 3</option><option value="1.7778">Wide 16 × 9</option></select></div>
+            <div class="x-field"><label for="cr-w">Output width px</label><input class="x-input" id="cr-w" type="number" value="600" min="50" /></div>
+          </div>
+          <div class="x-row">
+            <div class="x-field"><label for="cr-zoom">Zoom</label><input id="cr-zoom" type="range" min="100" max="400" value="100" /></div>
+            <div class="x-field"><label for="cr-x">Left ↔ Right</label><input id="cr-x" type="range" min="0" max="100" value="50" /></div>
+            <div class="x-field"><label for="cr-y">Upar ↕ Neeche</label><input id="cr-y" type="range" min="0" max="100" value="50" /></div>
+          </div>
+          <div class="x-out" id="cr-out"></div>
+        </div>
+
+        <!-- Name & Date on Photo -->
+        <div class="x-tool" data-panel="namedate" hidden>
+          <div class="x-field"><label for="nd-file">Photo</label><input class="x-input" type="file" id="nd-file" accept="image/*" /></div>
+          <div class="x-row">
+            <div class="x-field"><label for="nd-name">Naam</label><input class="x-input" id="nd-name" /></div>
+            <div class="x-field"><label for="nd-date">Date</label><input class="x-input" id="nd-date" placeholder="DD-MM-YYYY" /></div>
+          </div>
+          <div class="x-row">
+            <div class="x-field"><label for="nd-w">Width px</label><input class="x-input" id="nd-w" type="number" value="350" min="100" /></div>
+            <div class="x-field"><label for="nd-kb">Max KB</label><input class="x-input" id="nd-kb" type="number" value="50" min="5" /></div>
+          </div>
+          <button class="btn" type="button" id="nd-go">Photo banayein</button>
+          <div class="x-out" id="nd-out"></div>
+        </div>
+
+        <!-- Signature / Thumb Resizer -->
+        <div class="x-tool" data-panel="sign" hidden>
+          <div class="x-field"><label for="sg-file">Signature ya angootha</label><input class="x-input" type="file" id="sg-file" accept="image/*" /></div>
+          <div class="x-field"><label for="sg-preset">Size</label>
+            <select class="x-input" id="sg-preset"><option value="140,60,20">Signature 140 × 60 px, max 20 KB (SSC)</option><option value="300,80,30">Signature 300 × 80 px, max 30 KB</option><option value="240,240,50">Thumb 240 × 240 px, max 50 KB</option><option value="">Apna size</option></select></div>
+          <div class="x-row">
+            <div class="x-field"><label for="sg-w">Width px</label><input class="x-input" id="sg-w" type="number" value="140" /></div>
+            <div class="x-field"><label for="sg-h">Height px</label><input class="x-input" id="sg-h" type="number" value="60" /></div>
+            <div class="x-field"><label for="sg-kb">Max KB</label><input class="x-input" id="sg-kb" type="number" value="20" /></div>
+          </div>
+          <label class="x-check"><input type="checkbox" id="sg-clean" checked /> Kaagaz safed, syahi gehri karein</label>
+          <button class="btn" type="button" id="sg-go">Resize karein</button>
+          <div class="x-out" id="sg-out"></div>
+        </div>
+
+        <!-- Resume / CV -->
+        <div class="x-tool" data-panel="resume" hidden>
+          <p class="x-hint">Bharein aur "Print / PDF" dabayein. PDF ke liye printer mein "Save as PDF" chunein.</p>
+          <div class="x-row">
+            <div class="x-field"><label for="cv-name">Poora naam</label><input class="x-input" id="cv-name" /></div>
+            <div class="x-field"><label for="cv-phone">Mobile</label><input class="x-input" id="cv-phone" type="tel" /></div>
+            <div class="x-field"><label for="cv-email">Email</label><input class="x-input" id="cv-email" type="email" /></div>
+          </div>
+          <div class="x-field"><label for="cv-addr">Pata</label><input class="x-input" id="cv-addr" /></div>
+          <div class="x-field"><label for="cv-photo">Photo (optional)</label><input class="x-input" type="file" id="cv-photo" accept="image/*" /></div>
+          <div class="x-field"><label for="cv-obj">Career objective</label><textarea class="x-input" id="cv-obj"></textarea></div>
+          <div class="x-field"><label for="cv-edu">Padhai (har line mein ek: Class/Degree – Board – Saal – %)</label><textarea class="x-input" id="cv-edu"></textarea></div>
+          <div class="x-field"><label for="cv-exp">Kaam ka anubhav (har line mein ek)</label><textarea class="x-input" id="cv-exp"></textarea></div>
+          <div class="x-row">
+            <div class="x-field"><label for="cv-skills">Skills (comma se alag)</label><input class="x-input" id="cv-skills" /></div>
+            <div class="x-field"><label for="cv-lang">Bhasha</label><input class="x-input" id="cv-lang" placeholder="Hindi, English" /></div>
+          </div>
+          <div class="x-field"><label for="cv-pers">Personal details (har line: Pita ka naam: …, Janm tithi: …)</label><textarea class="x-input" id="cv-pers"></textarea></div>
+          <div class="x-field"><label for="cv-place">Sthan</label><input class="x-input" id="cv-place" /></div>
+          <button class="btn" type="button" id="cv-print">Print / PDF</button>
+        </div>
+
+        <!-- Marriage Biodata -->
+        <div class="x-tool" data-panel="biodata" hidden>
+          <div class="x-field"><label for="bd-photo">Photo</label><input class="x-input" type="file" id="bd-photo" accept="image/*" /></div>
+          <div class="x-row">
+            <div class="x-field"><label for="bd-name">Naam</label><input class="x-input" id="bd-name" /></div>
+            <div class="x-field"><label for="bd-dob">Janm tithi</label><input class="x-input" id="bd-dob" type="date" /></div>
+            <div class="x-field"><label for="bd-time">Janm samay</label><input class="x-input" id="bd-time" type="time" /></div>
+            <div class="x-field"><label for="bd-pob">Janm sthan</label><input class="x-input" id="bd-pob" /></div>
+            <div class="x-field"><label for="bd-height">Lambai</label><input class="x-input" id="bd-height" placeholder="5 ft 6 in" /></div>
+            <div class="x-field"><label for="bd-rel">Dharm / Jati</label><input class="x-input" id="bd-rel" /></div>
+            <div class="x-field"><label for="bd-gotra">Gotra</label><input class="x-input" id="bd-gotra" /></div>
+            <div class="x-field"><label for="bd-edu">Shiksha</label><input class="x-input" id="bd-edu" /></div>
+            <div class="x-field"><label for="bd-job">Vyavsay / Aay</label><input class="x-input" id="bd-job" /></div>
+            <div class="x-field"><label for="bd-father">Pita (naam, kaam)</label><input class="x-input" id="bd-father" /></div>
+            <div class="x-field"><label for="bd-mother">Mata (naam, kaam)</label><input class="x-input" id="bd-mother" /></div>
+            <div class="x-field"><label for="bd-contact">Sampark</label><input class="x-input" id="bd-contact" type="tel" /></div>
+          </div>
+          <div class="x-field"><label for="bd-sib">Bhai-behen</label><textarea class="x-input" id="bd-sib"></textarea></div>
+          <div class="x-field"><label for="bd-addr">Pata</label><textarea class="x-input" id="bd-addr"></textarea></div>
+          <button class="btn" type="button" id="bd-print">Print / PDF</button>
+        </div>
+
+        <!-- GST Invoice -->
+        <div class="x-tool" data-panel="invoice" hidden>
+          <div class="x-row">
+            <div class="x-field"><label for="in-sname">Aapki dukaan / firm</label><input class="x-input" id="in-sname" /></div>
+            <div class="x-field"><label for="in-sgst">Aapka GSTIN</label><input class="x-input" id="in-sgst" /></div>
+          </div>
+          <div class="x-field"><label for="in-saddr">Aapka pata</label><input class="x-input" id="in-saddr" /></div>
+          <div class="x-row">
+            <div class="x-field"><label for="in-bname">Grahak ka naam</label><input class="x-input" id="in-bname" /></div>
+            <div class="x-field"><label for="in-bgst">Grahak GSTIN (optional)</label><input class="x-input" id="in-bgst" /></div>
+          </div>
+          <div class="x-field"><label for="in-baddr">Grahak ka pata</label><input class="x-input" id="in-baddr" /></div>
+          <div class="x-row">
+            <div class="x-field"><label for="in-no">Invoice no.</label><input class="x-input" id="in-no" value="1" /></div>
+            <div class="x-field"><label for="in-date">Date</label><input class="x-input" id="in-date" type="date" /></div>
+            <div class="x-field"><label for="in-type">Tax</label>
+              <select class="x-input" id="in-type"><option value="cs">CGST + SGST (rajya ke andar)</option><option value="i">IGST (doosra rajya)</option></select></div>
+          </div>
+          <div class="x-items" id="in-items"></div>
+          <button class="btn" type="button" id="in-add">+ Item jodein</button>
+          <div class="x-out" id="in-out"></div>
+          <button class="btn" type="button" id="in-print">Print / PDF</button>
+        </div>
+
+        <!-- Bank Application -->
+        <div class="x-tool" data-panel="bank" hidden>
+          <div class="x-row">
+            <div class="x-field"><label for="bk-bank">Bank ka naam</label><input class="x-input" id="bk-bank" placeholder="State Bank of India" /></div>
+            <div class="x-field"><label for="bk-branch">Branch</label><input class="x-input" id="bk-branch" /></div>
+            <div class="x-field"><label for="bk-name">Aapka naam</label><input class="x-input" id="bk-name" /></div>
+            <div class="x-field"><label for="bk-acc">Account no.</label><input class="x-input" id="bk-acc" inputmode="numeric" /></div>
+            <div class="x-field"><label for="bk-mob">Mobile</label><input class="x-input" id="bk-mob" type="tel" /></div>
+            <div class="x-field"><label for="bk-sub">Vishay</label>
+              <select class="x-input" id="bk-sub"><option value="atm">Naya ATM card</option><option value="mobile">Mobile number badalna</option><option value="kyc">KYC update</option><option value="statement">Account statement</option><option value="cheque">Cheque book</option><option value="close">Account band karna</option><option value="aadhaar">Aadhaar seeding</option></select></div>
+          </div>
+          <div class="x-field"><label for="bk-text">Arzi (badal sakte hain)</label><textarea class="x-input" id="bk-text" rows="12"></textarea></div>
+          <button class="btn" type="button" id="bk-print">Print / PDF</button>
+        </div>
+
+        <!-- Affidavit -->
+        <div class="x-tool" data-panel="affidavit" hidden>
+          <div class="x-row">
+            <div class="x-field"><label for="af-type">Prakar</label>
+              <select class="x-input" id="af-type"><option value="name">Naam sudhar</option><option value="dob">Janm tithi</option><option value="income">Aay (self-declaration)</option><option value="res">Niwas</option><option value="gen">Saamanya</option></select></div>
+            <div class="x-field"><label for="af-name">Naam</label><input class="x-input" id="af-name" /></div>
+            <div class="x-field"><label for="af-father">Pita / Pati ka naam</label><input class="x-input" id="af-father" /></div>
+            <div class="x-field"><label for="af-age">Umar</label><input class="x-input" id="af-age" type="number" /></div>
+            <div class="x-field"><label for="af-detail">Vivaran (naya naam / DOB / aay)</label><input class="x-input" id="af-detail" /></div>
+            <div class="x-field"><label for="af-place">Sthan</label><input class="x-input" id="af-place" /></div>
+          </div>
+          <div class="x-field"><label for="af-addr">Pata</label><input class="x-input" id="af-addr" /></div>
+          <div class="x-field"><label for="af-text">Shapath patra (badal sakte hain)</label><textarea class="x-input" id="af-text" rows="12"></textarea></div>
+          <button class="btn" type="button" id="af-print">Print / PDF</button>
+          <p class="fineprint">Court ya notary ke liye stamp paper par print karayein.</p>
+        </div>
+
+        <!-- Rate List -->
+        <div class="x-tool" data-panel="rates" hidden>
+          <div class="x-field"><label for="rt-shop">Dukaan ka naam</label><input class="x-input" id="rt-shop" value="BOSC – Baski Online Service Center" /></div>
+          <div class="x-field"><label for="rt-list">Rate (har line: Kaam = Rate)</label><textarea class="x-input" id="rt-list" rows="10">Printout (B/W) = ₹5
+Colour printout = ₹10
+Photocopy = ₹2
+Lamination = ₹20
+Passport photo (8) = ₹50
+Online form = ₹50 se</textarea></div>
+          <div class="x-field"><label for="rt-note">Neeche ki line</label><input class="x-input" id="rt-note" value="Sarkari fees alag se" /></div>
+          <button class="btn" type="button" id="rt-print">Print / PDF</button>
+        </div>
+
+        <!-- Age -->
+        <div class="x-tool" data-panel="age" hidden>
+          <div class="x-row">
+            <div class="x-field"><label for="ag-dob">Janm tithi</label><input class="x-input" id="ag-dob" type="date" /></div>
+            <div class="x-field"><label for="ag-on">Is tareekh par</label><input class="x-input" id="ag-on" type="date" /></div>
+          </div>
+          <div class="x-out" id="ag-out" aria-live="polite"></div>
+        </div>
+
+        <!-- EMI -->
+        <div class="x-tool" data-panel="emi" hidden>
+          <div class="x-row">
+            <div class="x-field"><label for="em-p">Loan amount (₹)</label><input class="x-input" id="em-p" type="number" value="100000" /></div>
+            <div class="x-field"><label for="em-r">Byaaj dar (% saalana)</label><input class="x-input" id="em-r" type="number" value="10" step="0.1" /></div>
+            <div class="x-field"><label for="em-n">Samay</label><input class="x-input" id="em-n" type="number" value="2" /></div>
+            <div class="x-field"><label for="em-u">Unit</label><select class="x-input" id="em-u"><option value="12">Saal</option><option value="1">Mahine</option></select></div>
+          </div>
+          <div class="x-out" id="em-out" aria-live="polite"></div>
+        </div>
+
+        <!-- GST calc -->
+        <div class="x-tool" data-panel="gst" hidden>
+          <div class="x-row">
+            <div class="x-field"><label for="gs-a">Amount (₹)</label><input class="x-input" id="gs-a" type="number" value="1000" /></div>
+            <div class="x-field"><label for="gs-r">GST dar</label><select class="x-input" id="gs-r"><option>3</option><option>5</option><option>12</option><option selected>18</option><option>28</option></select></div>
+            <div class="x-field"><label for="gs-m">Kya karein</label><select class="x-input" id="gs-m"><option value="add">GST jodein</option><option value="rem">GST nikaalein (amount mein shaamil)</option></select></div>
+          </div>
+          <div class="x-out" id="gs-out" aria-live="polite"></div>
+        </div>
+
+        <!-- Percentage / CGPA -->
+        <div class="x-tool" data-panel="percent" hidden>
+          <div class="x-field"><label for="pc-m">Kya nikaalna hai</label>
+            <select class="x-input" id="pc-m"><option value="marks">Marks se percentage</option><option value="cg2p">CGPA se percentage (× 9.5)</option><option value="p2cg">Percentage se CGPA (÷ 9.5)</option><option value="of">X% of Y</option></select></div>
+          <div class="x-row">
+            <div class="x-field"><label for="pc-a" id="pc-al">Mile marks</label><input class="x-input" id="pc-a" type="number" step="any" /></div>
+            <div class="x-field" id="pc-bf"><label for="pc-b" id="pc-bl">Kul marks</label><input class="x-input" id="pc-b" type="number" step="any" /></div>
+          </div>
+          <div class="x-out" id="pc-out" aria-live="polite"></div>
+        </div>
+
+        <!-- Date Difference -->
+        <div class="x-tool" data-panel="datediff" hidden>
+          <div class="x-row">
+            <div class="x-field"><label for="dd-a">Pehli tareekh</label><input class="x-input" id="dd-a" type="date" /></div>
+            <div class="x-field"><label for="dd-b">Doosri tareekh</label><input class="x-input" id="dd-b" type="date" /></div>
+            <div class="x-field"><label for="dd-n">Pehli tareekh mein din jodein</label><input class="x-input" id="dd-n" type="number" placeholder="Jaise 90" /></div>
+          </div>
+          <div class="x-out" id="dd-out" aria-live="polite"></div>
+        </div>
+
+        <!-- WhatsApp -->
+        <div class="x-tool" data-panel="whatsapp" hidden>
+          <div class="x-row">
+            <div class="x-field"><label for="wa-cc">Country code</label><input class="x-input" id="wa-cc" value="91" inputmode="numeric" /></div>
+            <div class="x-field"><label for="wa-num">Mobile number</label><input class="x-input" id="wa-num" type="tel" inputmode="numeric" placeholder="10 ank" /></div>
+          </div>
+          <div class="x-field"><label for="wa-msg">Message (optional)</label><textarea class="x-input" id="wa-msg"></textarea></div>
+          <p class="x-error" id="wa-err"></p>
+          <div class="links"><a class="btn" id="wa-open" href="#" target="_blank" rel="noopener">WhatsApp kholein</a><button class="btn" type="button" id="wa-copy">Link copy karein</button></div>
+          <p class="fineprint" id="wa-link"></p>
+        </div>
+      </div>
+    </div>
+    <div class="x-doc-print" id="x-print" aria-hidden="true"></div>
+    <nav class="x-tabbar" aria-label="App menu">
+      <a href="#home">Home</a>
+      <a href="#tools">Tools</a>
+      <a href="#services">Services</a>
+      <a href="#enquiry">Enquiry</a>
+    </nav>
+    <script src="hark.js"></script>
+    <script>
+      (function () {
+        var services = document.getElementById("services");
+        var courses = document.getElementById("courses");
+        var select = document.getElementById("f-item");
+
+        // Dropdown from every service and course card
+        [["Online Services", services], ["Computer Courses", courses]].forEach(function (g) {
+          var og = document.createElement("optgroup");
+          og.label = g[0];
+          g[1].querySelectorAll("[data-item]").forEach(function (el) {
+            var o = document.createElement("option");
+            o.value = o.textContent = el.getAttribute("data-item");
+            og.appendChild(o);
+          });
+          select.appendChild(og);
+        });
+        var other = document.createElement("option");
+        other.value = other.textContent = "Kuch aur";
+        select.appendChild(other);
+
+        // Live search
+        var q = document.getElementById("q");
+        var count = document.getElementById("q-count");
+        function filter() {
+          var term = q.value.trim().toLowerCase();
+          var shown = 0;
+          document.querySelectorAll("[data-item]").forEach(function (el) {
+            var hit = !term || el.textContent.toLowerCase().indexOf(term) > -1 || el.getAttribute("data-item").toLowerCase().indexOf(term) > -1;
+            el.hidden = !hit;
+            if (hit) shown++;
+          });
+          document.querySelectorAll("[data-group]").forEach(function (g) {
+            g.hidden = !g.querySelector("[data-item]:not([hidden])");
+          });
+          document.getElementById("services-empty").hidden = !!services.querySelector("[data-item]:not([hidden])");
+          document.getElementById("courses-empty").hidden = !!courses.querySelector("[data-item]:not([hidden])");
+          count.textContent = term ? shown + " result mile" : "";
+        }
+        q.addEventListener("input", filter);
+
+        // Course "Enquiry" buttons preselect the course
+        document.querySelectorAll("[data-pick]").forEach(function (a) {
+          a.addEventListener("click", function () { select.value = a.getAttribute("data-pick"); });
+        });
+
+        // Enquiry form
+        var form = document.getElementById("enq-form");
+        var done = document.getElementById("enq-done");
+        var out = document.getElementById("enq-text");
+        function err(id, msg) { document.getElementById(id).textContent = msg; return !msg; }
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+          var name = document.getElementById("f-name").value.trim();
+          var mobile = document.getElementById("f-mobile").value.replace(/\D/g, "");
+          var item = select.value;
+          var msg = document.getElementById("f-msg").value.trim();
+          var ok = err("e-name", name ? "" : "Apna naam likhein.");
+          ok = err("e-mobile", /^[6-9]\d{9}$/.test(mobile) ? "" : "Sahi 10-digit mobile number likhein.") && ok;
+          ok = err("e-item", item ? "" : "Service ya course chunein.") && ok;
+          if (!ok) { form.querySelector(".x-error:not(:empty)").previousElementSibling.focus(); return; }
+          out.textContent =
+            "Namaste BOSC,\nMujhe enquiry karni hai.\n\nNaam: " + name +
+            "\nMobile: " + mobile +
+            "\nService/Course: " + item +
+            (msg ? "\nMessage: " + msg : "");
+          done.hidden = false;
+          document.getElementById("enq-copy").textContent = "Copy";
+          done.focus();
+          done.scrollIntoView({ block: "center" });
+        });
+
+        document.getElementById("enq-copy").addEventListener("click", function () {
+          var btn = this, text = out.textContent;
+          function ok() { btn.textContent = "Copy ho gaya ✓"; }
+          if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(text).then(ok, fallback);
+          } else fallback();
+          function fallback() {
+            var t = document.createElement("textarea");
+            t.value = text; t.setAttribute("readonly", ""); t.style.position = "fixed"; t.style.opacity = "0";
+            document.body.appendChild(t); t.select();
+            try { document.execCommand("copy"); ok(); } catch (x) { btn.textContent = "Text select karke copy karein"; }
+            t.remove();
+          }
+        });
+
+        // Bottom tab bar: highlight current section
+        var tabs = document.querySelectorAll(".x-tabbar a");
+        var ids = ["home", "tools", "search", "services", "courses", "why", "enquiry"];
+        function mark() {
+          var y = window.innerHeight * 0.35, cur = "home";
+          ids.forEach(function (id) {
+            var el = document.getElementById(id);
+            if (el && el.getBoundingClientRect().top <= y) cur = id;
+          });
+          if (cur === "search") cur = "services";
+          if (cur === "courses" || cur === "why") cur = "";
+          if (document.getElementById("faq").getBoundingClientRect().top <= y) cur = "";
+          tabs.forEach(function (t) { t.setAttribute("aria-current", t.getAttribute("href") === "#" + cur ? "true" : "false"); });
+        }
+        window.addEventListener("scroll", mark, { passive: true });
+        mark();
+      })();
+    </script>
+    <script>
+      (function () {
+        var $ = function (id) { return document.getElementById(id); };
+        var grid = $("tool-grid"), panel = $("panel"), title = $("panel-title");
+        var tools = [].slice.call(grid.querySelectorAll("[data-tool]"));
+        var panes = [].slice.call(panel.querySelectorAll("[data-panel]"));
+        var lastOpener = null;
+
+        // Tool search + category chips
+        var tq = $("tq"), cat = "all";
+        function filterTools() {
+          var term = tq.value.trim().toLowerCase(), shown = 0;
+          tools.forEach(function (c) {
+            var hit = (cat === "all" || c.getAttribute("data-cat") === cat) &&
+              (!term || c.textContent.toLowerCase().indexOf(term) > -1);
+            c.hidden = !hit; if (hit) shown++;
+          });
+          $("tools-empty").hidden = shown > 0;
+        }
+        tq.addEventListener("input", filterTools);
+        [].forEach.call(document.querySelectorAll(".x-filter"), function (b) {
+          b.addEventListener("click", function () {
+            cat = b.getAttribute("data-cat");
+            [].forEach.call(document.querySelectorAll(".x-filter"), function (o) {
+              o.setAttribute("aria-pressed", o === b ? "true" : "false");
+            });
+            filterTools();
+          });
+        });
+
+        function open(name, label, opener) {
+          var found = false;
+          panes.forEach(function (p) {
+            var is = p.getAttribute("data-panel") === name;
+            p.hidden = !is; if (is) found = true;
+          });
+          if (!found) return;
+          lastOpener = opener || null;
+          title.textContent = label;
+          panel.hidden = false;
+          document.body.style.overflow = "hidden";
+          panel.scrollTop = 0;
+          $("panel-back").focus();
+        }
+        function close() {
+          panel.hidden = true;
+          document.body.style.overflow = "";
+          if (lastOpener) lastOpener.focus();
+        }
+        $("panel-back").addEventListener("click", close);
+        document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !panel.hidden) close(); });
+        tools.forEach(function (c) {
+          var btn = c.querySelector("button");
+          btn.addEventListener("click", function () {
+            open(c.getAttribute("data-tool"), c.querySelector("h3").textContent, btn);
+          });
+        });
+
+        // ---- image helpers ----
+        function loadImage(input, cb, out) {
+          var f = input.files && input.files[0];
+          if (!f) { if (out) out.innerHTML = "<p>Pehle photo chunein.</p>"; return; }
+          var url = URL.createObjectURL(f);
+          var img = new Image();
+          img.onload = function () { URL.revokeObjectURL(url); cb(img, f); };
+          img.onerror = function () { URL.revokeObjectURL(url); if (out) out.innerHTML = "<p>Yeh file photo nahi hai.</p>"; };
+          img.src = url;
+        }
+        function kb(n) { return Math.round(n / 1024) + " KB"; }
+        function showResult(out, canvas, type, maxKB, filename) {
+          var q = 0.92, data = canvas.toDataURL(type, q);
+          if (maxKB) {
+            while (data.length * 0.75 > maxKB * 1024 && q > 0.12) { q -= 0.06; data = canvas.toDataURL(type, q); }
+            var c2 = canvas;
+            while (data.length * 0.75 > maxKB * 1024 && c2.width > 60) {
+              var nc = document.createElement("canvas");
+              nc.width = Math.round(c2.width * 0.85); nc.height = Math.round(c2.height * 0.85);
+              var x = nc.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, nc.width, nc.height);
+              x.drawImage(c2, 0, 0, nc.width, nc.height);
+              c2 = nc; data = c2.toDataURL(type, q);
+            }
+            canvas = c2;
+          }
+          var bytes = Math.round(data.length * 0.75);
+          out.innerHTML = "";
+          var img = new Image(); img.src = data; img.alt = "Taiyaar photo";
+          var p = document.createElement("p");
+          p.className = "x-count";
+          p.textContent = canvas.width + " × " + canvas.height + " px · " + kb(bytes);
+          var a = document.createElement("a");
+          a.className = "btn"; a.href = data; a.download = filename; a.textContent = "Download";
+          out.appendChild(img); out.appendChild(p); out.appendChild(a);
+        }
+        function newCanvas(w, h) {
+          var c = document.createElement("canvas"); c.width = Math.max(1, Math.round(w)); c.height = Math.max(1, Math.round(h));
+          var x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height);
+          return c;
+        }
+        function coverDraw(ctx, img, w, h) {
+          var s = Math.max(w / img.width, h / img.height);
+          var dw = img.width * s, dh = img.height * s;
+          ctx.drawImage(img, (w - dw) / 2, (h - dh) / 2, dw, dh);
+        }
+
+        // Image Resizer to KB
+        $("rs-go").addEventListener("click", function () {
+          var out = $("rs-out");
+          loadImage($("rs-file"), function (img) {
+            var w = parseInt($("rs-w").value, 10) || 0, h = parseInt($("rs-h").value, 10) || 0;
+            if (w && !h) h = Math.round(img.height * w / img.width);
+            if (h && !w) w = Math.round(img.width * h / img.height);
+            if (!w) { w = img.width; h = img.height; }
+            var c = newCanvas(w, h);
+            c.getContext("2d").drawImage(img, 0, 0, w, h);
+            showResult(out, c, "image/jpeg", parseInt($("rs-kb").value, 10) || 0, "resized.jpg");
+          }, out);
+        });
+
+        // Passport Photo Sheet
+        $("pp-go").addEventListener("click", function () {
+          var out = $("pp-out");
+          loadImage($("pp-file"), function (img) {
+            var mm = $("pp-size").value.split(","), pw = +mm[0], ph = +mm[1];
+            var dpi = 300, px = function (m) { return Math.round(m / 25.4 * dpi); };
+            var A4w = px(210), A4h = px(297), gap = px(4), margin = px(8);
+            var cw = px(pw), ch = px(ph);
+            var cols = Math.floor((A4w - 2 * margin + gap) / (cw + gap));
+            var rows = Math.floor((A4h - 2 * margin + gap) / (ch + gap));
+            var want = $("pp-count").value === "99" ? cols * rows : Math.min(+$("pp-count").value, cols * rows);
+            var sheet = newCanvas(A4w, A4h), ctx = sheet.getContext("2d");
+            var cell = newCanvas(cw, ch);
+            coverDraw(cell.getContext("2d"), img, cw, ch);
+            var n = 0;
+            for (var r = 0; r < rows && n < want; r++) {
+              for (var c2 = 0; c2 < cols && n < want; c2++) {
+                var x = margin + c2 * (cw + gap), y = margin + r * (ch + gap);
+                ctx.drawImage(cell, x, y);
+                if ($("pp-border").checked) { ctx.strokeStyle = "#999"; ctx.lineWidth = 2; ctx.strokeRect(x, y, cw, ch); }
+                n++;
+              }
+            }
+            showResult(out, sheet, "image/jpeg", 0, "passport-sheet.jpg");
+            var note = document.createElement("p");
+            note.className = "x-count";
+            note.textContent = n + " photo, A4 par 300 DPI. Print karte waqt scale 100% rakhein.";
+            out.appendChild(note);
+          }, out);
+        });
+
+        // Photo + Signature Joiner
+        $("jn-go").addEventListener("click", function () {
+          var out = $("jn-out");
+          loadImage($("jn-photo"), function (photo) {
+            loadImage($("jn-sign"), function (sign) {
+              var W = parseInt($("jn-w").value, 10) || 300, pad = Math.round(W * 0.04);
+              var c, ctx;
+              if ($("jn-layout").value === "v") {
+                var pw = W - 2 * pad, phh = Math.round(pw * photo.height / photo.width);
+                var sh = Math.round(pw * sign.height / sign.width);
+                c = newCanvas(W, phh + sh + 3 * pad); ctx = c.getContext("2d");
+                ctx.drawImage(photo, pad, pad, pw, phh);
+                ctx.drawImage(sign, pad, phh + 2 * pad, pw, sh);
+              } else {
+                var half = Math.round((W - 3 * pad) / 2);
+                var ph2 = Math.round(half * photo.height / photo.width);
+                var sh2 = Math.round(half * sign.height / sign.width);
+                var H = Math.max(ph2, sh2) + 2 * pad;
+                c = newCanvas(W, H); ctx = c.getContext("2d");
+                ctx.drawImage(photo, pad, pad, half, ph2);
+                ctx.drawImage(sign, 2 * pad + half, pad, half, sh2);
+              }
+              showResult(out, c, "image/jpeg", parseInt($("jn-kb").value, 10) || 0, "photo-sign.jpg");
+            }, out);
+          }, out);
+        });
+
+        // Image Compressor
+        $("cp-q").addEventListener("input", function () { $("cp-qv").textContent = this.value; });
+        $("cp-go").addEventListener("click", function () {
+          var out = $("cp-out");
+          loadImage($("cp-file"), function (img, f) {
+            var max = parseInt($("cp-max").value, 10) || img.width;
+            var s = Math.min(1, max / img.width);
+            var c = newCanvas(img.width * s, img.height * s);
+            c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+            var q = (parseInt($("cp-q").value, 10) || 70) / 100;
+            var data = c.toDataURL("image/jpeg", q), bytes = Math.round(data.length * 0.75);
+            out.innerHTML = "";
+            var im = new Image(); im.src = data; im.alt = "Compressed photo";
+            var p = document.createElement("p"); p.className = "x-count";
+            p.textContent = "Pehle " + kb(f.size) + " → ab " + kb(bytes) + " · " + c.width + " × " + c.height + " px";
+            var a = document.createElement("a"); a.className = "btn"; a.href = data; a.download = "compressed.jpg"; a.textContent = "Download";
+            out.appendChild(im); out.appendChild(p); out.appendChild(a);
+          }, out);
+        });
+
+        // Image Converter
+        $("cv-go").addEventListener("click", function () {
+          var out = $("cv-out");
+          loadImage($("cv-file"), function (img) {
+            var type = $("cv-fmt").value;
+            var c = newCanvas(img.width, img.height);
+            if (type === "image/png") c.getContext("2d").clearRect(0, 0, c.width, c.height);
+            c.getContext("2d").drawImage(img, 0, 0);
+            var ext = type.split("/")[1].replace("jpeg", "jpg");
+            showResult(out, c, type, 0, "converted." + ext);
+          }, out);
+        });
+
+        // Image Cropper
+        (function () {
+          var src = null, out = $("cr-out");
+          function draw() {
+            if (!src) return;
+            var ratio = parseFloat($("cr-ratio").value);
+            var W = parseInt($("cr-w").value, 10) || 600, H = Math.round(W / ratio);
+            var zoom = (parseInt($("cr-zoom").value, 10) || 100) / 100;
+            var sw = Math.min(src.width, src.height * ratio) / zoom;
+            var sh = sw / ratio;
+            if (sh > src.height) { sh = src.height; sw = sh * ratio; }
+            var sx = (src.width - sw) * (parseInt($("cr-x").value, 10) / 100);
+            var sy = (src.height - sh) * (parseInt($("cr-y").value, 10) / 100);
+            var c = newCanvas(W, H);
+            c.getContext("2d").drawImage(src, sx, sy, sw, sh, 0, 0, W, H);
+            showResult(out, c, "image/jpeg", 0, "cropped.jpg");
+          }
+          $("cr-file").addEventListener("change", function () {
+            loadImage($("cr-file"), function (img) { src = img; draw(); }, out);
+          });
+          ["cr-ratio", "cr-w", "cr-zoom", "cr-x", "cr-y"].forEach(function (id) {
+            $(id).addEventListener("input", draw);
+          });
+        })();
+
+        // Name & Date on Photo
+        $("nd-go").addEventListener("click", function () {
+          var out = $("nd-out");
+          loadImage($("nd-file"), function (img) {
+            var W = parseInt($("nd-w").value, 10) || 350;
+            var ih = Math.round(W * img.height / img.width);
+            var band = Math.round(W * 0.16);
+            var c = newCanvas(W, ih + band), ctx = c.getContext("2d");
+            ctx.drawImage(img, 0, 0, W, ih);
+            ctx.fillStyle = "#fff"; ctx.fillRect(0, ih, W, band);
+            ctx.fillStyle = "#000"; ctx.textAlign = "center";
+            var fs = Math.round(band * 0.34);
+            ctx.font = "600 " + fs + "px sans-serif";
+            ctx.fillText(($("nd-name").value || "").slice(0, 40), W / 2, ih + fs + 4);
+            ctx.font = fs + "px sans-serif";
+            ctx.fillText(($("nd-date").value || "").slice(0, 20), W / 2, ih + band - 6);
+            showResult(out, c, "image/jpeg", parseInt($("nd-kb").value, 10) || 0, "photo-name-date.jpg");
+          }, out);
+        });
+
+        // Signature / Thumb Resizer
+        $("sg-preset").addEventListener("change", function () {
+          if (!this.value) return;
+          var v = this.value.split(",");
+          $("sg-w").value = v[0]; $("sg-h").value = v[1]; $("sg-kb").value = v[2];
+        });
+        $("sg-go").addEventListener("click", function () {
+          var out = $("sg-out");
+          loadImage($("sg-file"), function (img) {
+            var W = parseInt($("sg-w").value, 10) || 140, H = parseInt($("sg-h").value, 10) || 60;
+            var c = newCanvas(W, H), ctx = c.getContext("2d");
+            var s = Math.min(W / img.width, H / img.height);
+            var dw = img.width * s, dh = img.height * s;
+            ctx.drawImage(img, (W - dw) / 2, (H - dh) / 2, dw, dh);
+            if ($("sg-clean").checked) {
+              var d = ctx.getImageData(0, 0, W, H), a = d.data;
+              for (var i = 0; i < a.length; i += 4) {
+                var g = (a[i] * 0.3 + a[i + 1] * 0.59 + a[i + 2] * 0.11);
+                var v = g > 165 ? 255 : g < 110 ? 0 : g;
+                a[i] = a[i + 1] = a[i + 2] = v;
+              }
+              ctx.putImageData(d, 0, 0);
+            }
+            showResult(out, c, "image/jpeg", parseInt($("sg-kb").value, 10) || 0, "signature.jpg");
+          }, out);
+        });
+
+        // ---- print helpers ----
+        var printBox = $("x-print");
+        function esc(s) { return String(s == null ? "" : s).replace(/[&<>]/g, function (m) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;" }[m]; }); }
+        function doPrint(html) { printBox.innerHTML = html; window.print(); }
+        function lines(v) { return String(v || "").split("\n").map(function (s) { return s.trim(); }).filter(Boolean); }
+        function fileToDataURL(input, cb) {
+          var f = input.files && input.files[0];
+          if (!f) { cb(""); return; }
+          var r = new FileReader();
+          r.onload = function () { cb(r.result); };
+          r.onerror = function () { cb(""); };
+          r.readAsDataURL(f);
+        }
+        function today() { return new Date().toLocaleDateString("en-GB"); }
+
+        // Resume
+        $("cv-print").addEventListener("click", function () {
+          fileToDataURL($("cv-photo"), function (photo) {
+            var h = '<div class="top"><div><h1>' + esc($("cv-name").value || "Naam") + "</h1><p>" +
+              [esc($("cv-addr").value), esc($("cv-phone").value), esc($("cv-email").value)].filter(Boolean).join(" · ") + "</p></div>" +
+              (photo ? '<img class="photo" src="' + photo + '" alt="" />' : "") + "</div>";
+            if ($("cv-obj").value.trim()) h += "<h2>Career Objective</h2><p>" + esc($("cv-obj").value) + "</p>";
+            var edu = lines($("cv-edu").value);
+            if (edu.length) h += "<h2>Education</h2><table><tbody>" + edu.map(function (l) {
+              var parts = l.split(/\s*[–\-|,]\s*/);
+              return "<tr>" + parts.slice(0, 4).map(function (p) { return "<td>" + esc(p) + "</td>"; }).join("") + "</tr>";
+            }).join("") + "</tbody></table>";
+            var exp = lines($("cv-exp").value);
+            if (exp.length) h += "<h2>Experience</h2><p>" + exp.map(esc).join("<br>") + "</p>";
+            if ($("cv-skills").value.trim()) h += "<h2>Skills</h2><p>" + esc($("cv-skills").value) + "</p>";
+            if ($("cv-lang").value.trim()) h += "<h2>Languages</h2><p>" + esc($("cv-lang").value) + "</p>";
+            var pers = lines($("cv-pers").value);
+            if (pers.length) h += "<h2>Personal Details</h2><p>" + pers.map(esc).join("<br>") + "</p>";
+            h += "<h2>Declaration</h2><p>Main ghoshna karta/karti hoon ki upar di gayi sabhi jaankari sach hai.</p>" +
+              '<table style="border:0"><tr><td style="border:0">Sthan: ' + esc($("cv-place").value) + "<br>Date: " + today() +
+              '</td><td class="r" style="border:0">(' + esc($("cv-name").value) + ")</td></tr></table>";
+            doPrint(h);
+          });
+        });
+
+        // Biodata
+        $("bd-print").addEventListener("click", function () {
+          fileToDataURL($("bd-photo"), function (photo) {
+            function row(k, id) { var v = $(id).value; return v ? "<tr><th>" + k + "</th><td>" + esc(v) + "</td></tr>" : ""; }
+            var h = '<div class="top"><div><h1 style="text-align:left">॥ Shubh Vivah ॥</h1><p>' + esc($("bd-name").value || "") + " ka Biodata</p></div>" +
+              (photo ? '<img class="photo" src="' + photo + '" alt="" />' : "") + "</div>";
+            h += "<h2>Vyaktigat Jaankari</h2><table>" + row("Naam", "bd-name") + row("Janm tithi", "bd-dob") + row("Janm samay", "bd-time") +
+              row("Janm sthan", "bd-pob") + row("Lambai", "bd-height") + row("Dharm / Jati", "bd-rel") + row("Gotra", "bd-gotra") +
+              row("Shiksha", "bd-edu") + row("Vyavsay / Aay", "bd-job") + "</table>";
+            h += "<h2>Pariwarik Jaankari</h2><table>" + row("Pita", "bd-father") + row("Mata", "bd-mother") +
+              ($("bd-sib").value ? "<tr><th>Bhai-behen</th><td>" + esc($("bd-sib").value) + "</td></tr>" : "") + "</table>";
+            h += "<h2>Sampark</h2><table>" + ($("bd-addr").value ? "<tr><th>Pata</th><td>" + esc($("bd-addr").value) + "</td></tr>" : "") +
+              row("Mobile", "bd-contact") + "</table>";
+            doPrint(h);
+          });
+        });
+
+        // GST Invoice
+        (function () {
+          var wrap = $("in-items"), out = $("in-out");
+          function addItem(name, qty, rate, gst) {
+            var d = document.createElement("div");
+            d.className = "x-item";
+            d.innerHTML = '<div class="x-field"><label>Item</label><input class="x-input" data-f="name" /></div>' +
+              '<div class="x-field"><label>Qty</label><input class="x-input" data-f="qty" type="number" value="1" min="0" step="any" /></div>' +
+              '<div class="x-field"><label>Rate</label><input class="x-input" data-f="rate" type="number" value="0" min="0" step="any" /></div>' +
+              '<div class="x-field"><label>GST %</label><select class="x-input" data-f="gst"><option>0</option><option>5</option><option>12</option><option selected>18</option><option>28</option></select></div>' +
+              '<div class="x-field"><label>HSN</label><input class="x-input" data-f="hsn" /></div>' +
+              '<button class="btn" type="button" aria-label="Item hatayein">✕</button>';
+            wrap.appendChild(d);
+            if (name) d.querySelector('[data-f="name"]').value = name;
+            if (qty) d.querySelector('[data-f="qty"]').value = qty;
+            if (rate) d.querySelector('[data-f="rate"]').value = rate;
+            if (gst) d.querySelector('[data-f="gst"]').value = gst;
+            d.querySelector("button").addEventListener("click", function () { d.remove(); calc(); });
+            [].forEach.call(d.querySelectorAll("input,select"), function (i) { i.addEventListener("input", calc); });
+            calc();
+          }
+          function rows() {
+            return [].slice.call(wrap.children).map(function (d) {
+              var g = function (f) { return d.querySelector('[data-f="' + f + '"]').value; };
+              var qty = parseFloat(g("qty")) || 0, rate = parseFloat(g("rate")) || 0, gst = parseFloat(g("gst")) || 0;
+              var amt = qty * rate, tax = amt * gst / 100;
+              return { name: g("name"), hsn: g("hsn"), qty: qty, rate: rate, gst: gst, amt: amt, tax: tax, total: amt + tax };
+            });
+          }
+          function money(n) { return "₹" + n.toFixed(2); }
+          function calc() {
+            var r = rows();
+            var sub = r.reduce(function (a, b) { return a + b.amt; }, 0);
+            var tax = r.reduce(function (a, b) { return a + b.tax; }, 0);
+            out.innerHTML = '<dl class="x-kv"><dt>Taxable amount</dt><dd>' + money(sub) + "</dd>" +
+              ($("in-type").value === "cs"
+                ? "<dt>CGST</dt><dd>" + money(tax / 2) + "</dd><dt>SGST</dt><dd>" + money(tax / 2) + "</dd>"
+                : "<dt>IGST</dt><dd>" + money(tax) + "</dd>") +
+              "<dt>Grand total</dt><dd>" + money(Math.round(sub + tax)) + "</dd></dl>";
+            return { r: r, sub: sub, tax: tax };
+          }
+          $("in-add").addEventListener("click", function () { addItem(); });
+          $("in-type").addEventListener("change", calc);
+          addItem("", 1, 0, "18");
+          $("in-date").value = new Date().toISOString().slice(0, 10);
+          $("in-print").addEventListener("click", function () {
+            var t = calc(), cs = $("in-type").value === "cs";
+            var h = "<h1>Tax Invoice</h1>" +
+              '<table><tr><td><strong>' + esc($("in-sname").value) + "</strong><br>" + esc($("in-saddr").value) +
+              "<br>GSTIN: " + esc($("in-sgst").value) + "</td><td>Invoice no: " + esc($("in-no").value) +
+              "<br>Date: " + esc($("in-date").value.split("-").reverse().join("-")) + "</td></tr>" +
+              "<tr><td><strong>Bill to:</strong><br>" + esc($("in-bname").value) + "<br>" + esc($("in-baddr").value) +
+              ($("in-bgst").value ? "<br>GSTIN: " + esc($("in-bgst").value) : "") + "</td><td></td></tr></table>";
+            h += '<table><thead><tr><th>#</th><th>Item</th><th>HSN</th><th class="r">Qty</th><th class="r">Rate</th><th class="r">Amount</th><th class="r">GST %</th><th class="r">GST</th><th class="r">Total</th></tr></thead><tbody>' +
+              t.r.map(function (x, i) {
+                return "<tr><td>" + (i + 1) + "</td><td>" + esc(x.name) + "</td><td>" + esc(x.hsn) +
+                  '</td><td class="r">' + x.qty + '</td><td class="r">' + x.rate.toFixed(2) + '</td><td class="r">' + x.amt.toFixed(2) +
+                  '</td><td class="r">' + x.gst + '</td><td class="r">' + x.tax.toFixed(2) + '</td><td class="r">' + x.total.toFixed(2) + "</td></tr>";
+              }).join("") + "</tbody></table>";
+            h += '<table><tr><th>Taxable value</th><td class="r">' + t.sub.toFixed(2) + "</td></tr>" +
+              (cs ? '<tr><th>CGST</th><td class="r">' + (t.tax / 2).toFixed(2) + '</td></tr><tr><th>SGST</th><td class="r">' + (t.tax / 2).toFixed(2) + "</td></tr>"
+                  : '<tr><th>IGST</th><td class="r">' + t.tax.toFixed(2) + "</td></tr>") +
+              '<tr><th>Grand total</th><td class="r"><strong>₹' + Math.round(t.sub + t.tax).toFixed(2) + "</strong></td></tr></table>";
+            h += "<p>Yeh computer se bana invoice hai.</p><p style='text-align:right'>For " + esc($("in-sname").value) + "<br><br>Authorised signatory</p>";
+            doPrint(h);
+          });
+        })();
+
+        // Bank application
+        (function () {
+          function text() {
+            var sub = $("bk-sub").value, name = $("bk-name").value || "____________";
+            var acc = $("bk-acc").value || "____________", mob = $("bk-mob").value || "__________";
+            var subs = { atm: "Naye ATM / Debit card ke liye aavedan", mobile: "Account se mobile number jodne / badalne ke liye aavedan",
+              kyc: "KYC update karne ke liye aavedan", statement: "Account statement ke liye aavedan",
+              cheque: "Cheque book ke liye aavedan", close: "Account band karne ke liye aavedan",
+              aadhaar: "Account se Aadhaar jodne (seeding) ke liye aavedan" };
+            var body = { atm: "mere khaate ke liye naya ATM / Debit card jaari kiya jaaye.",
+              mobile: "mere khaate mein mobile number " + mob + " jod/update kiya jaaye.",
+              kyc: "mere khaate ki KYC update ki jaaye. Aadhaar aur PAN ki chhayaprati saath mein hai.",
+              statement: "mere khaate ka statement pradan kiya jaaye.",
+              cheque: "mere khaate ke liye cheque book jaari ki jaaye.",
+              close: "mere khaate ko band kiya jaaye aur sesh rashi mujhe di jaaye.",
+              aadhaar: "mere khaate se mera Aadhaar number joda (seed) jaaye." }[sub];
+            return "Sewa mein,\nShakha Prabandhak,\n" + ($("bk-bank").value || "____________") + ", " + ($("bk-branch").value || "____________") +
+              "\n\nVishay: " + subs[sub] + "\n\nMahoday,\n\nSavinay nivedan hai ki main " + name +
+              " aapke bank ka khaatadhaarak hoon. Mera account number " + acc + " hai aur mera mobile number " + mob +
+              " hai. Kripya " + body + "\n\nAapki ati kripa hogi.\n\nDhanyavaad\n\nDinank: " + today() +
+              "\nNaam: " + name + "\nAccount no.: " + acc + "\nMobile: " + mob + "\nHastakshar: ____________";
+          }
+          function refresh() { $("bk-text").value = text(); }
+          ["bk-bank", "bk-branch", "bk-name", "bk-acc", "bk-mob", "bk-sub"].forEach(function (id) {
+            $(id).addEventListener("input", refresh); $(id).addEventListener("change", refresh);
+          });
+          refresh();
+          $("bk-print").addEventListener("click", function () { doPrint("<p>" + esc($("bk-text").value) + "</p>"); });
+        })();
+
+        // Affidavit
+        (function () {
+          function text() {
+            var name = $("af-name").value || "____________", f = $("af-father").value || "____________";
+            var age = $("af-age").value || "__", addr = $("af-addr").value || "____________", d = $("af-detail").value || "____________";
+            var claim = {
+              name: "Mere dastavezon mein mera naam alag-alag likha hai. Mera sahi aur poora naam " + d + " hai. Dono naam ek hi vyakti, arthat mere hain.",
+              dob: "Meri sahi janm tithi " + d + " hai. Kuch dastavezon mein galat janm tithi darj ho gayi hai.",
+              income: "Mere pariwar ki varshik aay lagbhag " + d + " rupaye hai aur mera koi anya srot nahi hai.",
+              res: "Main " + d + " ka sthayi niwasi hoon aur pichhle kai varshon se wahin reh raha/rahi hoon.",
+              gen: d
+            }[$("af-type").value];
+            return "SHAPATH PATRA (AFFIDAVIT)\n\nMain, " + name + ", pita/pati " + f + ", umar lagbhag " + age +
+              " varsh, niwasi " + addr + ", shapath lekar bayan karta/karti hoon ki:\n\n1. Main bhartiya nagrik hoon.\n\n2. " + claim +
+              "\n\n3. Yeh shapath patra sambandhit vibhag mein prastut karne ke liye diya ja raha hai.\n\nGHOSHNA\n\nMain ghoshna karta/karti hoon ki upar likhi baatein meri jaankari aur vishwas mein sach hain, isme kuch bhi chhupaya nahi gaya hai.\n\nSthan: " +
+              ($("af-place").value || "____________") + "\nDinank: " + today() + "\n\n\nShapathkarta ke hastakshar\n(" + name + ")";
+          }
+          function refresh() { $("af-text").value = text(); }
+          ["af-type", "af-name", "af-father", "af-age", "af-detail", "af-place", "af-addr"].forEach(function (id) {
+            $(id).addEventListener("input", refresh); $(id).addEventListener("change", refresh);
+          });
+          refresh();
+          $("af-print").addEventListener("click", function () { doPrint("<p>" + esc($("af-text").value) + "</p>"); });
+        })();
+
+        // Rate list
+        $("rt-print").addEventListener("click", function () {
+          var rows = lines($("rt-list").value).map(function (l) {
+            var p = l.split("=");
+            return '<tr><td>' + esc((p[0] || "").trim()) + '</td><td class="r">' + esc((p[1] || "").trim()) + "</td></tr>";
+          }).join("");
+          doPrint("<h1>" + esc($("rt-shop").value) + '</h1><h2>Rate List</h2><table class="rate"><tbody>' + rows +
+            "</tbody></table><p>" + esc($("rt-note").value) + "</p>");
+        });
+
+        // Age calculator
+        (function () {
+          var dob = $("ag-dob"), on = $("ag-on"), out = $("ag-out");
+          on.value = new Date().toISOString().slice(0, 10);
+          function calc() {
+            if (!dob.value || !on.value) { out.innerHTML = "<p>Janm tithi chunein.</p>"; return; }
+            var a = new Date(dob.value), b = new Date(on.value);
+            if (b < a) { out.innerHTML = "<p>Doosri tareekh janm tithi ke baad honi chahiye.</p>"; return; }
+            var y = b.getFullYear() - a.getFullYear(), m = b.getMonth() - a.getMonth(), d = b.getDate() - a.getDate();
+            if (d < 0) { m--; d += new Date(b.getFullYear(), b.getMonth(), 0).getDate(); }
+            if (m < 0) { y--; m += 12; }
+            var days = Math.round((b - a) / 86400000);
+            var next = new Date(b.getFullYear(), a.getMonth(), a.getDate());
+            if (next < b) next = new Date(b.getFullYear() + 1, a.getMonth(), a.getDate());
+            out.innerHTML = '<p class="x-big">' + y + " saal, " + m + " mahine, " + d + " din</p>" +
+              '<dl class="x-kv"><dt>Kul din</dt><dd>' + days.toLocaleString("en-IN") + "</dd>" +
+              "<dt>Kul mahine</dt><dd>" + (y * 12 + m) + "</dd>" +
+              "<dt>Kul hafte</dt><dd>" + Math.floor(days / 7).toLocaleString("en-IN") + "</dd>" +
+              "<dt>Agla janmdin</dt><dd>" + Math.round((next - b) / 86400000) + " din baad</dd></dl>";
+          }
+          dob.addEventListener("input", calc); on.addEventListener("input", calc); calc();
+        })();
+
+        // EMI
+        (function () {
+          var out = $("em-out");
+          function calc() {
+            var P = parseFloat($("em-p").value) || 0, R = parseFloat($("em-r").value) || 0;
+            var n = (parseFloat($("em-n").value) || 0) * parseFloat($("em-u").value);
+            if (!P || !n) { out.innerHTML = "<p>Amount aur samay bharein.</p>"; return; }
+            var r = R / 12 / 100;
+            var emi = r ? P * r * Math.pow(1 + r, n) / (Math.pow(1 + r, n) - 1) : P / n;
+            var total = emi * n;
+            var f = function (v) { return "₹" + Math.round(v).toLocaleString("en-IN"); };
+            out.innerHTML = '<p class="x-big">' + f(emi) + " / mahina</p>" +
+              '<dl class="x-kv"><dt>Kist</dt><dd>' + Math.round(n) + " mahine</dd>" +
+              "<dt>Kul byaaj</dt><dd>" + f(total - P) + "</dd>" +
+              "<dt>Kul bhugtan</dt><dd>" + f(total) + "</dd></dl>";
+          }
+          ["em-p", "em-r", "em-n", "em-u"].forEach(function (id) { $(id).addEventListener("input", calc); $(id).addEventListener("change", calc); });
+          calc();
+        })();
+
+        // GST calculator
+        (function () {
+          var out = $("gs-out");
+          function calc() {
+            var a = parseFloat($("gs-a").value) || 0, r = parseFloat($("gs-r").value) || 0;
+            var base, tax;
+            if ($("gs-m").value === "add") { base = a; tax = a * r / 100; }
+            else { base = a / (1 + r / 100); tax = a - base; }
+            var f = function (v) { return "₹" + v.toFixed(2); };
+            out.innerHTML = '<p class="x-big">' + f(base + tax) + "</p>" +
+              '<dl class="x-kv"><dt>Base amount</dt><dd>' + f(base) + "</dd>" +
+              "<dt>CGST " + (r / 2) + "%</dt><dd>" + f(tax / 2) + "</dd>" +
+              "<dt>SGST " + (r / 2) + "%</dt><dd>" + f(tax / 2) + "</dd>" +
+              "<dt>Kul GST " + r + "%</dt><dd>" + f(tax) + "</dd></dl>";
+          }
+          ["gs-a", "gs-r", "gs-m"].forEach(function (id) { $(id).addEventListener("input", calc); $(id).addEventListener("change", calc); });
+          calc();
+        })();
+
+        // Percentage / CGPA
+        (function () {
+          var out = $("pc-out");
+          function labels() {
+            var m = $("pc-m").value;
+            $("pc-bf").hidden = (m === "cg2p" || m === "p2cg");
+            $("pc-al").textContent = m === "marks" ? "Mile marks" : m === "cg2p" ? "CGPA" : m === "p2cg" ? "Percentage" : "X (%)";
+            $("pc-bl").textContent = m === "marks" ? "Kul marks" : "Y";
+            calc();
+          }
+          function calc() {
+            var m = $("pc-m").value, a = parseFloat($("pc-a").value), b = parseFloat($("pc-b").value);
+            if (isNaN(a)) { out.innerHTML = "<p>Number bharein.</p>"; return; }
+            var res = "", note = "";
+            if (m === "marks") {
+              if (!b) { out.innerHTML = "<p>Kul marks bharein.</p>"; return; }
+              res = (a / b * 100).toFixed(2) + "%"; note = a + " / " + b;
+            } else if (m === "cg2p") { res = (a * 9.5).toFixed(2) + "%"; note = "CGPA " + a + " × 9.5"; }
+            else if (m === "p2cg") { res = (a / 9.5).toFixed(2) + " CGPA"; note = a + "% ÷ 9.5"; }
+            else {
+              if (isNaN(b)) { out.innerHTML = "<p>Y bharein.</p>"; return; }
+              res = (a * b / 100).toFixed(2); note = a + "% of " + b;
+            }
+            out.innerHTML = '<p class="x-big">' + res + '</p><p class="x-count">' + note + "</p>";
+          }
+          $("pc-m").addEventListener("change", labels);
+          $("pc-a").addEventListener("input", calc); $("pc-b").addEventListener("input", calc);
+          labels();
+        })();
+
+        // Date difference
+        (function () {
+          var out = $("dd-out");
+          $("dd-a").value = new Date().toISOString().slice(0, 10);
+          function calc() {
+            var a = $("dd-a").value ? new Date($("dd-a").value) : null;
+            var b = $("dd-b").value ? new Date($("dd-b").value) : null;
+            var n = parseInt($("dd-n").value, 10);
+            var h = "";
+            if (a && b) {
+              var days = Math.round(Math.abs(b - a) / 86400000);
+              h += '<p class="x-big">' + days.toLocaleString("en-IN") + " din</p>" +
+                '<dl class="x-kv"><dt>Hafte</dt><dd>' + Math.floor(days / 7) + " hafte " + (days % 7) + " din</dd>" +
+                "<dt>Mahine (lagbhag)</dt><dd>" + (days / 30.44).toFixed(1) + "</dd></dl>";
+            }
+            if (a && !isNaN(n)) {
+              var c = new Date(a.getTime() + n * 86400000);
+              h += "<p>" + ($("dd-a").value.split("-").reverse().join("-")) + " + " + n + " din = <strong>" +
+                c.toLocaleDateString("en-GB") + "</strong></p>";
+            }
+            out.innerHTML = h || "<p>Tareekh chunein.</p>";
+          }
+          ["dd-a", "dd-b", "dd-n"].forEach(function (id) { $(id).addEventListener("input", calc); });
+          calc();
+        })();
+
+        // WhatsApp direct message
+        (function () {
+          var link = "";
+          function build() {
+            var cc = ($("wa-cc").value || "").replace(/\D/g, "");
+            var num = ($("wa-num").value || "").replace(/\D/g, "");
+            var ok = cc && num.length >= 6;
+            $("wa-err").textContent = ok || !num ? "" : "Poora mobile number likhein.";
+            link = ok ? "https://wa.me/" + cc + num + ($("wa-msg").value ? "?text=" + encodeURIComponent($("wa-msg").value) : "") : "";
+            var a = $("wa-open");
+            if (link) { a.href = link; a.removeAttribute("aria-disabled"); } else { a.href = "#"; a.setAttribute("aria-disabled", "true"); }
+            $("wa-link").textContent = link;
+          }
+          ["wa-cc", "wa-num", "wa-msg"].forEach(function (id) { $(id).addEventListener("input", build); });
+          $("wa-open").addEventListener("click", function (e) { if (!link) e.preventDefault(); });
+          $("wa-copy").addEventListener("click", function () {
+            var btn = this;
+            if (!link) return;
+            function ok() { btn.textContent = "Copy ho gaya ✓"; }
+            if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(link).then(ok, fb); else fb();
+            function fb() {
+              var t = document.createElement("textarea"); t.value = link; t.style.position = "fixed"; t.style.opacity = "0";
+              document.body.appendChild(t); t.select();
+              try { document.execCommand("copy"); ok(); } catch (x) { btn.textContent = "Link select karke copy karein"; }
+              t.remove();
+            }
+          });
+          build();
+        })();
+      })();
+    </script>
+  </body>
+</html>
