@@ -127,3 +127,19 @@ img.x-logo { width: 44px; height: 44px; border-radius: 50%; background: #fff; pa
 .x-drop.is-over { background:#f5f3ff; border-color:#7c3aed; }
 .x-drop__hint { font-size:13px; color:#6b7280; margin:0 0 6px; }
 .x-prev { display:block; max-width:100%; max-height:180px; margin-top:8px; border-radius:8px; object-fit:contain; }
+/* single top menu: icon + label, icons only when tight */
+.x-acts { display:none; }
+.x-menu a { display:inline-flex; align-items:center; gap:5px; }
+.x-menu a i { font-style:normal; }
+@media (max-width: 1180px) { .x-menu a span { display:none; } .x-menu a { padding:8px 9px; font-size:17px; } }
+@media (max-width: 599px) {
+  .x-top { flex-wrap:wrap; row-gap:6px; }
+  .x-menu { display:flex !important; order:3; width:100%; justify-content:space-between; gap:0; }
+  .x-menu a { padding:6px 7px; font-size:18px; }
+}
+.x-tabbar, .x-tabspace { display:none !important; }
+.x-legal ul { padding-left:1.2rem; margin:.4rem 0 1rem; }
+.x-legal li { margin:.35rem 0; line-height:1.5; }
+.x-legal h3 { margin-top:1rem; }
+.x-menu a[aria-current="true"] { background:rgba(255,255,255,.28); }
+.x-jump { bottom: 24px !important; }

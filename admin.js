@@ -16,7 +16,7 @@
 
   // Admin entry: footer link or #admin in URL
   var foot = document.querySelector(".foot");
-  if (foot) { var a = document.createElement("a"); a.href = "#admin"; a.textContent = "Admin"; a.className = "x-admin-link"; foot.appendChild(a); }
+  // Admin link lives in top menu only
   function maybe() { if (location.hash === "#admin" && !pass) login(); }
   window.addEventListener("hashchange", maybe); maybe();
 
