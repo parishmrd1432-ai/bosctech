@@ -1,23 +1,24 @@
 import { J, rand, newSession } from "./_auth.js";
-// POST {action:"send"} -> emails a 6-digit code to ADMIN_EMAIL via Resend.
+// POST {action:"send"} -> emails a 6-digit code to ADMIN_EMAIL via EmailJS REST API (server side).
 // POST {action:"verify", code} -> {ok, token}
 export async function onRequestPost({ request, env }) {
   if (!env.CONTENT) return J({ ok: false, msg: "KV CONTENT not bound" }, 500);
   const b = await request.json().catch(() => ({}));
   if (b.action === "send") {
-    if (!env.RESEND_API_KEY || !env.ADMIN_EMAIL) return J({ ok: false, msg: "Email setup pending (RESEND_API_KEY / ADMIN_EMAIL)" }, 500);
+    if (!env.EMAILJS_SERVICE_ID || !env.EMAILJS_TEMPLATE_ID || !env.EMAILJS_PUBLIC_KEY || !env.EMAILJS_PRIVATE_KEY || !env.ADMIN_EMAIL) return J({ ok: false, msg: "Email setup pending (EmailJS keys / ADMIN_EMAIL)" }, 500);
     if (await env.CONTENT.get("otp_wait")) return J({ ok: false, msg: "1 minute baad dobara bhejein" }, 429);
     const code = String(parseInt(rand(4), 16) % 1000000).padStart(6, "0");
     await env.CONTENT.put("otp", JSON.stringify({ code, tries: 0 }), { expirationTtl: 600 });
     await env.CONTENT.put("otp_wait", "1", { expirationTtl: 60 });
-    const r = await fetch("https://api.resend.com/emails", {
+    const r = await fetch("https://api.emailjs.com/api/v1.0/email/send", {
       method: "POST",
-      headers: { authorization: "Bearer " + env.RESEND_API_KEY, "content-type": "application/json" },
+      headers: { "content-type": "application/json" },
       body: JSON.stringify({
-        from: env.MAIL_FROM || "BOSC Admin <onboarding@resend.dev>",
-        to: [env.ADMIN_EMAIL],
-        subject: "BOSC Admin OTP: " + code,
-        html: `<div style="font-family:sans-serif"><h2>BOSC Admin</h2><p>आपका OTP:</p><p style="font-size:32px;letter-spacing:6px;font-weight:700">${code}</p><p>यह 10 मिनट तक मान्य है। किसी को न बताएं।</p></div>`
+        service_id: env.EMAILJS_SERVICE_ID,
+        template_id: env.EMAILJS_TEMPLATE_ID,
+        user_id: env.EMAILJS_PUBLIC_KEY,
+        accessToken: env.EMAILJS_PRIVATE_KEY,
+        template_params: { to_email: env.ADMIN_EMAIL, passcode: code, otp: code, time: "10 मिनट" }
       })
     });
     if (!r.ok) return J({ ok: false, msg: "Email nahi gaya (" + r.status + ")" }, 502);
