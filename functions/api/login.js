@@ -1,5 +1,7 @@
+import { J, checkPassword, newSession } from "./_auth.js";
 export async function onRequestPost({ request, env }) {
+  if (!env.CONTENT) return J({ ok: false, kv: false, msg: "KV CONTENT not bound" }, 500);
   const { password } = await request.json().catch(() => ({}));
-  const ok = !!env.ADMIN_PASSWORD && password === env.ADMIN_PASSWORD;
-  return new Response(JSON.stringify({ ok, kv: !!env.CONTENT }), { status: ok ? 200 : 401, headers: { "content-type": "application/json" } });
+  if (!(await checkPassword(env, password))) return J({ ok: false, kv: true }, 401);
+  return J({ ok: true, kv: true, token: await newSession(env) });
 }
