@@ -92,6 +92,8 @@
   }
   function imgCanvas(img) { var c = whiteCanvas(img.naturalWidth, img.naturalHeight); c.getContext("2d").drawImage(img, 0, 0); return c; }
   function fail(out, e) { say(out, "⚠️ " + (e && e.message ? e.message : "कुछ गड़बड़ हुई, फिर कोशिश करें।")); }
+  window.BT = { loadScript: loadScript, pdfjs: pdfjs, pdflib: pdflib, readBuf: readBuf, isPdf: isPdf, kb: kb, say: say, wait: wait, openPdf: openPdf,
+    whiteCanvas: whiteCanvas, renderPage: renderPage, jpeg: jpeg, gray: gray, dl: dl, loadImg: loadImg, imgCanvas: imgCanvas, fail: fail, fileList: fileList };
 
   // Sortable file list (used by PDF merger and image merger)
   function fileList(input, listEl) {
@@ -367,7 +369,7 @@
           var k = 1, max = Math.min(doc.numPages, 6);
           function pg() {
             if (k > max) return;
-            return renderPage(doc, k, 300 / 72).then(function (r) { IC.pages.push({ canvas: r.canvas, label: f.name + " · पेज " + k }); k++; return pg(); });
+            return renderPage(doc, k, 400 / 72).then(function (r) { IC.pages.push({ canvas: r.canvas, label: f.name + " · पेज " + k }); k++; return pg(); });
           }
           return pg();
         }).then(next);
@@ -446,55 +448,67 @@
     if (!IC.sel.f) return say(out, "पहले आगे का हिस्सा चुनें।");
     if (!IC.sel.b) return say(out, "अब पीछे का हिस्सा चुनें (ऊपर 'पीछे का हिस्सा' चुनकर खींचें)। सिर्फ एक तरफ चाहिए तो वही दोबारा चुन लें।");
     btn.disabled = true;
-    var dpi = 300, mm = function (v) { return Math.round(v / 25.4 * dpi); };
     var round = $("ic-round").checked, cut = $("ic-cut").checked, copies = +$("ic-copies").value, lay = $("ic-layout").value;
-    var F = cardCanvas(IC.sel.f, dpi, round), B = cardCanvas(IC.sel.b, dpi, round);
-    var S = whiteCanvas(mm(210), mm(297)), x = S.getContext("2d");
-    var gap = mm(6), top = mm(15), left = mm(15);
-    function box(c, X, Y, rot) {
-      x.save();
-      if (rot) { x.translate(X + c.width, Y + c.height); x.rotate(Math.PI); x.drawImage(c, 0, 0); }
-      else x.drawImage(c, X, Y);
-      x.restore();
-      if (cut) { x.save(); x.setLineDash([mm(1.5), mm(1)]); x.strokeStyle = "#9ca3af"; x.lineWidth = 2; x.strokeRect(X - 1, Y - 1, c.width + 2, c.height + 2); x.restore(); }
+    var ox = +$("ic-ox").value || 0, oy = +$("ic-oy").value || 0;
+    var F = cardCanvas(IC.sel.f, 600, round), Bk = cardCanvas(IC.sel.b, 600, round);
+    if ($("ic-enh").checked && window.BT.levels) { window.BT.levels(F, 0.8); window.BT.levels(Bk, 0.8); }
+    var fw = IC.sel.f.o === "p" ? 54 : 85.6, fh = IC.sel.f.o === "p" ? 85.6 : 54, bw = IC.sel.b.o === "p" ? 54 : 85.6, bh = IC.sel.b.o === "p" ? 85.6 : 54;
+    var page = [210, 297], pages = [[]], k;
+    function put(pg, c, x, y, w, h, rot) { pg.push({ canvas: c, x: x, y: y, w: w, h: h, rot: rot }); }
+    if (lay === "side") {
+      for (k = 0; k < copies; k++) { var y = 15 + k * (Math.max(fh, bh) + 6); put(pages[0], F, 15, y, fw, fh); put(pages[0], Bk, 15 + fw + 6 + ox, y + oy, bw, bh); }
+    } else if (lay === "fold") {
+      for (k = 0; k < copies; k++) { var X = 15 + (k % 2) * (Math.max(fw, bw) + 12), Y = 15 + Math.floor(k / 2) * (fh + bh + 12); put(pages[0], F, X, Y, fw, fh); put(pages[0], Bk, X, Y + fh, bw, bh, true); }
+    } else if (lay === "4x6") {
+      page = [102, 152]; put(pages[0], F, (102 - fw) / 2, 15, fw, fh); put(pages[0], Bk, (102 - bw) / 2 + ox, 15 + fh + 8 + oy, bw, bh);
+    } else if (lay === "duplex") {
+      pages = [[], []];
+      for (k = 0; k < copies; k++) { var yy = 15 + k * (Math.max(fh, bh) + 8); put(pages[0], F, 15, yy, fw, fh); put(pages[1], Bk, 210 - 15 - bw + ox, yy + oy, bw, bh); }
+    } else { // pvc: one card per page, exact CR80 page
+      page = [fw, fh]; pages = [[], []]; put(pages[0], F, 0, 0, fw, fh); put(pages[1], Bk, ox, oy, bw, bh);
     }
-    var cw = Math.max(F.width, B.width), chh = Math.max(F.height, B.height);
-    for (var k = 0; k < copies; k++) {
-      if (lay === "side") {
-        var Y = top + k * (chh + gap);
-        box(F, left, Y, false); box(B, left + cw + gap, Y, false);
-      } else {
-        var col = k % 2, row = Math.floor(k / 2), X = left + col * (cw + gap * 2), Y2 = top + row * (F.height + B.height + gap * 2);
-        box(F, X, Y2, false); box(B, X, Y2 + F.height, true);
-        if (cut) { x.save(); x.strokeStyle = "#ef4444"; x.lineWidth = 2; x.setLineDash([mm(3), mm(1.5)]); x.beginPath(); x.moveTo(X - mm(4), Y2 + F.height); x.lineTo(X + F.width + mm(4), Y2 + F.height); x.stroke(); x.restore(); }
-      }
-    }
-    if (lay === "fold") { x.fillStyle = "#6b7280"; x.font = mm(3.2) + "px sans-serif"; x.fillText("लाल लाइन पर मोड़ें, फिर किनारे से काटें", left, mm(287)); }
     var name = $("ic-type").value + "-card";
-    jpeg(S, 0.95).then(function (jb) {
-      out.innerHTML = "";
-      var prev = whiteCanvas(F.width + B.width + mm(4), Math.max(F.height, B.height));
-      prev.getContext("2d").drawImage(F, 0, 0); prev.getContext("2d").drawImage(B, F.width + mm(4), 0);
-      var im = new Image(); im.src = prev.toDataURL("image/jpeg", 0.85); im.alt = "कार्ड का आगे और पीछे"; out.appendChild(im);
-      var p = document.createElement("p"); p.className = "x-count"; p.textContent = "A4 शीट · असली साइज़ 85.6 × 54 mm · " + copies + " सेट · प्रिंट करते समय स्केल 100% (Actual size) रखें।"; out.appendChild(p);
-      var jpgBlob = new Blob([jb], { type: "image/jpeg" });
-      dl(out, jpgBlob, "image/jpeg", name + ".jpg", "JPG डाउनलोड");
-      var pr = document.createElement("button"); pr.type = "button"; pr.className = "btn"; pr.textContent = "🖨️ प्रिंट";
-      pr.addEventListener("click", function () {
-        var u = URL.createObjectURL(jpgBlob), w = window.open("", "_blank");
-        if (!w) return say(out, "पॉपअप बंद है; JPG या PDF डाउनलोड करके प्रिंट करें।");
-        w.document.write("<!doctype html><title>Print</title><style>@page{size:A4;margin:0}html,body{margin:0}img{width:210mm;height:297mm;display:block}</style><img src=\"" + u + "\" onload=\"setTimeout(function(){print()},300)\">");
-        w.document.close();
+    // 300 DPI preview/JPG of page 1 (and 2)
+    var dpi = 300, px = function (m) { return Math.round(m / 25.4 * dpi); };
+    var sheets = pages.map(function (items) {
+      var S = whiteCanvas(px(page[0]), px(page[1])), x = S.getContext("2d");
+      items.forEach(function (it) {
+        x.save();
+        if (it.rot) { x.translate(px(it.x + it.w), px(it.y + it.h)); x.rotate(Math.PI); x.drawImage(it.canvas, 0, 0, px(it.w), px(it.h)); }
+        else x.drawImage(it.canvas, px(it.x), px(it.y), px(it.w), px(it.h));
+        x.restore();
+        if (cut && lay !== "pvc") { x.save(); x.setLineDash([px(1.5), px(1)]); x.strokeStyle = "#9ca3af"; x.lineWidth = 2; x.strokeRect(px(it.x), px(it.y), px(it.w), px(it.h)); x.restore(); }
       });
-      out.appendChild(pr);
-      return pdflib().then(function (L) {
-        return L.PDFDocument.create().then(function (pd) {
-          return pd.embedJpg(jb).then(function (img) {
-            pd.addPage([595.28, 841.89]).drawImage(img, { x: 0, y: 0, width: 595.28, height: 841.89 });
-            return pd.save();
-          });
+      if (lay === "fold") { x.fillStyle = "#6b7280"; x.font = px(3.2) + "px sans-serif"; x.fillText("कार्ड के बीच की लाइन पर मोड़ें, फिर किनारे से काटें", 15 / 25.4 * dpi, px(287)); }
+      return S;
+    });
+    function png4k(c) { var s = whiteCanvas(3840, Math.round(3840 * c.height / c.width)); s.getContext("2d").imageSmoothingQuality = "high"; s.getContext("2d").drawImage(c, 0, 0, s.width, s.height); return s; }
+    function blob(c, t, q) { return new Promise(function (ok) { c.toBlob(ok, t, q); }); }
+    Promise.all(sheets.map(function (s) { return blob(s, "image/jpeg", 0.95); })).then(function (jpgs) {
+      out.innerHTML = "";
+      var prev = whiteCanvas(F.width + Bk.width + 40, Math.max(F.height, Bk.height));
+      prev.getContext("2d").drawImage(F, 0, 0); prev.getContext("2d").drawImage(Bk, F.width + 40, 0);
+      var im = new Image(); im.src = prev.toDataURL("image/jpeg", 0.8); im.alt = "कार्ड का आगे और पीछे"; out.appendChild(im);
+      var p = document.createElement("p"); p.className = "x-count";
+      p.textContent = "असली साइज़ 85.6 × 54 mm · कार्ड 600 DPI · प्रिंट करते समय स्केल 100% (Actual size) रखें।" + (lay === "duplex" ? " पेज 2 कागज़ पलटकर छापें; मेल न खाए तो खिसकाव (mm) बदलें।" : "");
+      out.appendChild(p);
+      return window.BT.cardPdf(page, pages, cut && lay !== "pvc").then(function (pb) {
+        dl(out, pb, "application/pdf", name + ".pdf", "PDF डाउनलोड (सबसे अच्छी)");
+      }).catch(function () {}).then(function () {
+        jpgs.forEach(function (j, i) { dl(out, j, "image/jpeg", name + (jpgs.length > 1 ? "-" + (i + 1) : "") + ".jpg", "JPG" + (jpgs.length > 1 ? " पेज " + (i + 1) : "")); });
+        return Promise.all([blob(png4k(F), "image/png"), blob(png4k(Bk), "image/png")]);
+      }).then(function (pn) {
+        dl(out, pn[0], "image/png", name + "-front-4k.png", "4K PNG आगे"); dl(out, pn[1], "image/png", name + "-back-4k.png", "4K PNG पीछे");
+        var pr = document.createElement("button"); pr.type = "button"; pr.className = "btn"; pr.textContent = "🖨️ प्रिंट";
+        pr.addEventListener("click", function () {
+          var w = window.open("", "_blank");
+          if (!w) return say(out, "पॉपअप बंद है; PDF डाउनलोड करके प्रिंट करें।");
+          var html = jpgs.map(function (j) { return "<img src=\"" + URL.createObjectURL(j) + "\">"; }).join("");
+          w.document.write("<!doctype html><title>Print</title><style>@page{size:" + page[0] + "mm " + page[1] + "mm;margin:0}html,body{margin:0}img{width:" + page[0] + "mm;height:" + page[1] + "mm;display:block;page-break-after:always}</style>" + html + "<script>onload=function(){setTimeout(print,300)}<\/script>");
+          w.document.close();
         });
-      }).then(function (pb) { dl(out, pb, "application/pdf", name + ".pdf", "PDF डाउनलोड"); }).catch(function () { /* JPG still available */ });
+        out.appendChild(pr);
+      });
     }).catch(function (e) { fail(out, e); }).then(function () { btn.disabled = false; });
   });
 })();
