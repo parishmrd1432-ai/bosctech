@@ -109,6 +109,8 @@
       .x-tool .links { display: flex; flex-wrap: wrap; gap: 8px; }
       .x-panel[hidden], .x-panel [hidden] { display: none !important; }
       .x-doc-print { display: none; }
+      .x-type-src { font: 18px/1.7 var(--sans); padding: 12px; border: 1px solid var(--stroke-secondary); border-radius: 10px; margin-bottom: 10px; user-select: none; }
+      .x-type-src .ok { color: #15803d; } .x-type-src .bad { color: #fff; background: #dc2626; border-radius: 2px; } .x-type-src .cur { border-bottom: 2px solid currentColor; }
       @media print {
         body > *:not(.x-doc-print) { display: none !important; }
         body { background: white; }
@@ -271,7 +273,7 @@
   <p class="x-empty" id="services-empty" hidden data-i18n="sv_empty">No service found. Send an enquiry, we will help.</p>
 </section>
         <section class="stats" aria-label="BOSC एक नज़र में">
-          <div class="stat"><span class="stat__fig">34</span><span class="stat__label">Free tools</span></div>
+          <div class="stat"><span class="stat__fig">40</span><span class="stat__label">Free tools</span></div>
           <div class="stat"><span class="stat__fig">36</span><span class="stat__label" data-i18n="st_s">Services</span></div>
           <div class="stat"><span class="stat__fig">₹0</span><span class="stat__label">टूल्स की फीस</span></div>
         </section>
@@ -279,7 +281,7 @@
         <section class="section" id="tools" data-nav="Tools">
           <div class="head">
             <p class="head__eyebrow">Smart Tools</p>
-            <h2>34 टूल्स, सीधे ब्राउज़र में। कार्ड दबाएं, टूल खुलेगा।</h2>
+            <h2>40 टूल्स, सीधे ब्राउज़र में। कार्ड दबाएं, टूल खुलेगा।</h2>
             <p class="head__sub">फोटो और डेटा आपके फोन से बाहर नहीं जाता।</p>
           </div>
           <div class="x-search">
@@ -309,6 +311,12 @@
             <div data-tool="joint" data-cat="photo"><p class="x-cat">Photo Tools</p><h3>Joint Photo Maker</h3><p>दो लोगों की फोटो से एक जॉइंट फोटो और शीट।</p><button class="btn" type="button">खोलें</button></div>
             <div data-tool="qr" data-cat="util"><p class="x-cat">Utilities</p><h3>QR Code Generator</h3><p>लिंक, UPI पेमेंट, WhatsApp या फोन का QR।</p><button class="btn" type="button">खोलें</button></div>
             <div data-tool="gold" data-cat="calc"><p class="x-cat">Calculators</p><h3>Gold &amp; Silver Calculator</h3><p>भाव, कैरेट, मेकिंग और GST से कुल कीमत।</p><button class="btn" type="button">खोलें</button></div>
+            <div data-tool="salary" data-cat="doc"><p class="x-cat">Document Tools</p><h3>Salary Slip</h3><p>PF, HRA, TDS के साथ, रकम शब्दों में।</p><button class="btn" type="button">खोलें</button></div>
+            <div data-tool="cover" data-cat="doc"><p class="x-cat">Document Tools</p><h3>Cover Letter</h3><p>नौकरी के आवेदन के लिए अंग्रेज़ी पत्र।</p><button class="btn" type="button">खोलें</button></div>
+            <div data-tool="agree" data-cat="doc"><p class="x-cat">Document Tools</p><h3>Agreement Format</h3><p>किरायानामा, गाड़ी बिक्री, उधार इकरारनामा।</p><button class="btn" type="button">खोलें</button></div>
+            <div data-tool="vcard" data-cat="doc"><p class="x-cat">Document Tools</p><h3>Visiting Card</h3><p>4 डिज़ाइन, A4 पर 10 कार्ड।</p><button class="btn" type="button">खोलें</button></div>
+            <div data-tool="stamp" data-cat="photo"><p class="x-cat">Photo Tools</p><h3>Stamp Maker</h3><p>गोल या चौकोर मुहर, पारदर्शी PNG।</p><button class="btn" type="button">खोलें</button></div>
+            <div data-tool="typing" data-cat="util"><p class="x-cat">Utilities</p><h3>Typing Test</h3><p>हिंदी और English, WPM और सटीकता।</p><button class="btn" type="button">खोलें</button></div>
             <div data-tool="resize" data-cat="photo"><p class="x-cat">Photo Tools</p><h3>Image Resizer to KB</h3><p>फोटो को 20 KB, 50 KB जैसे सही साइज़ में लाएं।</p><button class="btn" type="button">खोलें</button></div>
             <div data-tool="passport" data-cat="photo"><p class="x-cat">Photo Tools</p><h3>Passport Photo Sheet</h3><p>एक फोटो से A4 या 10 पेपर साइज़ पर पासपोर्ट फोटो, कटिंग लाइन के साथ।</p><button class="btn" type="button">खोलें</button></div>
             <div data-tool="joiner" data-cat="photo"><p class="x-cat">Photo Tools</p><h3>Photo + Signature Joiner</h3><p>फोटो और साइन एक इमेज में, फॉर्म के लिए।</p><button class="btn" type="button">खोलें</button></div>
@@ -667,6 +675,149 @@
           </div>
           <button class="btn" type="button" id="jt-go">जॉइंट फोटो बनाएं</button>
           <div class="x-out" id="jt-out"></div>
+        </div>
+
+        <!-- Salary Slip -->
+        <div class="x-tool" data-panel="salary" hidden>
+          <div class="x-row">
+            <div class="x-field"><label for="sl-co">कंपनी / दुकान का नाम</label><input class="x-input" id="sl-co" type="text" /></div>
+            <div class="x-field"><label for="sl-addr">पता</label><input class="x-input" id="sl-addr" type="text" /></div>
+            <div class="x-field"><label for="sl-month">महीना</label><input class="x-input" id="sl-month" type="month" /></div>
+          </div>
+          <div class="x-row">
+            <div class="x-field"><label for="sl-name">कर्मचारी का नाम</label><input class="x-input" id="sl-name" type="text" /></div>
+            <div class="x-field"><label for="sl-id">कर्मचारी ID</label><input class="x-input" id="sl-id" type="text" /></div>
+            <div class="x-field"><label for="sl-des">पद</label><input class="x-input" id="sl-des" type="text" /></div>
+          </div>
+          <div class="x-row">
+            <div class="x-field"><label for="sl-days">काम के दिन</label><input class="x-input" id="sl-days" type="number" min="0" /></div>
+            <div class="x-field"><label for="sl-bank">बैंक खाता (आखिरी 4 अंक)</label><input class="x-input" id="sl-bank" type="text" maxlength="4" /></div>
+            <div class="x-field"><label for="sl-pan">PAN / UAN (वैकल्पिक)</label><input class="x-input" id="sl-pan" type="text" /></div>
+          </div>
+          <p class="x-hint">कमाई (₹ महीने की)</p>
+          <div class="x-row">
+            <div class="x-field"><label for="sl-basic">Basic</label><input class="x-input sl-e" id="sl-basic" type="number" min="0" /></div>
+            <div class="x-field"><label for="sl-da">DA</label><input class="x-input sl-e" id="sl-da" type="number" min="0" /></div>
+            <div class="x-field"><label for="sl-hra">HRA</label><input class="x-input sl-e" id="sl-hra" type="number" min="0" /></div>
+            <div class="x-field"><label for="sl-conv">Conveyance</label><input class="x-input sl-e" id="sl-conv" type="number" min="0" /></div>
+            <div class="x-field"><label for="sl-oth">अन्य भत्ता</label><input class="x-input sl-e" id="sl-oth" type="number" min="0" /></div>
+          </div>
+          <p class="x-hint">कटौती (₹)</p>
+          <div class="x-row">
+            <div class="x-field"><label for="sl-pf">PF</label><input class="x-input" id="sl-pf" type="number" min="0" /></div>
+            <div class="x-field"><label for="sl-esi">ESI</label><input class="x-input" id="sl-esi" type="number" min="0" /></div>
+            <div class="x-field"><label for="sl-pt">Professional Tax</label><input class="x-input" id="sl-pt" type="number" min="0" /></div>
+            <div class="x-field"><label for="sl-tds">TDS</label><input class="x-input" id="sl-tds" type="number" min="0" /></div>
+            <div class="x-field"><label for="sl-od">अन्य / एडवांस</label><input class="x-input" id="sl-od" type="number" min="0" /></div>
+          </div>
+          <label class="x-check"><input type="checkbox" id="sl-autopf" /> PF अपने आप: (Basic + DA) का 12%</label>
+          <button class="btn" type="button" id="sl-go">सैलरी स्लिप देखें</button>
+          <div class="x-out" id="sl-out"></div>
+        </div>
+
+        <!-- Typing Test -->
+        <div class="x-tool" data-panel="typing" hidden>
+          <div class="x-row">
+            <div class="x-field"><label for="ty-lang">भाषा</label><select class="x-input" id="ty-lang"><option value="en">English</option><option value="hi">हिंदी (यूनिकोड)</option></select></div>
+            <div class="x-field"><label for="ty-time">समय</label><select class="x-input" id="ty-time"><option value="60">1 मिनट</option><option value="120">2 मिनट</option><option value="300">5 मिनट</option><option value="600">10 मिनट</option></select></div>
+            <div class="x-field"><label for="ty-p">पैराग्राफ</label><select class="x-input" id="ty-p"><option value="0">1</option><option value="1">2</option><option value="2">3</option></select></div>
+          </div>
+          <div class="x-type-src" id="ty-src"></div>
+          <textarea class="x-input" id="ty-in" rows="5" placeholder="यहाँ टाइप करना शुरू करें, समय अपने आप चलेगा" spellcheck="false" autocomplete="off"></textarea>
+          <div class="x-row"><button class="btn" type="button" id="ty-reset">दोबारा शुरू</button><p class="x-count" id="ty-live">समय: —</p></div>
+          <div class="x-out" id="ty-out"></div>
+        </div>
+
+        <!-- Visiting Card -->
+        <div class="x-tool" data-panel="vcard" hidden>
+          <p class="x-hint">3.5 × 2 इंच का विज़िटिंग कार्ड, A4 पर 10 कार्ड प्रिंट के लिए।</p>
+          <div class="x-row">
+            <div class="x-field"><label for="vc-biz">दुकान / कंपनी</label><input class="x-input" id="vc-biz" type="text" /></div>
+            <div class="x-field"><label for="vc-tag">एक लाइन (काम)</label><input class="x-input" id="vc-tag" type="text" /></div>
+          </div>
+          <div class="x-row">
+            <div class="x-field"><label for="vc-name">नाम</label><input class="x-input" id="vc-name" type="text" /></div>
+            <div class="x-field"><label for="vc-role">पद</label><input class="x-input" id="vc-role" type="text" /></div>
+            <div class="x-field"><label for="vc-phone">मोबाइल</label><input class="x-input" id="vc-phone" type="tel" /></div>
+          </div>
+          <div class="x-row">
+            <div class="x-field"><label for="vc-email">ईमेल</label><input class="x-input" id="vc-email" type="email" /></div>
+            <div class="x-field"><label for="vc-addr">पता</label><input class="x-input" id="vc-addr" type="text" /></div>
+            <div class="x-field"><label for="vc-logo">लोगो (वैकल्पिक)</label><input class="x-input" type="file" id="vc-logo" accept="image/*" /></div>
+          </div>
+          <div class="x-row">
+            <div class="x-field"><label for="vc-theme">डिज़ाइन</label><select class="x-input" id="vc-theme"><option value="0">नीला पट्टा</option><option value="1">हरा कोना</option><option value="2">गहरा (डार्क)</option><option value="3">सादा सफ़ेद</option></select></div>
+            <div class="x-field"><label for="vc-color">मुख्य रंग</label><input class="x-input" id="vc-color" type="color" value="#1d4ed8" /></div>
+          </div>
+          <button class="btn" type="button" id="vc-go">कार्ड बनाएं</button>
+          <div class="x-out" id="vc-out"></div>
+        </div>
+
+        <!-- Stamp Maker -->
+        <div class="x-tool" data-panel="stamp" hidden>
+          <p class="x-hint">अपनी दुकान/संस्था की मुहर की डिजिटल फोटो (पारदर्शी PNG)। सिर्फ अपनी ही संस्था के लिए इस्तेमाल करें।</p>
+          <div class="x-row">
+            <div class="x-field"><label for="st-shape">आकार</label><select class="x-input" id="st-shape"><option value="round">गोल</option><option value="rect">चौकोर</option></select></div>
+            <div class="x-field"><label for="st-color">रंग</label><select class="x-input" id="st-color"><option value="#1e3a8a">नीला</option><option value="#5b21b6">बैंगनी</option><option value="#b91c1c">लाल</option><option value="#111827">काला</option></select></div>
+          </div>
+          <div class="x-row">
+            <div class="x-field"><label for="st-top">ऊपर का नाम</label><input class="x-input" id="st-top" type="text" /></div>
+            <div class="x-field"><label for="st-mid">बीच में</label><input class="x-input" id="st-mid" type="text" value="★" /></div>
+            <div class="x-field"><label for="st-bot">नीचे (जगह)</label><input class="x-input" id="st-bot" type="text" /></div>
+          </div>
+          <label class="x-check"><input type="checkbox" id="st-ink" checked /> असली मुहर जैसा हल्का धब्बा</label>
+          <button class="btn" type="button" id="st-go">मुहर बनाएं</button>
+          <div class="x-out" id="st-out"></div>
+        </div>
+
+        <!-- Agreement Format -->
+        <div class="x-tool" data-panel="agree" hidden>
+          <p class="x-hint">सिर्फ नमूना फॉर्मेट है। स्टांप पेपर, नोटरी या रजिस्ट्री की ज़रूरत अपने वकील या दफ़्तर से पूछें।</p>
+          <div class="x-row">
+            <div class="x-field"><label for="ag-type">एग्रीमेंट</label><select class="x-input" id="ag-type"><option value="rent">मकान किराया</option><option value="shop">दुकान किराया</option><option value="vehicle">गाड़ी बिक्री</option><option value="loan">उधार / लोन</option></select></div>
+            <div class="x-field"><label for="ag-date">तारीख</label><input class="x-input" id="ag-date" type="date" /></div>
+            <div class="x-field"><label for="ag-place">जगह</label><input class="x-input" id="ag-place" type="text" /></div>
+          </div>
+          <div class="x-row">
+            <div class="x-field"><label for="ag-a" id="ag-al">पहला पक्ष (मकान मालिक) नाम, पिता का नाम, पता</label><textarea class="x-input" id="ag-a" rows="2"></textarea></div>
+            <div class="x-field"><label for="ag-b" id="ag-bl">दूसरा पक्ष (किरायेदार) नाम, पिता का नाम, पता</label><textarea class="x-input" id="ag-b" rows="2"></textarea></div>
+          </div>
+          <div class="x-field"><label for="ag-what" id="ag-wl">संपत्ति का विवरण</label><textarea class="x-input" id="ag-what" rows="2"></textarea></div>
+          <div class="x-row">
+            <div class="x-field"><label for="ag-amt" id="ag-ml">मासिक किराया ₹</label><input class="x-input" id="ag-amt" type="number" min="0" /></div>
+            <div class="x-field"><label for="ag-dep" id="ag-dl">एडवांस / सिक्योरिटी ₹</label><input class="x-input" id="ag-dep" type="number" min="0" /></div>
+            <div class="x-field"><label for="ag-term" id="ag-tl">अवधि (महीने)</label><input class="x-input" id="ag-term" type="number" min="1" value="11" /></div>
+          </div>
+          <div class="x-row">
+            <div class="x-field"><label for="ag-w1">गवाह 1</label><input class="x-input" id="ag-w1" type="text" /></div>
+            <div class="x-field"><label for="ag-w2">गवाह 2</label><input class="x-input" id="ag-w2" type="text" /></div>
+            <div class="x-field"><label for="ag-top">ऊपर खाली जगह (स्टांप पेपर)</label><select class="x-input" id="ag-top"><option value="0">नहीं</option><option value="90">हाँ, लगभग आधा पेज</option></select></div>
+          </div>
+          <button class="btn" type="button" id="ag-go">फॉर्मेट बनाएं</button>
+          <textarea class="x-input" id="ag-text" rows="14" hidden></textarea>
+          <button class="btn" type="button" id="ag-print" hidden>🖨️ प्रिंट</button>
+        </div>
+
+        <!-- Cover Letter -->
+        <div class="x-tool" data-panel="cover" hidden>
+          <div class="x-row">
+            <div class="x-field"><label for="cl-name">Your name</label><input class="x-input" id="cl-name" type="text" /></div>
+            <div class="x-field"><label for="cl-phone">Mobile</label><input class="x-input" id="cl-phone" type="tel" /></div>
+            <div class="x-field"><label for="cl-email">Email</label><input class="x-input" id="cl-email" type="email" /></div>
+          </div>
+          <div class="x-row">
+            <div class="x-field"><label for="cl-post">Post applied for</label><input class="x-input" id="cl-post" type="text" /></div>
+            <div class="x-field"><label for="cl-co">Company / Office</label><input class="x-input" id="cl-co" type="text" /></div>
+            <div class="x-field"><label for="cl-to">To (HR / Manager name, optional)</label><input class="x-input" id="cl-to" type="text" /></div>
+          </div>
+          <div class="x-row">
+            <div class="x-field"><label for="cl-qual">Qualification</label><input class="x-input" id="cl-qual" type="text" placeholder="B.A., ADCA" /></div>
+            <div class="x-field"><label for="cl-exp">Experience</label><input class="x-input" id="cl-exp" type="text" placeholder="2 years as data entry operator / Fresher" /></div>
+          </div>
+          <div class="x-field"><label for="cl-skills">Skills (comma)</label><input class="x-input" id="cl-skills" type="text" placeholder="MS Office, Hindi & English typing, Tally" /></div>
+          <button class="btn" type="button" id="cl-go">Make letter</button>
+          <textarea class="x-input" id="cl-text" rows="14" hidden></textarea>
+          <button class="btn" type="button" id="cl-print" hidden>🖨️ Print</button>
         </div>
 
         <!-- Image Resizer to KB -->
@@ -1834,6 +1985,7 @@ document.addEventListener("visibilitychange",function(){if(document.hidden)clear
 })();</script>
 <script src="tools2.js" defer></script>
 <script src="tools3.js" defer></script>
+<script src="tools4.js" defer></script>
 <script src="admin.js" defer></script>
 <script>if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("/sw.js")});</script>
 
