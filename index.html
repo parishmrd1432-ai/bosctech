@@ -83,6 +83,12 @@
       .x-panel__bar h2 { font: var(--type-heading); margin: 0; }
       .x-panel__bar button { cursor: pointer; }
       .x-panel__body { max-width: 720px; margin: 0 auto; padding: 24px var(--gutter) 120px; }
+      .x-list { display: grid; gap: 6px; padding-left: 0; list-style: none; margin: 0; }
+      .x-list li { display: flex; align-items: center; gap: 6px; padding: 8px 10px; border: 1px solid var(--border, #ddd); border-radius: 10px; font-size: 14px; }
+      .x-list li span { flex: 1; overflow-wrap: anywhere; }
+      .x-mini { min-width: 36px; height: 36px; border-radius: 8px; border: 1px solid var(--border, #ccc); background: #fff; cursor: pointer; font-size: 16px; }
+      .x-ic-stage { width: 100%; overflow: hidden; border: 1px solid var(--border, #ddd); border-radius: 10px; background: #f3f4f6; }
+      .x-ic-stage canvas { display: block; max-width: 100%; touch-action: none; cursor: crosshair; }
       .x-tool { display: grid; gap: 14px; }
       .x-tool > p.x-hint { color: var(--text-secondary); }
       .x-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; }
@@ -265,7 +271,7 @@
   <p class="x-empty" id="services-empty" hidden data-i18n="sv_empty">No service found. Send an enquiry, we will help.</p>
 </section>
         <section class="stats" aria-label="BOSC एक नज़र में">
-          <div class="stat"><span class="stat__fig">20</span><span class="stat__label">Free tools</span></div>
+          <div class="stat"><span class="stat__fig">24</span><span class="stat__label">Free tools</span></div>
           <div class="stat"><span class="stat__fig">36</span><span class="stat__label" data-i18n="st_s">Services</span></div>
           <div class="stat"><span class="stat__fig">₹0</span><span class="stat__label">टूल्स की फीस</span></div>
         </section>
@@ -273,7 +279,7 @@
         <section class="section" id="tools" data-nav="Tools">
           <div class="head">
             <p class="head__eyebrow">Smart Tools</p>
-            <h2>20 टूल्स, सीधे ब्राउज़र में। कार्ड दबाएं, टूल खुलेगा।</h2>
+            <h2>24 टूल्स, सीधे ब्राउज़र में। कार्ड दबाएं, टूल खुलेगा।</h2>
             <p class="head__sub">फोटो और डेटा आपके फोन से बाहर नहीं जाता।</p>
           </div>
           <div class="x-search">
@@ -282,12 +288,17 @@
           </div>
           <div class="x-filters" role="group" aria-label="Category">
             <button class="x-filter" type="button" data-cat="all" aria-pressed="true">All</button>
+            <button class="x-filter" type="button" data-cat="pdf" aria-pressed="false">PDF Tools</button>
             <button class="x-filter" type="button" data-cat="photo" aria-pressed="false">Photo Tools</button>
             <button class="x-filter" type="button" data-cat="doc" aria-pressed="false">Document Makers</button>
             <button class="x-filter" type="button" data-cat="calc" aria-pressed="false">Calculators</button>
             <button class="x-filter" type="button" data-cat="util" aria-pressed="false">Utilities</button>
           </div>
           <div class="cards x-tools" id="tool-grid">
+            <div data-tool="pdfkb" data-cat="pdf"><p class="x-cat">PDF Tools</p><h3>PDF Compressor to KB</h3><p>PDF को MB से KB में, ग्राहक के बताए साइज़ में, साफ़ क्वालिटी के साथ।</p><button class="btn" type="button">खोलें</button></div>
+            <div data-tool="pdfmerge" data-cat="pdf"><p class="x-cat">PDF Tools</p><h3>PDF Merger</h3><p>कई PDF और फोटो को क्रम से एक PDF में जोड़ें।</p><button class="btn" type="button">खोलें</button></div>
+            <div data-tool="imgmerge" data-cat="photo"><p class="x-cat">Photo Tools</p><h3>Image Merger</h3><p>कई फोटो एक फोटो में: ऊपर-नीचे, अगल-बगल या ग्रिड।</p><button class="btn" type="button">खोलें</button></div>
+            <div data-tool="idcard" data-cat="pdf"><p class="x-cat">PDF Tools</p><h3>ID Card Print Maker</h3><p>आधार, वोटर, आयुष्मान, ABHA, DL की PDF/फोटो से असली साइज़ कार्ड प्रिंट शीट।</p><button class="btn" type="button">खोलें</button></div>
             <div data-tool="resize" data-cat="photo"><p class="x-cat">Photo Tools</p><h3>Image Resizer to KB</h3><p>फोटो को 20 KB, 50 KB जैसे सही साइज़ में लाएं।</p><button class="btn" type="button">खोलें</button></div>
             <div data-tool="passport" data-cat="photo"><p class="x-cat">Photo Tools</p><h3>Passport Photo Sheet</h3><p>एक फोटो से A4 या 10 पेपर साइज़ पर पासपोर्ट फोटो, कटिंग लाइन के साथ।</p><button class="btn" type="button">खोलें</button></div>
             <div data-tool="joiner" data-cat="photo"><p class="x-cat">Photo Tools</p><h3>Photo + Signature Joiner</h3><p>फोटो और साइन एक इमेज में, फॉर्म के लिए।</p><button class="btn" type="button">खोलें</button></div>
@@ -407,6 +418,78 @@
         <h2 id="panel-title">Tool</h2>
       </div>
       <div class="x-panel__body">
+        <!-- PDF Compressor to KB -->
+        <div class="x-tool" data-panel="pdfkb" hidden>
+          <p class="x-hint">PDF चुनें और ग्राहक जितना KB बताए वो लिखें। टूल पहले बिना क्वालिटी घटाए छोटा करने की कोशिश करता है; फिर भी बड़ी रहे तो उस KB के अंदर सबसे साफ़ क्वालिटी चुनता है।</p>
+          <div class="x-field"><label for="pk-file">PDF फाइल</label><input class="x-input" type="file" id="pk-file" accept="application/pdf,.pdf" /></div>
+          <div class="x-row">
+            <div class="x-field"><label for="pk-kb">अधिकतम साइज़ (KB)</label><input class="x-input" id="pk-kb" type="number" min="20" value="200" /></div>
+            <div class="x-field"><label for="pk-pw">PDF पासवर्ड (अगर है)</label><input class="x-input" id="pk-pw" type="text" autocomplete="off" /></div>
+          </div>
+          <label class="x-check"><input type="checkbox" id="pk-gray" /> ब्लैक-एंड-व्हाइट (और छोटी फाइल)</label>
+          <button class="btn" type="button" id="pk-go">कंप्रेस करें</button>
+          <div class="x-out" id="pk-out"></div>
+        </div>
+
+        <!-- PDF Merger -->
+        <div class="x-tool" data-panel="pdfmerge" hidden>
+          <p class="x-hint">कई PDF और फोटो चुनें। ऊपर-नीचे करके क्रम बदलें, फिर एक PDF बनाएं। फोटो A4 पेज पर फिट होंगी।</p>
+          <div class="x-field"><label for="pm-file">PDF / फोटो (एक से ज़्यादा)</label><input class="x-input" type="file" id="pm-file" accept="application/pdf,.pdf,image/*" multiple /></div>
+          <ol class="x-list" id="pm-list"></ol>
+          <div class="x-row">
+            <div class="x-field"><label for="pm-pw">पासवर्ड वाली PDF का पासवर्ड (अगर है)</label><input class="x-input" id="pm-pw" type="text" autocomplete="off" /></div>
+          </div>
+          <button class="btn" type="button" id="pm-go">PDF जोड़ें</button>
+          <div class="x-out" id="pm-out"></div>
+        </div>
+
+        <!-- Image Merger -->
+        <div class="x-tool" data-panel="imgmerge" hidden>
+          <p class="x-hint">कई फोटो चुनें और एक फोटो में जोड़ें, जैसे आधार का आगे-पीछे या मार्कशीट के पेज।</p>
+          <div class="x-field"><label for="im-file">फोटो (एक से ज़्यादा)</label><input class="x-input" type="file" id="im-file" accept="image/*" multiple /></div>
+          <ol class="x-list" id="im-list"></ol>
+          <div class="x-row">
+            <div class="x-field"><label for="im-layout">लेआउट</label>
+              <select class="x-input" id="im-layout"><option value="v">ऊपर-नीचे</option><option value="h">अगल-बगल</option><option value="g2">2 कॉलम ग्रिड</option><option value="g3">3 कॉलम ग्रिड</option></select></div>
+            <div class="x-field"><label for="im-gap">बीच की जगह (px)</label><input class="x-input" id="im-gap" type="number" min="0" value="20" /></div>
+            <div class="x-field"><label for="im-kb">अधिकतम KB (खाली = पूरी क्वालिटी)</label><input class="x-input" id="im-kb" type="number" min="10" /></div>
+          </div>
+          <button class="btn" type="button" id="im-go">फोटो जोड़ें</button>
+          <div class="x-out" id="im-out"></div>
+        </div>
+
+        <!-- ID Card Maker -->
+        <div class="x-tool" data-panel="idcard" hidden>
+          <p class="x-hint">कार्ड की PDF या फोटो डालें (e-Aadhaar, वोटर, आयुष्मान, ABHA, DL)। फिर फोटो पर उंगली/माउस खींचकर पहले आगे का, फिर पीछे का हिस्सा चुनें। असली कार्ड साइज़ (85.6 × 54 mm) की प्रिंट शीट बनेगी।</p>
+          <div class="x-row">
+            <div class="x-field"><label for="ic-type">कार्ड</label>
+              <select class="x-input" id="ic-type"><option value="aadhaar">आधार कार्ड</option><option value="voter">वोटर ID</option><option value="ayushman">आयुष्मान कार्ड</option><option value="abha">ABHA कार्ड</option><option value="dl">ड्राइविंग लाइसेंस</option><option value="pan">PAN कार्ड</option><option value="other">अन्य कार्ड</option></select></div>
+            <div class="x-field"><label for="ic-pw">PDF पासवर्ड</label><input class="x-input" id="ic-pw" type="text" autocomplete="off" /></div>
+          </div>
+          <p class="x-hint" id="ic-pwhint">e-Aadhaar का पासवर्ड: नाम के पहले 4 अक्षर (CAPITAL) + जन्म का साल, जैसे RAHU1990।</p>
+          <div class="x-field"><label for="ic-file">PDF / फोटो (आगे-पीछे अलग फोटो हों तो दोनों चुनें)</label><input class="x-input" type="file" id="ic-file" accept="application/pdf,.pdf,image/*" multiple /></div>
+          <button class="btn" type="button" id="ic-load">फाइल खोलें</button>
+          <div id="ic-work" hidden>
+            <div class="x-row">
+              <div class="x-field"><label for="ic-page">पेज</label><select class="x-input" id="ic-page"></select></div>
+              <div class="x-field"><label for="ic-side">अभी चुन रहे हैं</label>
+                <select class="x-input" id="ic-side"><option value="f">आगे का हिस्सा (Front)</option><option value="b">पीछे का हिस्सा (Back)</option></select></div>
+              <div class="x-field"><label for="ic-orient">कार्ड दिशा</label>
+                <select class="x-input" id="ic-orient"><option value="l">आड़ा (Landscape)</option><option value="p">खड़ा (Portrait)</option></select></div>
+            </div>
+            <p class="x-hint">खींचकर बॉक्स बनाएं, बॉक्स के अंदर पकड़कर खिसकाएं। हरा = आगे, नीला = पीछे।</p>
+            <div class="x-ic-stage"><canvas id="ic-canvas"></canvas></div>
+            <div class="x-row">
+              <div class="x-field"><label for="ic-copies">कितने सेट</label><select class="x-input" id="ic-copies"><option>1</option><option>2</option><option>3</option><option>4</option></select></div>
+              <div class="x-field"><label for="ic-layout">शीट</label><select class="x-input" id="ic-layout"><option value="side">आगे-पीछे अगल-बगल (A4)</option><option value="fold">ऊपर-नीचे, मोड़कर चिपकाने के लिए (A4)</option></select></div>
+            </div>
+            <label class="x-check"><input type="checkbox" id="ic-cut" checked /> कटिंग लाइन</label> <label class="x-check"><input type="checkbox" id="ic-round" checked /> गोल कोने</label>
+            <button class="btn" type="button" id="ic-go">प्रिंट शीट बनाएं</button>
+          </div>
+          <div class="x-out" id="ic-out"></div>
+          <p class="x-hint">सिर्फ असली कार्ड के मालिक की सहमति से प्रिंट करें। यह सरकारी PVC कार्ड नहीं, प्रिंट कॉपी है।</p>
+        </div>
+
         <!-- Image Resizer to KB -->
         <div class="x-tool" data-panel="resize" hidden>
           <p class="x-hint">फोटो चुनें और अधिकतम KB लिखें। क्वालिटी और साइज़ टूल खुद सेट करेगा।</p>
@@ -1570,6 +1653,7 @@ items[0].classList.add("on");dots.textContent="1 / "+items.length;go();
 var x0=null;box.addEventListener("touchstart",function(e){x0=e.touches[0].clientX},{passive:true});box.addEventListener("touchend",function(e){if(x0==null)return;var d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>40){show(i+(d<0?1:-1));go();}x0=null;});
 document.addEventListener("visibilitychange",function(){if(document.hidden)clearInterval(t);else go();});
 })();</script>
+<script src="tools2.js" defer></script>
 <script src="admin.js" defer></script>
 <script>if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("/sw.js")});</script>
 

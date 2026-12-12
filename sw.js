@@ -1,7 +1,7 @@
 // BOSC PWA: works online and offline.
 // Pages/JS/CSS: network first (fresh when online), cache fallback (offline). Images: cache first.
-const C = "bosc-v19";
-const CORE = ["/", "/index.html", "/theme.css", "/hark.css", "/hark-hero.css", "/hark.js", "/admin.js", "/manifest.json",
+const C = "bosc-v20";
+const CORE = ["/", "/index.html", "/theme.css", "/hark.css", "/hark-hero.css", "/hark.js", "/admin.js", "/tools2.js", "/manifest.json",
   "/icon-192.png", "/icon-512.png", "/logo-96.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(C).then(c => Promise.all(CORE.map(u => c.add(u).catch(() => null)))).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== C).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
