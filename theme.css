@@ -127,15 +127,13 @@ img.x-logo { width: 44px; height: 44px; border-radius: 50%; background: #fff; pa
 .x-drop.is-over { background:#f5f3ff; border-color:#7c3aed; }
 .x-drop__hint { font-size:13px; color:#6b7280; margin:0 0 6px; }
 .x-prev { display:block; max-width:100%; max-height:180px; margin-top:8px; border-radius:8px; object-fit:contain; }
-/* single top menu: icon + label, icons only when tight */
-.x-acts { display:none; }
+/* single top menu with text */
 .x-menu a { display:inline-flex; align-items:center; gap:5px; }
 .x-menu a i { font-style:normal; }
-@media (max-width: 1180px) { .x-menu a span { display:none; } .x-menu a { padding:8px 9px; font-size:17px; } }
-@media (max-width: 599px) {
+@media (max-width: 899px) {
   .x-top { flex-wrap:wrap; row-gap:6px; }
-  .x-menu { display:flex !important; order:3; width:100%; justify-content:space-between; gap:0; }
-  .x-menu a { padding:6px 7px; font-size:18px; }
+  .x-menu { display:flex !important; order:3; width:100%; gap:2px; overflow-x:auto; }
+  .x-menu a { padding:6px 9px; font-size:13px; }
 }
 .x-tabbar, .x-tabspace { display:none !important; }
 .x-legal ul { padding-left:1.2rem; margin:.4rem 0 1rem; }
@@ -143,3 +141,10 @@ img.x-logo { width: 44px; height: 44px; border-radius: 50%; background: #fff; pa
 .x-legal h3 { margin-top:1rem; }
 .x-menu a[aria-current="true"] { background:rgba(255,255,255,.28); }
 .x-jump { bottom: 24px !important; }
+
+.x-foot-links { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-bottom:10px; }
+.x-foot-links a { padding:8px 14px; border-radius:999px; background:#ede9fe; color:#5b21b6; text-decoration:none; font-size:14px; font-weight:600; }
+.x-modal { position:fixed; inset:0; z-index:60; background:rgba(15,10,40,.55); display:flex; align-items:center; justify-content:center; padding:16px; }
+.x-modal[hidden] { display:none; }
+.x-modal__card { background:#fff; color:#1f1f2e; border-radius:18px; padding:18px; width:min(380px,100%); max-height:90vh; overflow:auto; box-shadow:0 20px 50px rgba(0,0,0,.3); margin:0; }
+.x-modal__card img { max-width:100%; height:auto; display:block; margin:0 auto; }

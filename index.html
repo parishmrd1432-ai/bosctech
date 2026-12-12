@@ -144,7 +144,7 @@
     <div class="page" id="top">
       <header class="x-top" id="x-top">
         <a class="x-brand" href="#home"><img class="x-logo" src="logo-96.png" alt="BOSC Tech &amp; Education logo" width="44" height="44" /><span><b>BOSC</b><small>Tech &amp; Education</small></span></a>
-        <nav class="x-menu" aria-label="Main menu"><a href="#home" title="Home"><i aria-hidden="true">🏠</i><span data-i18n="m_home">Home</span></a><a href="#tools" title="Tools"><i aria-hidden="true">🧰</i><span data-i18n="m_tools">Tools</span></a><a href="#services" title="Services"><i aria-hidden="true">📋</i><span data-i18n="m_svc">Services</span></a><a href="#enquiry" title="Enquiry"><i aria-hidden="true">✉️</i><span data-i18n="m_enq">Enquiry</span></a><a href="#faq" title="FAQ"><i aria-hidden="true">❓</i><span data-i18n="m_faq">FAQ</span></a><a href="#contact" title="Contact"><i aria-hidden="true">📞</i><span data-i18n="m_ct">Contact</span></a><a href="#disclaimer" title="Disclaimer"><i aria-hidden="true">⚠️</i><span data-i18n="m_dis">Disclaimer</span></a><a href="#pay" id="top-don" title="Donate"><i aria-hidden="true">❤️</i><span data-i18n="don_btn">Donate</span></a><a href="#admin" title="Admin"><i aria-hidden="true">🔐</i><span data-i18n="m_adm">Admin</span></a></nav>
+        <nav class="x-menu" aria-label="Main menu"><a href="#home"><i aria-hidden="true">🏠</i><span data-i18n="m_home">Home</span></a><a href="#tools"><i aria-hidden="true">🧰</i><span data-i18n="m_tools">Tools</span></a><a href="#services"><i aria-hidden="true">📋</i><span data-i18n="m_svc">Services</span></a><a href="#enquiry"><i aria-hidden="true">✉️</i><span data-i18n="m_enq">Enquiry</span></a><a href="#contact"><i aria-hidden="true">📞</i><span data-i18n="m_ct">Contact</span></a><a href="#pay" id="top-don"><i aria-hidden="true">❤️</i><span data-i18n="don_btn">Donate</span></a><a href="#admin"><i aria-hidden="true">🔐</i><span data-i18n="m_adm">Admin</span></a></nav>
         <div class="x-lang" role="group" aria-label="Language"><button type="button" data-lang="0">EN</button><button type="button" data-lang="1">हिंदी</button><button type="button" data-lang="2">संताली</button></div>
       </header>
       <main class="main">
@@ -387,7 +387,7 @@
           <div class="head"><h2>Aksar puchhe jaane wale sawal.</h2></div>
           <div class="x-faqs">
             <details class="x-faq"><summary>Kitna time lagta hai?</summary><p>Har service ka samay alag hota hai. Sahi samay ke liye enquiry karein ya WhatsApp karein.</p></details>
-            <details class="x-faq"><summary>Payment kaise hota hai?</summary><p>UPI QR code ya UPI ID (9110977117@sbi) se. QR Contact section mein hai.</p></details>
+            <details class="x-faq"><summary>Payment kaise hota hai?</summary><p>UPI QR code ya UPI ID (9110977117@sbi) se. UPI ID aur QR upar menu ke ❤️ Donate button mein milte hain.</p></details>
             <details class="x-faq"><summary>Documents original laane hain?</summary><p>Original + photocopy dono laayein.</p></details>
             
             <details class="x-faq"><summary>Kya ghar baithe enquiry ho sakti hai?</summary><p>Haan, <a class="link" href="#enquiry">enquiry form</a> bharein.</p></details>
@@ -402,25 +402,7 @@
     <a class="btn" href="mailto:parishmrd1432@gmail.com">✉️ <span data-i18n="ct_mail">Email</span></a>
   </div>
   <p class="x-card-line" data-i18n="ct_note">Get all digital services from home — just message us!</p>
-  <div class="x-pay" id="pay">
-    <h3 data-i18n="pay_h">Payment / Donate</h3>
-    <div class="x-pay__box" id="pay-box" hidden>
-      <div class="x-pay__tabs" role="tablist">
-        <button class="btn x-tab is-on" type="button" data-ptab="upi">📲 UPI</button>
-        <button class="btn x-tab" type="button" data-ptab="qr">🔳 QR</button>
-        <button class="btn x-tab" type="button" id="pay-close" aria-label="Band karein">✕</button>
-      </div>
-      <div data-ppanel="upi">
-        <p class="x-pay__id">UPI ID: <strong id="upi-id">9110977117@sbi</strong> <button class="btn x-copy" type="button" id="upi-copy">Copy</button></p>
-        <div class="x-contact"><a class="btn" href="upi://pay?pa=9110977117@sbi&amp;pn=Parish%20Marandi&amp;cu=INR&amp;tn=Donation%20for%20BOSC">📲 UPI app kholein</a></div>
-      </div>
-      <div data-ppanel="qr" hidden>
-        <img src="upi-qr.png" alt="UPI QR code: Parish Marandi, 9110977117@sbi" width="300" height="260" loading="lazy" />
-      </div>
-      <p class="fineprint" data-i18n="pay_note">QR scan karein ya UPI app se pay karein. Buttons phone par UPI app kholte hain.</p>
-    </div>
-  </div>
-</section>
+  </section>
       </main>
         <section class="section" id="disclaimer" data-nav="Disclaimer">
           <div class="head"><p class="head__eyebrow">Disclaimer</p><h2>Disclaimer, Privacy aur Terms</h2></div>
@@ -433,13 +415,13 @@
               <li>Form mein di gayi jaankari sahi hone ki zimmedari aavedak ki hai. Galat jaankari se hua nuksan BOSC ki zimmedari nahi.</li>
               <li>Free tools sirf madad ke liye hain; final print ya upload se pehle result khud check karein.</li>
             </ul>
-            <h3>🔒 Privacy</h3>
+            <h3 id="privacy">🔒 Privacy</h3>
             <ul>
               <li>Photo aur document tools aapke phone/browser mein hi chalte hain; aapki photo hamare server par upload nahi hoti.</li>
               <li>Enquiry ya WhatsApp par di gayi jaankari sirf aapki service ke liye use hoti hai, kisi aur ko nahi di jaati.</li>
               <li>Kabhi bhi OTP, ATM PIN ya password kisi ko na batayein. BOSC phone par OTP nahi maangta.</li>
             </ul>
-            <h3>📜 Terms</h3>
+            <h3 id="terms">📜 Terms</h3>
             <ul>
               <li>Website use karke aap in sharton se sahmat hain.</li>
               <li>Donate swechchha se hai aur wapas nahi hota.</li>
@@ -448,6 +430,7 @@
           </div>
         </section>
       <footer class="foot">
+        <nav class="x-foot-links" aria-label="Footer menu"><a href="#faq">❓ <span data-i18n="m_faq">FAQ</span></a><a href="#privacy">🔒 Privacy</a><a href="#disclaimer">⚠️ <span data-i18n="m_dis">Disclaimer</span></a><a href="#terms">📜 Terms</a></nav>
         <p>© 2026 Baski Online Service Center (BOSC) · 9110977117</p>
       </footer>
     </div>
@@ -747,6 +730,22 @@ Online form = ₹50 se</textarea></div>
         </div>
       </div>
     </div>
+    <div class="x-modal" id="pay-box" hidden><div class="x-pay__box x-modal__card" id="pay-box-card"><h3 data-i18n="don_btn">Donate</h3>
+      <div class="x-pay__tabs" role="tablist">
+        <button class="btn x-tab is-on" type="button" data-ptab="upi">📲 UPI</button>
+        <button class="btn x-tab" type="button" data-ptab="qr">🔳 QR</button>
+        <button class="btn x-tab" type="button" id="pay-close" aria-label="Band karein">✕</button>
+      </div>
+      <div data-ppanel="upi">
+        <p class="x-pay__id">UPI ID: <strong id="upi-id">9110977117@sbi</strong> <button class="btn x-copy" type="button" id="upi-copy">Copy</button></p>
+        <div class="x-contact"><a class="btn" href="upi://pay?pa=9110977117@sbi&amp;pn=Parish%20Marandi&amp;cu=INR&amp;tn=Donation%20for%20BOSC">📲 UPI app kholein</a></div>
+      </div>
+      <div data-ppanel="qr" hidden>
+        <img src="upi-qr.png" alt="UPI QR code: Parish Marandi, 9110977117@sbi" width="300" height="260" loading="lazy" />
+      </div>
+      <p class="fineprint" data-i18n="pay_note">QR scan karein ya UPI app se pay karein. Buttons phone par UPI app kholte hain.</p>
+    </div>
+  </div>
     <div class="x-doc-print" id="x-print" aria-hidden="true"></div>
     <div class="x-jump" aria-label="Jump">
       <button type="button" id="go-top" aria-label="Home (upar jaayein)">▲</button>
@@ -1525,7 +1524,7 @@ document.querySelectorAll('.x-tool').forEach(function(t){var go=t.querySelector(
 var box=document.getElementById("pay-box");
 function tab(t){document.querySelectorAll("[data-ptab]").forEach(function(x){x.classList.toggle("is-on",x.getAttribute("data-ptab")==t)});document.querySelectorAll("[data-ppanel]").forEach(function(p){p.hidden=p.getAttribute("data-ppanel")!=t});}
 document.querySelectorAll("[data-ptab]").forEach(function(x){x.onclick=function(){tab(x.getAttribute("data-ptab"))}});
-window.boscDonate=function(){box.hidden=false;tab("upi");setTimeout(function(){box.scrollIntoView({behavior:"smooth",block:"center"})},60)};if(location.hash=="#pay")window.boscDonate();
-document.getElementById("pay-close").onclick=function(){box.hidden=true;};})();</script>
+window.boscDonate=function(){box.hidden=false;tab("upi");document.body.style.overflow="hidden"};box.addEventListener("click",function(e){if(e.target===box)document.getElementById("pay-close").click()});if(location.hash=="#pay")window.boscDonate();
+document.getElementById("pay-close").onclick=function(){box.hidden=true;document.body.style.overflow="";if(location.hash=="#pay")history.replaceState(null,"",location.pathname)};})();</script>
 </body>
 </html>
