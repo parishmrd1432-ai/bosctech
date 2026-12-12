@@ -96,3 +96,5 @@ img.x-logo { width: 44px; height: 44px; border-radius: 50%; background: #fff; pa
 .x-pay img { max-width: 280px; width: 100%; height: auto; border-radius: 12px; }
 .x-pay .x-contact { justify-content: center; }
 .x-pay__id { margin: .6rem 0; }
+.x-pay__box { margin-top: 1rem; }
+.x-pay__mode { font-weight: 600; margin-bottom: .5rem; }

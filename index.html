@@ -399,13 +399,17 @@
   <p class="x-card-line" data-i18n="ct_note">Get all digital services from home — just message us!</p>
   <div class="x-pay" id="pay">
     <h3 data-i18n="pay_h">Payment / Donate</h3>
-    <img src="upi-qr.png" alt="UPI QR code: Parish Marandi, 9110977117@sbi" width="300" height="260" loading="lazy" />
-    <p class="x-pay__id">UPI ID: <strong id="upi-id">9110977117@sbi</strong> <button class="btn x-copy" type="button" id="upi-copy">Copy</button></p>
     <div class="x-contact">
-      <a class="btn" href="upi://pay?pa=9110977117@sbi&amp;pn=Parish%20Marandi&amp;cu=INR">💳 <span data-i18n="pay_btn">Pay by UPI</span></a>
-      <a class="btn" href="upi://pay?pa=9110977117@sbi&amp;pn=Parish%20Marandi&amp;cu=INR&amp;tn=Donation%20for%20BOSC">❤️ <span data-i18n="don_btn">Donate</span></a>
+      <button class="btn" type="button" data-paymode="pay">💳 <span data-i18n="pay_btn">Pay by UPI</span></button>
+      <button class="btn" type="button" data-paymode="don">❤️ <span data-i18n="don_btn">Donate</span></button>
     </div>
-    <p class="fineprint" data-i18n="pay_note">QR scan karein ya UPI app se pay karein. Buttons phone par UPI app kholte hain.</p>
+    <div class="x-pay__box" id="pay-box" hidden>
+      <p class="x-pay__mode" id="pay-mode"></p>
+      <img src="upi-qr.png" alt="UPI QR code: Parish Marandi, 9110977117@sbi" width="300" height="260" loading="lazy" />
+      <p class="x-pay__id">UPI ID: <strong id="upi-id">9110977117@sbi</strong> <button class="btn x-copy" type="button" id="upi-copy">Copy</button></p>
+      <div class="x-contact"><a class="btn" id="upi-open" href="upi://pay?pa=9110977117@sbi&amp;pn=Parish%20Marandi&amp;cu=INR">📲 UPI app kholein</a><button class="btn" type="button" id="pay-close">✕ Band karein</button></div>
+      <p class="fineprint" data-i18n="pay_note">QR scan karein ya UPI app se pay karein. Buttons phone par UPI app kholte hain.</p>
+    </div>
   </div>
 </section>
       </main>
@@ -1448,6 +1452,9 @@ window.BOSC_set=set;document.querySelectorAll("[data-lang]").forEach(function(b)
 </script>
 <script src="admin.js" defer></script>
 <script>if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("/sw.js")});</script>
-<script>(function(){var b=document.getElementById("upi-copy");if(b)b.onclick=function(){navigator.clipboard&&navigator.clipboard.writeText("9110977117@sbi").then(function(){b.textContent="Copied ✓";setTimeout(function(){b.textContent="Copy"},1500)})}})();</script>
+<script>(function(){var b=document.getElementById("upi-copy");if(b)b.onclick=function(){navigator.clipboard&&navigator.clipboard.writeText("9110977117@sbi").then(function(){b.textContent="Copied ✓";setTimeout(function(){b.textContent="Copy"},1500)})};
+var box=document.getElementById("pay-box"),m=document.getElementById("pay-mode"),o=document.getElementById("upi-open"),base="upi://pay?pa=9110977117@sbi&pn=Parish%20Marandi&cu=INR";
+document.querySelectorAll("[data-paymode]").forEach(function(btn){btn.onclick=function(){var d=btn.getAttribute("data-paymode")=="don";m.textContent=d?"❤️ Donate — dhanyavaad!":"💳 Service payment";o.href=base+(d?"&tn=Donation%20for%20BOSC":"&tn=BOSC%20service%20payment");box.hidden=false;box.scrollIntoView({behavior:"smooth",block:"center"});};});
+document.getElementById("pay-close").onclick=function(){box.hidden=true;};})();</script>
 </body>
 </html>
