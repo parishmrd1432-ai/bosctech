@@ -1565,7 +1565,7 @@ document.querySelectorAll("#services li[data-item]").forEach(function(li){var u=
 var items=[].map.call(src,function(a){var c=a.cloneNode(true);c.classList.add("x-hs");c.removeAttribute("id");box.appendChild(c);return c;});
 var dots=document.createElement("div");dots.className="x-hs-dots";box.appendChild(dots);
 var i=0,t;function show(n){items[i].classList.remove("on");i=(n+items.length)%items.length;items[i].classList.add("on");dots.textContent=(i+1)+" / "+items.length;}
-function go(){clearInterval(t);t=setInterval(function(){show(i+1)},3000);}
+function go(){clearInterval(t);t=setInterval(function(){show(i+1)},6000);}
 items[0].classList.add("on");dots.textContent="1 / "+items.length;go();
 var x0=null;box.addEventListener("touchstart",function(e){x0=e.touches[0].clientX},{passive:true});box.addEventListener("touchend",function(e){if(x0==null)return;var d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>40){show(i+(d<0?1:-1));go();}x0=null;});
 document.addEventListener("visibilitychange",function(){if(document.hidden)clearInterval(t);else go();});

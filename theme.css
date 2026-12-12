@@ -185,14 +185,23 @@ img, canvas, video { max-width:100%; height:auto; }
 section.hero#home { position:relative; overflow:hidden; isolation:isolate; }
 section.hero#home > :not(.x-hero-show) { position:relative; z-index:2; }
 .x-hero-show { position:absolute; inset:0; z-index:0; border-radius:inherit; overflow:hidden; background:#1e1b4b; }
-.x-hero-show::after { content:""; position:absolute; inset:0; z-index:1; pointer-events:none; background:linear-gradient(90deg, rgba(15,10,40,.78) 0%, rgba(15,10,40,.45) 45%, rgba(15,10,40,0) 75%); }
-.x-hero-show .x-hs { position:absolute; inset:0; flex:none; min-height:0; border-radius:0; box-shadow:none; padding:clamp(20px,4vw,48px); justify-content:flex-end; align-items:flex-end; text-align:right; opacity:0; transform:scale(1.04); transition:opacity .7s ease, transform 3.5s ease; pointer-events:none; }
-.x-hero-show .x-hs.on { opacity:1; transform:none; }
-.x-hero-show .x-slide__ico { font-size:clamp(70px,12vw,150px); line-height:1; opacity:.95; }
-.x-hero-show .x-hs b { font-size:clamp(22px,3.6vw,40px); max-width:46%; }
+.x-hero-show::after { content:""; position:absolute; inset:0; z-index:1; pointer-events:none; background:linear-gradient(90deg, rgba(15,10,40,.75) 0%, rgba(15,10,40,.35) 50%, rgba(15,10,40,0) 70%); }
+.x-hero-show .x-hs { position:absolute; inset:0; flex:none; min-height:0; border-radius:0; box-shadow:none; padding:0 clamp(24px,4vw,48px) clamp(28px,4vw,44px); display:flex; flex-direction:row; justify-content:flex-end; align-items:flex-end; gap:14px; text-align:right; opacity:0; transition:opacity .8s ease; pointer-events:none; z-index:2; }
+.x-hero-show .x-hs.on { opacity:1; }
+.x-hero-show .x-slide__ico { font-size:clamp(56px,7vw,96px); line-height:1; order:2; }
+.x-hero-show .x-hs b { font-size:clamp(20px,2.6vw,32px); max-width:30%; order:1; text-shadow:0 2px 8px rgba(0,0,0,.25); }
 .x-hero-show .x-hs small { display:none; }
-.x-hs-dots { position:absolute; right:16px; top:14px; z-index:3; color:#fff; font-size:13px; background:rgba(0,0,0,.35); padding:3px 10px; border-radius:999px; }
-@media (max-width:899px){ .x-hero-show::after { background:linear-gradient(180deg, rgba(15,10,40,.15) 0%, rgba(15,10,40,.75) 60%); } .x-hero-show .x-hs { justify-content:flex-start; padding-top:24px; } .x-hero-show .x-hs b { max-width:60%; } .x-hero-show .x-slide__ico { font-size:64px; } }
+.x-hs-dots { position:absolute; left:50%; transform:translateX(-50%); bottom:10px; z-index:3; color:#fff; font-size:12px; background:rgba(0,0,0,.35); padding:2px 10px; border-radius:999px; }
+/* phone & tablet: slide gets its own strip at the top, text sits below it, no overlap */
+@media (max-width:899px){
+  section.hero#home { padding-top:170px !important; }
+  .x-hero-show { bottom:auto; height:160px; border-radius:inherit; }
+  .x-hero-show::after { display:none; }
+  section.hero#home::before { content:""; position:absolute; inset:160px 0 0; z-index:1; background:#1e1b4b; }
+  .x-hero-show .x-hs { justify-content:center; align-items:center; text-align:left; padding:16px; }
+  .x-hero-show .x-hs b { max-width:65%; font-size:22px; order:2; }
+  .x-hero-show .x-slide__ico { order:1; font-size:56px; }
+}
 @media (prefers-reduced-motion: reduce){ .x-hero-show .x-hs { transition:none; } }
 
 /* ---- services note box ---- */
