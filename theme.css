@@ -181,14 +181,16 @@ img, canvas, video { max-width:100%; height:auto; }
 @media (max-width: 599px) { .x-footer__bottom { justify-content:center; text-align:center; } }
 [hidden] { display:none !important; }
 
-/* ---- big top slider (replaces hero photo) ---- */
-.x-slider[data-big] { margin-top:14px; }
-.x-slider[data-big] .x-slider__head { font-size:18px; }
-.x-slider[data-big] .x-slide { flex:0 0 min(78vw,300px); min-height:190px; padding:20px; border-radius:22px; }
-.x-slider[data-big] .x-slide__ico { font-size:44px; }
-.x-slider[data-big] .x-slide b { font-size:20px; }
-.x-slider[data-big] .x-slide small { font-size:14px; background:rgba(255,255,255,.22); padding:6px 12px; border-radius:999px; align-self:flex-start; }
-@media (min-width:900px){ .x-slider[data-big] .x-slide { flex-basis:300px; min-height:210px; } }
+/* ---- hero: one-by-one service show (replaces photo) ---- */
+.x-hero-show { position:relative; min-height:260px; border-radius:24px; overflow:hidden; margin:0 0 16px; background:#1e1b4b; }
+.x-hero-show .x-hs { position:absolute; inset:0; flex:none; min-height:0; border-radius:0; padding:28px; justify-content:center; align-items:flex-start; opacity:0; transform:scale(1.03); transition:opacity .6s ease, transform .6s ease; pointer-events:none; }
+.x-hero-show .x-hs.on { opacity:1; transform:none; pointer-events:auto; }
+.x-hero-show .x-slide__ico { font-size:64px; }
+.x-hero-show .x-hs b { font-size:clamp(24px,5vw,38px); }
+.x-hero-show .x-hs small { margin-top:10px; font-size:15px; background:rgba(255,255,255,.22); padding:7px 14px; border-radius:999px; }
+.x-hs-dots { position:absolute; right:14px; bottom:12px; color:#fff; font-size:13px; background:rgba(0,0,0,.3); padding:3px 10px; border-radius:999px; }
+@media (min-width:900px){ .x-hero-show { min-height:340px; } }
+@media (prefers-reduced-motion: reduce){ .x-hero-show .x-hs { transition:none; } }
 
 /* ---- services note box ---- */
 #services .head__sub { display:inline-block; margin-top:10px; padding:12px 18px; border-radius:14px; background:linear-gradient(135deg,#fef3c7,#ede9fe); border:1px solid #e9d5ff; color:#4c1d95; font-weight:600; box-shadow:0 4px 14px rgba(109,40,217,.1); }
