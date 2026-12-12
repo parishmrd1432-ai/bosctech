@@ -148,3 +148,35 @@ img.x-logo { width: 44px; height: 44px; border-radius: 50%; background: #fff; pa
 .x-modal[hidden] { display:none; }
 .x-modal__card { background:#fff; color:#1f1f2e; border-radius:18px; padding:18px; width:min(380px,100%); max-height:90vh; overflow:auto; box-shadow:0 20px 50px rgba(0,0,0,.3); margin:0; }
 .x-modal__card img { max-width:100%; height:auto; display:block; margin:0 auto; }
+/* ---- responsive safety (all devices) ---- */
+html, body { max-width:100%; overflow-x:hidden; }
+img, canvas, video { max-width:100%; height:auto; }
+.x-input, select, textarea { max-width:100%; }
+.x-row { flex-wrap:wrap; }
+.x-row > .x-field { min-width:140px; flex:1 1 140px; }
+@media (max-width: 380px) { .x-brand b { font-size:15px; } .x-lang button { padding:5px 7px; font-size:12px; } .x-slide { flex-basis:132px; } }
+@media (min-width: 1400px) { .main { max-width:1280px; margin-inline:auto; } }
+/* ---- professional footer ---- */
+.x-footer { background:linear-gradient(160deg,#1e1b4b,#312e81 55%,#4c1d95); color:#e9e7ff; padding:36px var(--gutter,16px) 18px; margin-top:28px; border-radius:24px 24px 0 0; text-align:left; }
+.x-footer__grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:24px; max-width:1180px; margin:0 auto 20px; }
+.x-footer__col { display:flex; flex-direction:column; gap:7px; }
+.x-footer__col h4 { margin:0 0 4px; color:#fff; font-size:15px; letter-spacing:.3px; }
+.x-footer__col a { color:#d4d0ff; text-decoration:none; font-size:14px; overflow-wrap:anywhere; }
+.x-footer__col a:hover { color:#fff; text-decoration:underline; }
+.x-footer__col p { margin:0; font-size:14px; }
+.x-footer__logo { display:flex; align-items:center; gap:10px; color:#fff !important; text-decoration:none !important; }
+.x-footer__logo img { border-radius:50%; background:#fff; }
+.x-footer__logo b { display:block; font-size:20px; } .x-footer__logo small { opacity:.8; }
+.x-footer__tag { color:#fde68a; font-weight:600; }
+.x-footer__pro { opacity:.85; }
+.x-install-btn { margin-top:8px; align-self:flex-start; border:0; border-radius:999px; padding:10px 16px; font-weight:700; background:#fbbf24; color:#1e1b4b; cursor:pointer; }
+.x-footer .x-foot-links a { background:rgba(255,255,255,.12); color:#fff; }
+.x-footer__bottom { display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; border-top:1px solid rgba(255,255,255,.15); padding-top:14px; max-width:1180px; margin:0 auto; font-size:13px; opacity:.9; }
+.x-net { color:#86efac; } .x-net.is-off { color:#fca5a5; }
+.x-install { text-align:center; }
+.x-install img { margin:0 auto 8px; border-radius:16px; }
+.x-install .x-contact { justify-content:center; }
+.x-install__steps { background:#f5f3ff; border-radius:10px; padding:10px; font-size:14px; }
+.x-btn-ghost { background:#eee !important; color:#333 !important; }
+@media (max-width: 599px) { .x-footer__bottom { justify-content:center; text-align:center; } }
+[hidden] { display:none !important; }

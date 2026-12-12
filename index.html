@@ -405,9 +405,30 @@
   <p class="x-card-line" data-i18n="ct_note">Get all digital services from home — just message us!</p>
   </section>
       </main>
-      <footer class="foot">
+      <footer class="foot x-footer">
+        <div class="x-footer__grid">
+          <div class="x-footer__col x-footer__brand">
+            <a class="x-footer__logo" href="#home"><img src="logo-96.png" alt="BOSC logo" width="52" height="52" loading="lazy" /><span><b>BOSC</b><small>Tech &amp; Education</small></span></a>
+            <p>Baski Online Service Center</p>
+            <p class="x-footer__tag">Tez seva, sahi margdarshan, 100% surakshit.</p>
+            <p class="x-footer__pro" data-i18n="ct_pro">Proprietor: Parish Marandi</p>
+          </div>
+          <div class="x-footer__col">
+            <h4>Quick links</h4>
+            <a href="#home" data-i18n="m_home">Home</a><a href="#services" data-i18n="m_svc">Services</a><a href="#tools" data-i18n="m_tools">Tools</a><a href="#enquiry" data-i18n="m_enq">Enquiry</a><a href="#contact" data-i18n="m_ct">Contact</a>
+          </div>
+          <div class="x-footer__col">
+            <h4>Popular services</h4>
+            <a href="#services">Aadhaar · PAN · Voter ID</a><a href="#services">Income / Caste / Residence</a><a href="#services">Scholarship · Admission</a><a href="#services">Money transfer · Recharge</a><a href="#services">Passport photo · Print</a>
+          </div>
+          <div class="x-footer__col">
+            <h4>Contact</h4>
+            <a href="tel:+919110977117">📞 9110977117</a><a href="https://wa.me/919110977117" target="_blank" rel="noopener">💬 WhatsApp</a><a href="mailto:parishmrd1432@gmail.com">✉️ parishmrd1432@gmail.com</a>
+            <button class="x-install-btn" type="button" id="install-open">📲 App install karein</button>
+          </div>
+        </div>
         <nav class="x-foot-links" aria-label="Footer menu"><a href="#faq">❓ <span data-i18n="m_faq">FAQ</span></a><a href="#privacy" data-legal="privacy">🔒 Privacy</a><a href="#disclaimer" data-legal="disclaimer">⚠️ <span data-i18n="m_dis">Disclaimer</span></a><a href="#terms" data-legal="terms">📜 Terms</a></nav>
-        <p>© 2026 Baski Online Service Center (BOSC) · 9110977117</p>
+        <div class="x-footer__bottom"><span>© 2026 Baski Online Service Center (BOSC). All rights reserved.</span><span class="x-net" id="net-status">● Online</span></div>
       </footer>
     </div>
     <div class="x-panel" id="panel" role="dialog" aria-modal="true" aria-labelledby="panel-title" hidden>
@@ -737,6 +758,13 @@ Online form = ₹50 se</textarea></div>
               <li>Donate swechchha se hai aur wapas nahi hota.</li>
               <li>Sawal ya shikayat ke liye 9110977117 par call/WhatsApp ya parishmrd1432@gmail.com par email karein.</li>
             </ul></div></div></div>
+<div class="x-modal" id="install-box" hidden><div class="x-modal__card x-install">
+      <img src="icon-192.png" alt="BOSC app icon" width="72" height="72" />
+      <h3>BOSC App install karein</h3>
+      <p>Phone ya computer par app ki tarah kholein. Internet na ho tab bhi tools chalenge.</p>
+      <p class="x-install__steps" id="install-steps" hidden></p>
+      <div class="x-contact"><button class="btn" type="button" id="install-go">📲 Install karein</button><button class="btn x-btn-ghost" type="button" id="install-later">Baad mein</button></div>
+    </div></div>
     <div class="x-doc-print" id="x-print" aria-hidden="true"></div>
     <div class="x-jump" aria-label="Jump">
       <button type="button" id="go-top" aria-label="Home (upar jaayein)">▲</button>
@@ -1516,6 +1544,19 @@ document.querySelectorAll("[data-legal]").forEach(function(a){a.addEventListener
 m.querySelectorAll("[data-ltab]").forEach(function(b){b.onclick=function(){show(b.getAttribute("data-ltab"))}});
 document.getElementById("legal-close").onclick=hide;m.addEventListener("click",function(e){if(e.target===m)hide()});
 var h=location.hash.slice(1);if(h=="disclaimer"||h=="privacy"||h=="terms")show(h);})();</script>
+<script>(function(){var dp=null,m=document.getElementById("install-box"),st=document.getElementById("install-steps"),go=document.getElementById("install-go");
+var standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone;var ob=document.getElementById("install-open");
+if(standalone&&ob)ob.hidden=true;
+addEventListener("beforeinstallprompt",function(e){e.preventDefault();dp=e;if(!standalone&&!localStorage.getItem("bosc-inst-later"))setTimeout(open,6000)});
+addEventListener("appinstalled",function(){close();if(ob)ob.hidden=true});
+function open(){if(standalone)return;var ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+ if(dp){st.hidden=true;go.hidden=false}else{go.hidden=true;st.hidden=false;st.innerHTML=ios?"iPhone/iPad: Safari mein niche <b>Share ⬆️</b> dabayein, phir <b>Add to Home Screen</b>.":"Browser menu <b>⋮</b> kholein, phir <b>Install app</b> ya <b>Add to Home screen</b> dabayein."}
+ m.hidden=false;document.body.style.overflow="hidden"}
+function close(){m.hidden=true;document.body.style.overflow=""}
+go.onclick=function(){if(!dp)return;dp.prompt();dp.userChoice.then(function(){dp=null;close()})};
+document.getElementById("install-later").onclick=function(){try{localStorage.setItem("bosc-inst-later","1")}catch(e){}close()};
+m.addEventListener("click",function(e){if(e.target===m)close()});if(ob)ob.onclick=open;
+var ns=document.getElementById("net-status");function net(){if(!ns)return;var on=navigator.onLine;ns.textContent=on?"● Online":"● Offline: tools chalu hain";ns.classList.toggle("is-off",!on)}addEventListener("online",net);addEventListener("offline",net);net();})();</script>
 <script src="admin.js" defer></script>
 <script>if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("/sw.js")});</script>
 <script>(function(){var b=document.getElementById("upi-copy");if(b)b.onclick=function(){navigator.clipboard&&navigator.clipboard.writeText("9110977117@sbi").then(function(){b.textContent="Copied ✓";setTimeout(function(){b.textContent="Copy"},1500)})};
