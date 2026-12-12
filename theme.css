@@ -180,3 +180,41 @@ img, canvas, video { max-width:100%; height:auto; }
 .x-btn-ghost { background:#eee !important; color:#333 !important; }
 @media (max-width: 599px) { .x-footer__bottom { justify-content:center; text-align:center; } }
 [hidden] { display:none !important; }
+
+/* ---- big top slider (replaces hero photo) ---- */
+.x-slider[data-big] { margin-top:14px; }
+.x-slider[data-big] .x-slider__head { font-size:18px; }
+.x-slider[data-big] .x-slide { flex:0 0 min(78vw,300px); min-height:190px; padding:20px; border-radius:22px; }
+.x-slider[data-big] .x-slide__ico { font-size:44px; }
+.x-slider[data-big] .x-slide b { font-size:20px; }
+.x-slider[data-big] .x-slide small { font-size:14px; background:rgba(255,255,255,.22); padding:6px 12px; border-radius:999px; align-self:flex-start; }
+@media (min-width:900px){ .x-slider[data-big] .x-slide { flex-basis:300px; min-height:210px; } }
+
+/* ---- services note box ---- */
+#services .head__sub { display:inline-block; margin-top:10px; padding:12px 18px; border-radius:14px; background:linear-gradient(135deg,#fef3c7,#ede9fe); border:1px solid #e9d5ff; color:#4c1d95; font-weight:600; box-shadow:0 4px 14px rgba(109,40,217,.1); }
+#services .head__sub::before { content:"ℹ️ "; }
+
+/* ---- official site links ---- */
+.x-off { display:inline-block; margin-left:8px; font-size:12px; padding:2px 8px; border-radius:999px; background:#eef2ff; color:#3730a3; text-decoration:none; white-space:nowrap; }
+.x-off:hover { background:#e0e7ff; text-decoration:underline; }
+
+/* ---- enquiry CTA + modal ---- */
+.x-enq-cta { text-align:center; padding:26px 18px; border-radius:20px; background:linear-gradient(135deg,#6d28d9,#2563eb); color:#fff; box-shadow:0 10px 28px rgba(76,29,149,.25); }
+.x-enq-cta h2 { color:#fff; margin:0 0 6px; } .x-enq-cta p { margin:0 0 14px; opacity:.92; }
+.x-enq-open { background:#fff !important; color:#5b21b6 !important; font-weight:700; border-radius:999px; }
+.x-enq-card { width:min(460px,100%); padding:0; border-radius:22px; animation:xpop .22s ease; }
+@keyframes xpop { from { transform:translateY(16px) scale(.97); opacity:0; } to { transform:none; opacity:1; } }
+.x-enq-head { display:flex; justify-content:space-between; align-items:center; padding:16px 18px; background:linear-gradient(135deg,#6d28d9,#2563eb); color:#fff; border-radius:22px 22px 0 0; position:sticky; top:0; z-index:1; }
+.x-enq-head b { font-size:18px; display:block; } .x-enq-head small { opacity:.85; }
+.x-enq-x { background:rgba(255,255,255,.2); color:#fff; border:0; width:34px; height:34px; border-radius:50%; font-size:16px; cursor:pointer; }
+.x-enq-card .x-form, .x-enq-card #enq-done { padding:16px 18px; margin:0; }
+.x-enq-card .x-input { border-radius:12px; }
+.x-enq-send { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.x-wa-btn { background:#16a34a !important; color:#fff !important; border-radius:12px; }
+.x-mail-btn { background:#2563eb !important; color:#fff !important; border-radius:12px; }
+@media (max-width:380px){ .x-enq-send { grid-template-columns:1fr; } }
+
+/* ---- affidavit live preview ---- */
+.x-prev-lbl { margin:12px 0 6px; font-weight:700; color:#5b21b6; }
+.x-af-prev { background:#fff; color:#111; border:1px solid #ddd6fe; border-radius:12px; padding:18px; line-height:1.7; font-size:15px; max-height:420px; overflow:auto; box-shadow:inset 0 0 0 4px #faf5ff; }
+.x-af-prev h4 { text-align:center; margin:0 0 12px; text-decoration:underline; }
