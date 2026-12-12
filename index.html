@@ -111,6 +111,7 @@
       .x-doc-print { display: none; }
       .x-type-src { font: 18px/1.7 var(--sans); padding: 12px; border: 1px solid var(--stroke-secondary); border-radius: 10px; margin-bottom: 10px; user-select: none; }
       .x-type-src .ok { color: #15803d; } .x-type-src .bad { color: #fff; background: #dc2626; border-radius: 2px; } .x-type-src .cur { border-bottom: 2px solid currentColor; }
+      .x-table { width: 100%; border-collapse: collapse; font-size: 14px; } .x-table th, .x-table td { border-bottom: 1px solid var(--stroke-secondary); padding: 6px; text-align: left; vertical-align: top; }
       @media print {
         body > *:not(.x-doc-print) { display: none !important; }
         body { background: white; }
@@ -273,7 +274,7 @@
   <p class="x-empty" id="services-empty" hidden data-i18n="sv_empty">No service found. Send an enquiry, we will help.</p>
 </section>
         <section class="stats" aria-label="BOSC एक नज़र में">
-          <div class="stat"><span class="stat__fig">40</span><span class="stat__label">Free tools</span></div>
+          <div class="stat"><span class="stat__fig">46</span><span class="stat__label">Free tools</span></div>
           <div class="stat"><span class="stat__fig">36</span><span class="stat__label" data-i18n="st_s">Services</span></div>
           <div class="stat"><span class="stat__fig">₹0</span><span class="stat__label">टूल्स की फीस</span></div>
         </section>
@@ -281,7 +282,7 @@
         <section class="section" id="tools" data-nav="Tools">
           <div class="head">
             <p class="head__eyebrow">Smart Tools</p>
-            <h2>40 टूल्स, सीधे ब्राउज़र में। कार्ड दबाएं, टूल खुलेगा।</h2>
+            <h2>46 टूल्स, सीधे ब्राउज़र में। कार्ड दबाएं, टूल खुलेगा।</h2>
             <p class="head__sub">फोटो और डेटा आपके फोन से बाहर नहीं जाता।</p>
           </div>
           <div class="x-search">
@@ -317,6 +318,12 @@
             <div data-tool="vcard" data-cat="doc"><p class="x-cat">Document Tools</p><h3>Visiting Card</h3><p>4 डिज़ाइन, A4 पर 10 कार्ड।</p><button class="btn" type="button">खोलें</button></div>
             <div data-tool="stamp" data-cat="photo"><p class="x-cat">Photo Tools</p><h3>Stamp Maker</h3><p>गोल या चौकोर मुहर, पारदर्शी PNG।</p><button class="btn" type="button">खोलें</button></div>
             <div data-tool="typing" data-cat="util"><p class="x-cat">Utilities</p><h3>Typing Test</h3><p>हिंदी और English, WPM और सटीकता।</p><button class="btn" type="button">खोलें</button></div>
+            <div data-tool="stuid" data-cat="doc"><p class="x-cat">Document Tools</p><h3>Student ID Card</h3><p>फोटो के साथ स्कूल ID, A4 पर 10।</p><button class="btn" type="button">खोलें</button></div>
+            <div data-tool="sticker" data-cat="doc"><p class="x-cat">Document Tools</p><h3>Notebook Name Sticker</h3><p>कॉपी-किताब की रंगीन नाम पर्ची।</p><button class="btn" type="button">खोलें</button></div>
+            <div data-tool="qpaper" data-cat="doc"><p class="x-cat">Document Tools</p><h3>Question Paper Maker</h3><p>खंड, MCQ और अंक के साथ प्रश्न पत्र।</p><button class="btn" type="button">खोलें</button></div>
+            <div data-tool="waprint" data-cat="pdf"><p class="x-cat">PDF Tools</p><h3>WhatsApp Image Print</h3><p>धुंधली फोटो साफ़ करके A4 PDF।</p><button class="btn" type="button">खोलें</button></div>
+            <div data-tool="album" data-cat="pdf"><p class="x-cat">PDF Tools</p><h3>Mini Document Album</h3><p>8 कार्ड एक A4 पर, मोड़कर एल्बम।</p><button class="btn" type="button">खोलें</button></div>
+            <div data-tool="admit" data-cat="util"><p class="x-cat">Utilities</p><h3>Admit Card Manager</h3><p>ग्राहकों की परीक्षा और एडमिट कार्ड तारीखें।</p><button class="btn" type="button">खोलें</button></div>
             <div data-tool="resize" data-cat="photo"><p class="x-cat">Photo Tools</p><h3>Image Resizer to KB</h3><p>फोटो को 20 KB, 50 KB जैसे सही साइज़ में लाएं।</p><button class="btn" type="button">खोलें</button></div>
             <div data-tool="passport" data-cat="photo"><p class="x-cat">Photo Tools</p><h3>Passport Photo Sheet</h3><p>एक फोटो से A4 या 10 पेपर साइज़ पर पासपोर्ट फोटो, कटिंग लाइन के साथ।</p><button class="btn" type="button">खोलें</button></div>
             <div data-tool="joiner" data-cat="photo"><p class="x-cat">Photo Tools</p><h3>Photo + Signature Joiner</h3><p>फोटो और साइन एक इमेज में, फॉर्म के लिए।</p><button class="btn" type="button">खोलें</button></div>
@@ -818,6 +825,119 @@
           <button class="btn" type="button" id="cl-go">Make letter</button>
           <textarea class="x-input" id="cl-text" rows="14" hidden></textarea>
           <button class="btn" type="button" id="cl-print" hidden>🖨️ Print</button>
+        </div>
+
+        <!-- Student ID Card -->
+        <div class="x-tool" data-panel="stuid" hidden>
+          <p class="x-hint">स्कूल / कोचिंग का ID कार्ड (85.6 × 54 mm), A4 पर 10 तक। हर छात्र के लिए जानकारी भरकर "जोड़ें" दबाएं।</p>
+          <div class="x-row">
+            <div class="x-field"><label for="si-sch">स्कूल / संस्था</label><input class="x-input" id="si-sch" type="text" /></div>
+            <div class="x-field"><label for="si-saddr">संस्था का पता / फोन</label><input class="x-input" id="si-saddr" type="text" /></div>
+            <div class="x-field"><label for="si-logo">लोगो</label><input class="x-input" type="file" id="si-logo" accept="image/*" /></div>
+          </div>
+          <div class="x-row">
+            <div class="x-field"><label for="si-name">छात्र का नाम</label><input class="x-input" id="si-name" type="text" /></div>
+            <div class="x-field"><label for="si-cls">कक्षा / सेक्शन</label><input class="x-input" id="si-cls" type="text" /></div>
+            <div class="x-field"><label for="si-roll">रोल नं.</label><input class="x-input" id="si-roll" type="text" /></div>
+          </div>
+          <div class="x-row">
+            <div class="x-field"><label for="si-father">पिता का नाम</label><input class="x-input" id="si-father" type="text" /></div>
+            <div class="x-field"><label for="si-dob">जन्म तिथि</label><input class="x-input" id="si-dob" type="date" /></div>
+            <div class="x-field"><label for="si-mob">मोबाइल</label><input class="x-input" id="si-mob" type="tel" /></div>
+          </div>
+          <div class="x-row">
+            <div class="x-field"><label for="si-addr">पता</label><input class="x-input" id="si-addr" type="text" /></div>
+            <div class="x-field"><label for="si-photo">छात्र की फोटो</label><input class="x-input" type="file" id="si-photo" accept="image/*" /></div>
+            <div class="x-field"><label for="si-color">रंग</label><input class="x-input" id="si-color" type="color" value="#b91c1c" /></div>
+          </div>
+          <div class="x-row"><button class="btn" type="button" id="si-add">➕ जोड़ें</button><button class="btn" type="button" id="si-go">A4 शीट बनाएं</button></div>
+          <div class="x-out" id="si-out"></div>
+        </div>
+
+        <!-- Notebook Name Sticker -->
+        <div class="x-tool" data-panel="sticker" hidden>
+          <p class="x-hint">कॉपी-किताब पर लगाने वाली नाम पर्ची, A4 पर 12 या 18।</p>
+          <div class="x-row">
+            <div class="x-field"><label for="nk-name">नाम</label><input class="x-input" id="nk-name" type="text" /></div>
+            <div class="x-field"><label for="nk-cls">कक्षा</label><input class="x-input" id="nk-cls" type="text" /></div>
+            <div class="x-field"><label for="nk-roll">रोल नं.</label><input class="x-input" id="nk-roll" type="text" /></div>
+          </div>
+          <div class="x-row">
+            <div class="x-field"><label for="nk-sch">स्कूल</label><input class="x-input" id="nk-sch" type="text" /></div>
+            <div class="x-field"><label for="nk-sub">विषय (खाली = सब पर्ची में "विषय ____")</label><input class="x-input" id="nk-sub" type="text" placeholder="हिंदी, गणित, विज्ञान" /></div>
+            <div class="x-field"><label for="nk-photo">फोटो (वैकल्पिक)</label><input class="x-input" type="file" id="nk-photo" accept="image/*" /></div>
+          </div>
+          <div class="x-row">
+            <div class="x-field"><label for="nk-n">कितनी</label><select class="x-input" id="nk-n"><option value="12">12 (बड़ी)</option><option value="18">18 (छोटी)</option></select></div>
+            <div class="x-field"><label for="nk-theme">रंग</label><select class="x-input" id="nk-theme"><option value="0">इंद्रधनुष</option><option value="1">नीला</option><option value="2">गुलाबी</option><option value="3">हरा</option></select></div>
+          </div>
+          <button class="btn" type="button" id="nk-go">पर्ची बनाएं</button>
+          <div class="x-out" id="nk-out"></div>
+        </div>
+
+        <!-- WhatsApp Image Print -->
+        <div class="x-tool" data-panel="waprint" hidden>
+          <p class="x-hint">WhatsApp पर आई धुंधली फोटो / दस्तावेज़ साफ़ करके A4 पर प्रिंट। एक पेज पर 1, 2 या 4 फोटो।</p>
+          <div class="x-field"><label for="wp-file">फोटो</label><input class="x-input" type="file" id="wp-file" accept="image/*" multiple /></div>
+          <ol class="x-list" id="wp-list"></ol>
+          <div class="x-row">
+            <div class="x-field"><label for="wp-per">एक पेज पर</label><select class="x-input" id="wp-per"><option value="1">1 फोटो</option><option value="2">2 फोटो</option><option value="4">4 फोटो</option></select></div>
+            <div class="x-field"><label for="wp-fx">सफ़ाई</label><select class="x-input" id="wp-fx"><option value="color">रंगीन साफ़</option><option value="gray">ग्रे</option><option value="bw">ब्लैक-एंड-व्हाइट (टेक्स्ट)</option><option value="none">बिना बदलाव</option></select></div>
+          </div>
+          <button class="btn" type="button" id="wp-go">PDF बनाएं</button>
+          <div class="x-out" id="wp-out"></div>
+        </div>
+
+        <!-- Mini Document Album -->
+        <div class="x-tool" data-panel="album" hidden>
+          <p class="x-hint">आधार, पैन, वोटर आदि कार्ड की कटी फोटो (आगे-पीछे) डालें; A4 पर 8 खाने बनेंगे, बीच से मोड़कर छोटा एल्बम।</p>
+          <div class="x-field"><label for="al-file">कार्ड फोटो (8 तक, क्रम से)</label><input class="x-input" type="file" id="al-file" accept="image/*" multiple /></div>
+          <ol class="x-list" id="al-list"></ol>
+          <div class="x-field"><label for="al-title">ऊपर नाम (वैकल्पिक)</label><input class="x-input" id="al-title" type="text" /></div>
+          <button class="btn" type="button" id="al-go">एल्बम शीट बनाएं</button>
+          <div class="x-out" id="al-out"></div>
+        </div>
+
+        <!-- Question Paper -->
+        <div class="x-tool" data-panel="qpaper" hidden>
+          <div class="x-row">
+            <div class="x-field"><label for="qp-sch">स्कूल / कोचिंग</label><input class="x-input" id="qp-sch" type="text" /></div>
+            <div class="x-field"><label for="qp-exam">परीक्षा</label><input class="x-input" id="qp-exam" type="text" placeholder="अर्धवार्षिक परीक्षा 2026" /></div>
+          </div>
+          <div class="x-row">
+            <div class="x-field"><label for="qp-sub">विषय</label><input class="x-input" id="qp-sub" type="text" /></div>
+            <div class="x-field"><label for="qp-cls">कक्षा</label><input class="x-input" id="qp-cls" type="text" /></div>
+            <div class="x-field"><label for="qp-time">समय</label><input class="x-input" id="qp-time" type="text" placeholder="3 घंटे" /></div>
+            <div class="x-field"><label for="qp-marks">पूर्णांक</label><input class="x-input" id="qp-marks" type="text" /></div>
+          </div>
+          <div class="x-field"><label for="qp-ins">निर्देश (हर लाइन एक)</label><textarea class="x-input" id="qp-ins" rows="2">सभी प्रश्न अनिवार्य हैं।</textarea></div>
+          <div class="x-field"><label for="qp-q">प्रश्न: हर लाइन एक प्रश्न। खंड के लिए "# खंड क" लिखें। अंक के लिए लाइन के अंत में [2]। MCQ विकल्प: अगली लाइनों में "- विकल्प"।</label><textarea class="x-input" id="qp-q" rows="10"># खंड क — बहुविकल्पीय
+भारत की राजधानी क्या है? [1]
+- मुंबई
+- नई दिल्ली
+- कोलकाता
+- चेन्नई
+# खंड ख — लघु उत्तरीय
+प्रकाश संश्लेषण क्या है? [3]</textarea></div>
+          <button class="btn" type="button" id="qp-go">🖨️ प्रश्न पत्र प्रिंट</button>
+        </div>
+
+        <!-- Admit Card Manager -->
+        <div class="x-tool" data-panel="admit" hidden>
+          <p class="x-hint">ग्राहकों के फॉर्म और एडमिट कार्ड की तारीखें याद रखें। जानकारी सिर्फ इसी फोन/कंप्यूटर में रहती है।</p>
+          <div class="x-row">
+            <div class="x-field"><label for="ad-name">उम्मीदवार</label><input class="x-input" id="ad-name" type="text" /></div>
+            <div class="x-field"><label for="ad-mob">मोबाइल</label><input class="x-input" id="ad-mob" type="tel" /></div>
+            <div class="x-field"><label for="ad-exam">परीक्षा</label><input class="x-input" id="ad-exam" type="text" /></div>
+          </div>
+          <div class="x-row">
+            <div class="x-field"><label for="ad-reg">रजिस्ट्रेशन नं.</label><input class="x-input" id="ad-reg" type="text" /></div>
+            <div class="x-field"><label for="ad-adate">एडमिट कार्ड आने की तारीख</label><input class="x-input" id="ad-adate" type="date" /></div>
+            <div class="x-field"><label for="ad-edate">परीक्षा तारीख</label><input class="x-input" id="ad-edate" type="date" /></div>
+          </div>
+          <div class="x-field"><label for="ad-link">वेबसाइट लिंक</label><input class="x-input" id="ad-link" type="url" /></div>
+          <button class="btn" type="button" id="ad-add">➕ सेव करें</button>
+          <div class="x-out" id="ad-out"></div>
         </div>
 
         <!-- Image Resizer to KB -->
@@ -1986,6 +2106,7 @@ document.addEventListener("visibilitychange",function(){if(document.hidden)clear
 <script src="tools2.js" defer></script>
 <script src="tools3.js" defer></script>
 <script src="tools4.js" defer></script>
+<script src="tools5.js" defer></script>
 <script src="admin.js" defer></script>
 <script>if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("/sw.js")});</script>
 
