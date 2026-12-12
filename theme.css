@@ -181,15 +181,18 @@ img, canvas, video { max-width:100%; height:auto; }
 @media (max-width: 599px) { .x-footer__bottom { justify-content:center; text-align:center; } }
 [hidden] { display:none !important; }
 
-/* ---- hero: one-by-one service show (replaces photo) ---- */
-.x-hero-show { position:relative; min-height:260px; border-radius:24px; overflow:hidden; margin:0 0 16px; background:#1e1b4b; }
-.x-hero-show .x-hs { position:absolute; inset:0; flex:none; min-height:0; border-radius:0; padding:28px; justify-content:center; align-items:flex-start; opacity:0; transform:scale(1.03); transition:opacity .6s ease, transform .6s ease; pointer-events:none; }
-.x-hero-show .x-hs.on { opacity:1; transform:none; pointer-events:auto; }
-.x-hero-show .x-slide__ico { font-size:64px; }
-.x-hero-show .x-hs b { font-size:clamp(24px,5vw,38px); }
-.x-hero-show .x-hs small { margin-top:10px; font-size:15px; background:rgba(255,255,255,.22); padding:7px 14px; border-radius:999px; }
-.x-hs-dots { position:absolute; right:14px; bottom:12px; color:#fff; font-size:13px; background:rgba(0,0,0,.3); padding:3px 10px; border-radius:999px; }
-@media (min-width:900px){ .x-hero-show { min-height:340px; } }
+/* ---- hero: services one by one as the hero background ---- */
+section.hero#home { position:relative; overflow:hidden; isolation:isolate; }
+section.hero#home > :not(.x-hero-show) { position:relative; z-index:2; }
+.x-hero-show { position:absolute; inset:0; z-index:0; border-radius:inherit; overflow:hidden; background:#1e1b4b; }
+.x-hero-show::after { content:""; position:absolute; inset:0; z-index:1; pointer-events:none; background:linear-gradient(90deg, rgba(15,10,40,.78) 0%, rgba(15,10,40,.45) 45%, rgba(15,10,40,0) 75%); }
+.x-hero-show .x-hs { position:absolute; inset:0; flex:none; min-height:0; border-radius:0; box-shadow:none; padding:clamp(20px,4vw,48px); justify-content:flex-end; align-items:flex-end; text-align:right; opacity:0; transform:scale(1.04); transition:opacity .7s ease, transform 3.5s ease; pointer-events:none; }
+.x-hero-show .x-hs.on { opacity:1; transform:none; }
+.x-hero-show .x-slide__ico { font-size:clamp(70px,12vw,150px); line-height:1; opacity:.95; }
+.x-hero-show .x-hs b { font-size:clamp(22px,3.6vw,40px); max-width:46%; }
+.x-hero-show .x-hs small { display:none; }
+.x-hs-dots { position:absolute; right:16px; top:14px; z-index:3; color:#fff; font-size:13px; background:rgba(0,0,0,.35); padding:3px 10px; border-radius:999px; }
+@media (max-width:899px){ .x-hero-show::after { background:linear-gradient(180deg, rgba(15,10,40,.15) 0%, rgba(15,10,40,.75) 60%); } .x-hero-show .x-hs { justify-content:flex-start; padding-top:24px; } .x-hero-show .x-hs b { max-width:60%; } .x-hero-show .x-slide__ico { font-size:64px; } }
 @media (prefers-reduced-motion: reduce){ .x-hero-show .x-hs { transition:none; } }
 
 /* ---- services note box ---- */
