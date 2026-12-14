@@ -127,7 +127,8 @@
       .x-vac{list-style:none;margin:0;padding:0;display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
       .x-vac li a{display:flex;flex-direction:column;gap:2px;padding:12px 14px;background:#fff;border:1px solid #e5e7eb;border-left:4px solid #0b1f44;border-radius:10px;text-decoration:none;color:#111827}
       .x-vac li a:active{transform:scale(.99)}.x-vac b{font-size:15px}.x-vac span{font-size:13px;color:#6b7280}.x-vac em{font-style:normal;font-size:13px;color:#0b1f44;font-weight:600}.x-vac em.is-hot{color:#c81e1e}
-      .x-vac--exam li a{border-left-color:#c81e1e}.x-vac__none{padding:12px;color:#6b7280}.x-vac__q{margin-bottom:12px;max-width:420px}.x-vac__note{font-size:13px;color:#6b7280;margin-top:10px}
+      .x-vac--exam li a{border-left-color:#c81e1e}.x-vac__none{padding:12px;color:#6b7280}.x-vac__q{margin-bottom:12px;max-width:420px}.x-help{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}.x-help li a{border-left-color:#16a34a}.x-help b{font-size:20px;color:#16a34a}.x-vac .x-sh{font-size:12px;color:#16a34a;font-weight:600;margin-top:2px}
+      .x-vac__note{font-size:13px;color:#6b7280;margin-top:10px}
       .x-tick { display: flex; align-items: stretch; background: #0b1f44; color: #fff; border-radius: 10px; overflow: hidden; margin: 8px 0 12px; font-size: 14px; box-shadow: 0 2px 8px rgba(0,0,0,.15); }
       .x-tick__lab { flex: none; display: flex; align-items: center; padding: 8px 12px; background: #c81e1e; color: #fff; font-weight: 700; text-decoration: none; white-space: nowrap; position: relative; }
       .x-tick__lab::after { content: ""; position: absolute; right: -8px; top: 0; bottom: 0; width: 0; border-left: 8px solid #c81e1e; border-top: 18px solid transparent; border-bottom: 18px solid transparent; }
@@ -181,7 +182,7 @@
     <div class="page" id="top">
       <header class="x-top" id="x-top">
         <a class="x-brand" href="#home"><img class="x-logo" src="logo-96.png" alt="BOSC Tech &amp; Education logo" width="44" height="44" /><span><b>BOSC</b><small>Tech &amp; Education</small></span></a>
-        <nav class="x-menu" aria-label="Main menu"><a href="#home"><i aria-hidden="true">🏠</i><span data-i18n="m_home">Home</span></a><a href="#tools"><i aria-hidden="true">🧰</i><span data-i18n="m_tools">Tools</span></a><a href="#services"><i aria-hidden="true">📋</i><span data-i18n="m_svc">Services</span></a><a href="#vacancy"><i aria-hidden="true">🔔</i><span>Vacancy</span></a><a href="#exams"><i aria-hidden="true">📚</i><span>Exams</span></a><a href="#enquiry"><i aria-hidden="true">✉️</i><span data-i18n="m_enq">Enquiry</span></a><a href="#contact"><i aria-hidden="true">📞</i><span data-i18n="m_ct">Contact</span></a><a href="#admin"><i aria-hidden="true">🔐</i><span data-i18n="m_adm">Admin</span></a></nav>
+        <nav class="x-menu" aria-label="Main menu"><a href="#home"><i aria-hidden="true">🏠</i><span data-i18n="m_home">Home</span></a><a href="#tools"><i aria-hidden="true">🧰</i><span data-i18n="m_tools">Tools</span></a><a href="#services"><i aria-hidden="true">📋</i><span data-i18n="m_svc">Services</span></a><a href="#vacancy"><i aria-hidden="true">🔔</i><span>Vacancy</span></a><a href="#exams"><i aria-hidden="true">📚</i><span>Exams</span></a><a href="#helpline"><i aria-hidden="true">📞</i><span>Helpline</span></a><a href="#enquiry"><i aria-hidden="true">✉️</i><span data-i18n="m_enq">Enquiry</span></a><a href="#contact"><i aria-hidden="true">📞</i><span data-i18n="m_ct">Contact</span></a><a href="#admin"><i aria-hidden="true">🔐</i><span data-i18n="m_adm">Admin</span></a></nav>
         <div class="x-lang" role="group" aria-label="Language"><button type="button" data-lang="0">EN</button><button type="button" data-lang="1">हिंदी</button><button type="button" data-lang="2">संताली</button></div>
       </header>
       <main class="main">
@@ -336,13 +337,36 @@
       </ul>
       <a class="btn" href="#enquiry" data-pick="Form filling" data-i18n="enq_btn">Enquiry</a>
     </div>
+    <div class="x-svc__card x-svc--cert" data-group><div class="x-svc__ico">🌳</div>
+      <h3>झारखंड सेवाएं</h3>
+      <ul>
+        <li data-item="झारसेवा: आय/जाति/आवासीय (झारखंड)"><span>झारसेवा: आय/जाति/आवासीय (झारखंड)</span></li>
+        <li data-item="झारभूमि: ज़मीन रिकॉर्ड (झारखंड)"><span>झारभूमि: ज़मीन रिकॉर्ड (झारखंड)</span></li>
+        <li data-item="राशन कार्ड (झारखंड आहार)"><span>राशन कार्ड (झारखंड आहार)</span></li>
+        <li data-item="ई-कल्याण छात्रवृत्ति (झारखंड)"><span>ई-कल्याण छात्रवृत्ति (झारखंड)</span></li>
+        <li data-item="झारखंड भर्ती पोर्टल"><span>झारखंड भर्ती पोर्टल</span></li>
+      </ul>
+      <a class="btn" href="#enquiry" data-pick="Form filling" data-i18n="enq_btn">Enquiry</a>
+    </div>
+    <div class="x-svc__card x-svc--tech" data-group><div class="x-svc__ico">🔎</div>
+      <h3>स्टेटस चेक</h3>
+      <ul>
+        <li data-item="आधार अपडेट स्टेटस"><span>आधार अपडेट स्टेटस</span></li>
+        <li data-item="PM-Kisan किस्त स्टेटस"><span>PM-Kisan किस्त स्टेटस</span></li>
+        <li data-item="वोटर आईडी आवेदन स्टेटस"><span>वोटर आईडी आवेदन स्टेटस</span></li>
+        <li data-item="PAN / ITR स्टेटस"><span>PAN / ITR स्टेटस</span></li>
+        <li data-item="आयुष्मान कार्ड स्टेटस"><span>आयुष्मान कार्ड स्टेटस</span></li>
+        <li data-item="बिहार प्रमाण पत्र (RTPS) स्टेटस"><span>बिहार प्रमाण पत्र (RTPS) स्टेटस</span></li>
+      </ul>
+      <a class="btn" href="#enquiry" data-pick="Form filling" data-i18n="enq_btn">Enquiry</a>
+    </div>
   </div>
   <div class="x-trust"><span data-i18n="t1">✅ Fast service</span><span data-i18n="t2">✅ Right guidance</span><span data-i18n="t3">✅ 100% secure</span></div>
   <p class="x-empty" id="services-empty" hidden data-i18n="sv_empty">No service found. Send an enquiry, we will help.</p>
 </section>
         <section class="stats" aria-label="BOSC एक नज़र में">
           <div class="stat"><span class="stat__fig">46</span><span class="stat__label">Free tools</span></div>
-          <div class="stat"><span class="stat__fig">53</span><span class="stat__label" data-i18n="st_s">Services</span></div>
+          <div class="stat"><span class="stat__fig">64</span><span class="stat__label" data-i18n="st_s">Services</span></div>
           <div class="stat"><span class="stat__fig">₹0</span><span class="stat__label">टूल्स की फीस</span></div>
         </section>
 
@@ -359,6 +383,12 @@
           <div class="x-vac__tabs" role="tablist"><button type="button" class="is-on" data-exam="comp">नौकरी वाली (UPSC, SSC…) <small></small></button><button type="button" data-exam="stu">छात्र (नवोदय, सैनिक…) <small></small></button></div>
           <input class="x-input x-vac__q" id="exam-q" type="search" placeholder="परीक्षा खोजें, जैसे नवोदय, SSC" aria-label="परीक्षा खोजें">
           <ul class="x-vac x-vac--exam" id="exam-list"></ul>
+        </section>
+        <section class="section" id="helpline" data-nav="Helpline">
+          <h2>📞 ज़रूरी सरकारी हेल्पलाइन</h2>
+          <p class="x-vac__sub">नंबर दबाते ही कॉल लगेगी। सभी मुफ्त सरकारी हेल्पलाइन।</p>
+          <ul class="x-vac x-help"><li><a href="tel:112"><b>112</b><span>आपातकालीन (पुलिस/फायर/एम्बुलेंस)</span></a></li><li><a href="tel:108"><b>108</b><span>एम्बुलेंस</span></a></li><li><a href="tel:102"><b>102</b><span>गर्भवती/शिशु एम्बुलेंस</span></a></li><li><a href="tel:1930"><b>1930</b><span>साइबर फ्रॉड शिकायत</span></a></li><li><a href="tel:181"><b>181</b><span>महिला हेल्पलाइन</span></a></li><li><a href="tel:1098"><b>1098</b><span>चाइल्ड हेल्पलाइन</span></a></li><li><a href="tel:1947"><b>1947</b><span>आधार (UIDAI)</span></a></li><li><a href="tel:14555"><b>14555</b><span>आयुष्मान भारत</span></a></li><li><a href="tel:155261"><b>155261</b><span>PM-Kisan</span></a></li><li><a href="tel:18001801551"><b>1800-180-1551</b><span>किसान कॉल सेंटर</span></a></li><li><a href="tel:139"><b>139</b><span>रेलवे पूछताछ</span></a></li><li><a href="tel:1950"><b>1950</b><span>वोटर हेल्पलाइन</span></a></li></ul>
+          <p class="x-vac__note">⚠️ कोई OTP, PIN या पासवर्ड माँगे तो न दें। फ्रॉड हो तो तुरंत 1930 पर कॉल करें।</p>
         </section>
         <section class="section" id="tools" data-nav="Tools">
           <div class="head">
@@ -2172,7 +2202,7 @@ document.addEventListener("click",function(e){var a=e.target.closest('a[href="#e
 document.getElementById("enq-close").onclick=hide;m.addEventListener("click",function(e){if(e.target===m)hide()});
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!m.hidden)hide()});
 if(location.hash==="#enquiry")open();
-var L={"Aadhaar card work":"https://uidai.gov.in","PAN card":"https://www.incometax.gov.in","Voter ID card":"https://voters.eci.gov.in","Ration card":"https://epds.bihar.gov.in","e-Shram card":"https://eshram.gov.in","Ayushman card":"https://beneficiary.nha.gov.in","PAN-Aadhaar link":"https://www.incometax.gov.in","Income certificate":"https://serviceonline.bihar.gov.in","Caste certificate":"https://serviceonline.bihar.gov.in","Residence certificate":"https://serviceonline.bihar.gov.in","PM-Kisan application":"https://pmkisan.gov.in","Driving licence application":"https://sarathi.parivahan.gov.in","Birth certificate":"https://dc.crsorgi.gov.in","Death certificate":"https://dc.crsorgi.gov.in","Pension form":"https://sspmis.bihar.gov.in","Electricity connection application":"https://nbpdcl.co.in","College admission":"https://ofssbihar.in","Scholarship form":"https://scholarships.gov.in","GST registration / filing":"https://www.gst.gov.in","Income tax return (ITR)":"https://www.incometax.gov.in","Ticket booking":"https://www.irctc.co.in","ज़मीन रिकॉर्ड / दाखिल-खारिज / लगान": "https://biharbhumi.bihar.gov.in", "गाड़ी RC / ट्रांसफर": "https://vahan.parivahan.gov.in", "ई-चालान चेक / भुगतान": "https://echallan.parivahan.gov.in", "पासपोर्ट आवेदन": "https://www.passportindia.gov.in", "DigiLocker (डिजिटल दस्तावेज़)": "https://www.digilocker.gov.in", "ABHA हेल्थ कार्ड": "https://abha.abdm.gov.in", "लेबर कार्ड (निर्माण मज़दूर)": "https://bocw.bihar.gov.in", "PF / UAN सेवा": "https://unifiedportal-mem.epfindia.gov.in", "उद्यम (MSME) रजिस्ट्रेशन": "https://udyamregistration.gov.in", "FSSAI फूड लाइसेंस": "https://foscos.fssai.gov.in", "रोज़गार रजिस्ट्रेशन (NCS)": "https://www.ncs.gov.in", "किसान रजिस्ट्रेशन / कृषि DBT": "https://dbtagriculture.bihar.gov.in", "स्टूडेंट क्रेडिट कार्ड / KYP": "https://www.7nishchay-yuvaupmission.bihar.gov.in", "APAAR / ABC ID": "https://www.abc.gov.in", "RTI ऑनलाइन आवेदन": "https://rtionline.gov.in", "लोक शिकायत (बिहार)": "https://lokshikayat.bihar.gov.in", "केंद्र सरकार शिकायत (CPGRAMS)": "https://pgportal.gov.in"};
+var L={"Aadhaar card work":"https://uidai.gov.in","PAN card":"https://www.incometax.gov.in","Voter ID card":"https://voters.eci.gov.in","Ration card":"https://epds.bihar.gov.in","e-Shram card":"https://eshram.gov.in","Ayushman card":"https://beneficiary.nha.gov.in","PAN-Aadhaar link":"https://www.incometax.gov.in","Income certificate":"https://serviceonline.bihar.gov.in","Caste certificate":"https://serviceonline.bihar.gov.in","Residence certificate":"https://serviceonline.bihar.gov.in","PM-Kisan application":"https://pmkisan.gov.in","Driving licence application":"https://sarathi.parivahan.gov.in","Birth certificate":"https://dc.crsorgi.gov.in","Death certificate":"https://dc.crsorgi.gov.in","Pension form":"https://sspmis.bihar.gov.in","Electricity connection application":"https://nbpdcl.co.in","College admission":"https://ofssbihar.in","Scholarship form":"https://scholarships.gov.in","GST registration / filing":"https://www.gst.gov.in","Income tax return (ITR)":"https://www.incometax.gov.in","Ticket booking":"https://www.irctc.co.in","झारसेवा: आय/जाति/आवासीय (झारखंड)": "https://jharsewa.jharkhand.gov.in", "झारभूमि: ज़मीन रिकॉर्ड (झारखंड)": "https://jharbhoomi.jharkhand.gov.in", "राशन कार्ड (झारखंड आहार)": "https://aahar.jharkhand.gov.in", "ई-कल्याण छात्रवृत्ति (झारखंड)": "https://ekalyan.cgg.gov.in", "झारखंड भर्ती पोर्टल": "https://recruitment.jharkhand.gov.in", "आधार अपडेट स्टेटस": "https://myaadhaar.uidai.gov.in", "PM-Kisan किस्त स्टेटस": "https://pmkisan.gov.in", "वोटर आईडी आवेदन स्टेटस": "https://voters.eci.gov.in", "PAN / ITR स्टेटस": "https://www.incometax.gov.in", "आयुष्मान कार्ड स्टेटस": "https://beneficiary.nha.gov.in", "बिहार प्रमाण पत्र (RTPS) स्टेटस": "https://serviceonline.bihar.gov.in","ज़मीन रिकॉर्ड / दाखिल-खारिज / लगान": "https://biharbhumi.bihar.gov.in", "गाड़ी RC / ट्रांसफर": "https://vahan.parivahan.gov.in", "ई-चालान चेक / भुगतान": "https://echallan.parivahan.gov.in", "पासपोर्ट आवेदन": "https://www.passportindia.gov.in", "DigiLocker (डिजिटल दस्तावेज़)": "https://www.digilocker.gov.in", "ABHA हेल्थ कार्ड": "https://abha.abdm.gov.in", "लेबर कार्ड (निर्माण मज़दूर)": "https://bocw.bihar.gov.in", "PF / UAN सेवा": "https://unifiedportal-mem.epfindia.gov.in", "उद्यम (MSME) रजिस्ट्रेशन": "https://udyamregistration.gov.in", "FSSAI फूड लाइसेंस": "https://foscos.fssai.gov.in", "रोज़गार रजिस्ट्रेशन (NCS)": "https://www.ncs.gov.in", "किसान रजिस्ट्रेशन / कृषि DBT": "https://dbtagriculture.bihar.gov.in", "स्टूडेंट क्रेडिट कार्ड / KYP": "https://www.7nishchay-yuvaupmission.bihar.gov.in", "APAAR / ABC ID": "https://www.abc.gov.in", "RTI ऑनलाइन आवेदन": "https://rtionline.gov.in", "लोक शिकायत (बिहार)": "https://lokshikayat.bihar.gov.in", "केंद्र सरकार शिकायत (CPGRAMS)": "https://pgportal.gov.in"};
 window.BOSC_links=function(){document.querySelectorAll("#services li[data-item]").forEach(function(li){var u=L[li.getAttribute("data-item")];li.querySelectorAll(".x-off").forEach(function(o){o.remove();});if(!u||li.querySelector("a.x-lnk"))return;var s=li.querySelector("span");if(!s)return;var a=document.createElement("a");a.className="x-lnk";a.href=u;a.target="_blank";a.rel="noopener";a.title=u.replace("https://","");li.insertBefore(a,s);a.appendChild(s);a.appendChild(document.createTextNode(" 👉"));});};window.BOSC_links();
 })();</script>
 <script>(function(){var box=document.getElementById("hero-show"),src=document.querySelectorAll("#sl-track .x-slide");if(!box||!src.length)return;

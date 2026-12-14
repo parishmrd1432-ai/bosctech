@@ -16,7 +16,7 @@
     var rows = data[cur] || [];
     vb.innerHTML = rows.length ? rows.map(function (r) {
       var n = Math.round((Date.parse(r.deadline) - T0) / 864e5);
-      return "<li><a href=\"" + esc(r.link) + "\" target=\"_blank\" rel=\"noopener\"><b>" + esc(r.title) + " 👉</b><span>" + esc(r.org) + (r.posts ? " · " + esc(r.posts) : "") + "</span><em" + (n <= 3 ? " class=\"is-hot\"" : "") + ">लास्ट डेट " + dshow(r.deadline) + " · " + left(r.deadline) + "</em></a></li>";
+      return "<li><a href=\"" + esc(r.link) + "\" target=\"_blank\" rel=\"noopener\"><b>" + esc(r.title) + " 👉</b><span>" + esc(r.org) + (r.posts ? " · " + esc(r.posts) : "") + "</span><em" + (n <= 3 ? " class=\"is-hot\"" : "") + ">लास्ट डेट " + dshow(r.deadline) + " · " + left(r.deadline) + "</em></a><a class=\"x-sh\" href=\"https://wa.me/?text=" + encodeURIComponent(r.title + " | लास्ट डेट " + dshow(r.deadline) + " | " + r.link + " | फॉर्म भरवाएँ: BOSC 9110977117 https://bosctech.pages.dev") + "\" target=\"_blank\" rel=\"noopener\">📲 WhatsApp पर शेयर करें</a></li>";
     }).join("") : "<li class=\"x-vac__none\">अभी कोई खुली वैकेंसी नहीं मिली। रोज़ सुबह अपडेट होता है।</li>";
   }
   tabs.forEach(function (b) { b.addEventListener("click", function () { cur = b.getAttribute("data-vac"); tabs.forEach(function (x) { x.classList.toggle("is-on", x === b); }); draw(); }); });
