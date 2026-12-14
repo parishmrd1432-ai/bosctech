@@ -35,7 +35,6 @@
       return "<a href=\"" + esc(r.link) + "\" target=\"_blank\" rel=\"noopener\">" + esc(r.title) + (r.posts ? " · <i>" + esc(r.posts) + "</i>" : "") + " · लास्ट डेट <b>" + new Date(r.deadline + "T00:00:00").toLocaleDateString("hi-IN", { day: "numeric", month: "short" }) + (n <= 3 ? " (" + (n === 0 ? "आज" : n + " दिन") + ")" : "") + "</b> 👉</a>";
     }).join("");
     run.innerHTML = one + one; run.style.setProperty("--tick-s", Math.max(35, top.length * 8) + "s"); tick.hidden = false;
-    tick.addEventListener("touchstart", function () { tick.classList.toggle("is-paused"); }, { passive: true });
   }).catch(function () { draw(); });
 
   // ---- Exam directory (official sites; dates come from each official site)

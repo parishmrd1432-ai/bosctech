@@ -134,13 +134,13 @@
       .x-tick__lab::after { content: ""; position: absolute; right: -8px; top: 0; bottom: 0; width: 0; border-left: 8px solid #c81e1e; border-top: 18px solid transparent; border-bottom: 18px solid transparent; }
       .x-tick__win { flex: 1; overflow: hidden; display: flex; align-items: center; padding-left: 14px; }
       .x-tick__run { display: inline-flex; white-space: nowrap; animation: xtick var(--tick-s, 60s) linear infinite; }
-      .x-tick:hover .x-tick__run, .x-tick:focus-within .x-tick__run, .x-tick.is-paused .x-tick__run { animation-play-state: paused; }
+      @media (hover: hover) { .x-tick:hover .x-tick__run { animation-play-state: paused; } }
       .x-tick__run a { color: #fff; text-decoration: none; padding: 8px 0; margin-right: 34px; }
       .x-tick__run a:hover { text-decoration: underline; }
       .x-tick__run a b { color: #fbbf24; font-weight: 600; }
       .x-tick__run a i { font-style: normal; color: #93c5fd; }
       @keyframes xtick { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-      @media (prefers-reduced-motion: reduce) { .x-tick__win { overflow-x: auto; } .x-tick__run { animation: none; } }
+      /* ticker always scrolls (user request) */
       @media print {
         body > *:not(.x-doc-print) { display: none !important; }
         body { background: white; }
