@@ -250,3 +250,7 @@ section.hero#home > :not(.x-hero-show) { position:relative; z-index:2; }
 .x-adm-link { margin:0; text-align:center; font-size:13px; } .x-adm-link a { color:#6d28d9; }
 .x-adm-note { margin:0; font-size:14px; color:#475569; }
 .x-adm-msg { min-height:20px; margin:6px 18px 16px; font-size:14px; color:#15803d; } .x-adm-msg.bad { color:#b91c1c; }
+/* all top menu items always visible in every language */
+.x-menu { flex-wrap: wrap !important; overflow: visible !important; justify-content: center; row-gap: 4px; }
+.x-menu a { flex: none; }
+.x-menu .x-lock { flex: none; }
