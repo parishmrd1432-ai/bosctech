@@ -1444,7 +1444,7 @@
               <li>सवाल या शिकायत के लिए 9110977117 पर कॉल/WhatsApp या parishmrd1432@gmail.com पर ईमेल करें।</li>
             </ul></div></div></div>
 <div class="x-modal" id="install-box" hidden><div class="x-modal__card x-install">
-      <img src="icon-192.png" alt="BOSC app icon" width="72" height="72" />
+      <img src="icon-192.png" alt="BOSC app icon" width="72" height="72" loading="lazy" />
       <h3>BOSC ऐप इंस्टॉल करें</h3>
       <p>फोन या कंप्यूटर पर ऐप की तरह खोलें। इंटरनेट न हो तब भी टूल्स चलेंगे।</p>
       <p class="x-install__steps" id="install-steps" hidden></p>
@@ -1550,7 +1550,7 @@
         document.getElementById("go-end").onclick = function () { window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "smooth" }); };
         // Bottom tab bar: highlight current section
         var tabs = document.querySelectorAll(".x-menu a");
-        var ids = ["home", "tools", "search", "services", "courses", "why", "enquiry"];
+        var ids = ["home", "search", "services", "vacancy", "exams", "helpline", "tools", "how"];
         function mark() {
           var y = window.innerHeight * 0.35, cur = "home";
           ids.forEach(function (id) {
@@ -1558,7 +1558,7 @@
             if (el && el.getBoundingClientRect().top <= y) cur = id;
           });
           if (cur === "search") cur = "services";
-          if (cur === "courses" || cur === "why") cur = "";
+          if (cur === "how") cur = "";
           if (document.getElementById("faq").getBoundingClientRect().top <= y) cur = "";
           tabs.forEach(function (t) { t.setAttribute("aria-current", t.getAttribute("href") === "#" + cur ? "true" : "false"); });
         }
