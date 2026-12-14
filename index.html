@@ -374,7 +374,7 @@
   <p class="x-empty" id="services-empty" hidden data-i18n="sv_empty">No service found. Send an enquiry, we will help.</p>
 </section>
         <section class="stats" aria-label="BOSC एक नज़र में">
-          <div class="stat"><span class="stat__fig">46</span><span class="stat__label">Free tools</span></div>
+          <div class="stat"><span class="stat__fig">50</span><span class="stat__label">Free tools</span></div>
           <div class="stat"><span class="stat__fig">64</span><span class="stat__label" data-i18n="st_s">Services</span></div>
           <div class="stat"><span class="stat__fig">₹0</span><span class="stat__label">टूल्स की फीस</span></div>
         </section>
@@ -402,7 +402,7 @@
         <section class="section" id="tools" data-nav="Tools">
           <div class="head">
             <p class="head__eyebrow">Smart Tools</p>
-            <h2>46 टूल्स, सीधे ब्राउज़र में। कार्ड दबाएं, टूल खुलेगा।</h2>
+            <h2>50 टूल्स, सीधे ब्राउज़र में। कार्ड दबाएं, टूल खुलेगा।</h2>
             <p class="head__sub">फोटो और डेटा आपके फोन से बाहर नहीं जाता।</p>
           </div>
           <div class="x-search">
@@ -463,6 +463,10 @@
             <div data-tool="gst" data-cat="calc"><p class="x-cat">Calculators</p><h3>GST Calculator</h3><p>GST जोड़ें या निकालें, CGST/SGST के साथ।</p><button class="btn" type="button">खोलें</button></div>
             <div data-tool="percent" data-cat="calc"><p class="x-cat">Calculators</p><h3>Percentage / CGPA</h3><p>अंक से %, CGPA से % और % से CGPA।</p><button class="btn" type="button">खोलें</button></div>
             <div data-tool="datediff" data-cat="calc"><p class="x-cat">Calculators</p><h3>Date Difference</h3><p>दो तारीखों के बीच दिन, या दिन जोड़कर तारीख।</p><button class="btn" type="button">खोलें</button></div>
+            <div data-tool="panps" data-cat="photo"><p class="x-cat">Photo Tools</p><h3>PAN Photo &amp; Signature</h3><p>Protean (NSDL) साइज़: फोटो 3.5×2.5 cm 20 KB तक, सिग्नेचर 2×4.5 cm 10 KB तक।</p><button class="btn" type="button">खोलें</button></div>
+            <div data-tool="pvc" data-cat="pdf"><p class="x-cat">PDF Tools</p><h3>PVC Card Print</h3><p>आगे-पीछे की फोटो से असली PVC कार्ड साइज़ (85.6×54 mm) प्रिंट PDF।</p><button class="btn" type="button">खोलें</button></div>
+            <div data-tool="w2p" data-cat="pdf"><p class="x-cat">PDF Tools</p><h3>Word to PDF</h3><p>.docx फाइल खोलकर सीधे PDF में सेव करें।</p><button class="btn" type="button">खोलें</button></div>
+            <div data-tool="bgrm" data-cat="photo"><p class="x-cat">Photo Tools</p><h3>Background Remover</h3><p>सादे (एक रंग के) बैकग्राउंड वाली फोटो का बैकग्राउंड हटाएं या सफेद/नीला करें।</p><button class="btn" type="button">खोलें</button></div>
             <div data-tool="whatsapp" data-cat="util"><p class="x-cat">Utilities</p><h3>WhatsApp Direct Message</h3><p>नंबर सेव किए बिना WhatsApp मैसेज भेजें।</p><button class="btn" type="button">खोलें</button></div>
           </div>
           <p class="x-empty" id="tools-empty" hidden>इस नाम से कोई टूल नहीं मिला।</p>
@@ -1334,6 +1338,45 @@
         </div>
 
         <!-- WhatsApp -->
+        <div class="x-tool" data-panel="panps" hidden>
+          <div class="x-row">
+            <div class="x-field"><label for="pan-photo">फोटो</label><input class="x-input" id="pan-photo" type="file" accept="image/*" /></div>
+            <div class="x-field"><label for="pan-sign">सिग्नेचर</label><input class="x-input" id="pan-sign" type="file" accept="image/*" /></div>
+          </div>
+          <div class="x-row">
+            <div class="x-field"><label for="pan-pkb">फोटो अधिकतम KB</label><input class="x-input" id="pan-pkb" type="number" value="20" min="5" /></div>
+            <div class="x-field"><label for="pan-skb">सिग्नेचर अधिकतम KB</label><input class="x-input" id="pan-skb" type="number" value="10" min="3" /></div>
+          </div>
+          <p class="fineprint">Protean के DSC निर्देश: फोटो 3.5×2.5 cm (197×276 px), सिग्नेचर 2×4.5 cm (354×157 px), 200 DPI। UTIITSL या दूसरे पोर्टल पर उनका लिखा KB भरें।</p>
+          <button class="btn" type="button" id="pan-go">साइज़ ठीक करें</button>
+          <div id="pan-out"></div>
+        </div>
+        <div class="x-tool" data-panel="pvc" hidden>
+          <div class="x-row">
+            <div class="x-field"><label for="pvc-front">आगे (Front)</label><input class="x-input" id="pvc-front" type="file" accept="image/*" /></div>
+            <div class="x-field"><label for="pvc-back">पीछे (Back, optional)</label><input class="x-input" id="pvc-back" type="file" accept="image/*" /></div>
+          </div>
+          <div class="x-field"><label for="pvc-mode">प्रिंट तरीका</label><select class="x-input" id="pvc-mode"><option value="card">PVC प्रिंटर (हर साइड अलग पेज, कार्ड साइज़)</option><option value="a4">A4 पेज पर (काटने के लिए)</option></select></div>
+          <p class="fineprint">पहले कार्ड को सही से क्रॉप कर लें। प्रिंट करते समय स्केल 100% / Actual size रखें।</p>
+          <button class="btn" type="button" id="pvc-go">PDF बनाएं</button>
+          <div id="pvc-out"></div>
+        </div>
+        <div class="x-tool" data-panel="w2p" hidden>
+          <div class="x-field"><label for="w2p-file">Word फाइल (.docx)</label><input class="x-input" id="w2p-file" type="file" accept=".docx" /></div>
+          <p class="fineprint">टेक्स्ट, हेडिंग, टेबल और फोटो आ जाते हैं; बहुत खास डिज़ाइन थोड़ा बदल सकता है। फाइल आपके फोन/PC से बाहर नहीं जाती।</p>
+          <button class="btn" type="button" id="w2p-go">खोलें</button>
+          <div id="w2p-out"></div>
+        </div>
+        <div class="x-tool" data-panel="bgrm" hidden>
+          <div class="x-field"><label for="bg-file">फोटो</label><input class="x-input" id="bg-file" type="file" accept="image/*" /></div>
+          <div class="x-row">
+            <div class="x-field"><label for="bg-tol">कितना हटाना है</label><input id="bg-tol" type="range" min="10" max="120" value="45" /></div>
+            <div class="x-field"><label for="bg-color">नया बैकग्राउंड</label><select class="x-input" id="bg-color"><option value="none">खाली (PNG)</option><option value="#ffffff">सफेद</option><option value="#4a90e2">नीला</option><option value="#e8eef7">हल्का नीला</option></select></div>
+          </div>
+          <p class="fineprint">दीवार या पर्दे जैसे सादे एक रंग के बैकग्राउंड पर अच्छा काम करता है। भीड़ या डिज़ाइन वाले बैकग्राउंड पर नहीं।</p>
+          <button class="btn" type="button" id="bg-go">बैकग्राउंड हटाएं</button>
+          <div id="bg-out"></div>
+        </div>
         <div class="x-tool" data-panel="whatsapp" hidden>
           <div class="x-row">
             <div class="x-field"><label for="wa-cc">Country code</label><input class="x-input" id="wa-cc" value="91" inputmode="numeric" /></div>
@@ -2222,7 +2265,8 @@ document.addEventListener("visibilitychange",function(){if(document.hidden)clear
 <script src="tools3.js" defer></script>
 <script src="tools4.js" defer></script>
 <script src="tools5.js" defer></script>
-<script src="toolart.js" defer></script>
+<script src="tools6.js" defer></script>
+    <script src="toolart.js" defer></script>
     <script src="exams.js" defer></script>
 <script src="admin.js" defer></script>
 <script>if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("/sw.js")});</script>
