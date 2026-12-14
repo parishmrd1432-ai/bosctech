@@ -1,7 +1,7 @@
 // BOSC PWA: works online and offline.
 // Pages/JS/CSS: network first (fresh when online), cache fallback (offline). Images: cache first.
-const C = "bosc-v23";
-const CORE = ["/", "/index.html", "/theme.css", "/hark.css", "/hark-hero.css", "/hark.js", "/admin.js", "/tools2.js", "/tools3.js", "/tools4.js", "/tools5.js", "/manifest.json",
+const C = "bosc-v24";
+const CORE = ["/", "/index.html", "/theme.css", "/hark.css", "/hark-hero.css", "/hark.js", "/admin.js", "/tools2.js", "/tools3.js", "/tools4.js", "/tools5.js", "/dates.js", "/manifest.json",
   "/icon-192.png", "/icon-512.png", "/logo-96.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(C).then(c => Promise.all(CORE.map(u => c.add(u).catch(() => null)))).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== C).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
@@ -9,7 +9,7 @@ function put(r, res) { if (res && res.ok) { const cp = res.clone(); caches.open(
 self.addEventListener("fetch", e => {
   const r = e.request; if (r.method !== "GET") return;
   const u = new URL(r.url); if (u.origin !== location.origin) return;
-  if (u.pathname.startsWith("/api/")) {
+  if (u.pathname.startsWith("/api/") || u.pathname === "/deadlines.json") {
     e.respondWith(fetch(r).then(res => put(r, res)).catch(() => caches.match(r).then(m => m || new Response("{}", { headers: { "Content-Type": "application/json" } }))));
     return;
   }

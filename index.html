@@ -112,6 +112,12 @@
       .x-type-src { font: 18px/1.7 var(--sans); padding: 12px; border: 1px solid var(--stroke-secondary); border-radius: 10px; margin-bottom: 10px; user-select: none; }
       .x-type-src .ok { color: #15803d; } .x-type-src .bad { color: #fff; background: #dc2626; border-radius: 2px; } .x-type-src .cur { border-bottom: 2px solid currentColor; }
       .x-table { width: 100%; border-collapse: collapse; font-size: 14px; } .x-table th, .x-table td { border-bottom: 1px solid var(--stroke-secondary); padding: 6px; text-align: left; vertical-align: top; }
+      .x-dl { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 8px; }
+      .x-dl li { display: flex; justify-content: space-between; gap: 12px; align-items: center; padding: 10px 12px; border: 1px solid var(--stroke-secondary); border-radius: 12px; }
+      .x-dl a { font-weight: 600; color: inherit; text-decoration: none; } .x-dl a:hover { text-decoration: underline; }
+      .x-dl small { display: block; color: var(--text-secondary); font-size: 13px; margin-top: 2px; }
+      .x-dl .d { text-align: right; white-space: nowrap; font-size: 13px; } .x-dl .d b { display: block; font-size: 16px; }
+      .x-dl .soon b { color: #dc2626; }
       @media print {
         body > *:not(.x-doc-print) { display: none !important; }
         body { background: white; }
@@ -153,7 +159,7 @@
     <div class="page" id="top">
       <header class="x-top" id="x-top">
         <a class="x-brand" href="#home"><img class="x-logo" src="logo-96.png" alt="BOSC Tech &amp; Education logo" width="44" height="44" /><span><b>BOSC</b><small>Tech &amp; Education</small></span></a>
-        <nav class="x-menu" aria-label="Main menu"><a href="#home"><i aria-hidden="true">🏠</i><span data-i18n="m_home">Home</span></a><a href="#tools"><i aria-hidden="true">🧰</i><span data-i18n="m_tools">Tools</span></a><a href="#services"><i aria-hidden="true">📋</i><span data-i18n="m_svc">Services</span></a><a href="#enquiry"><i aria-hidden="true">✉️</i><span data-i18n="m_enq">Enquiry</span></a><a href="#contact"><i aria-hidden="true">📞</i><span data-i18n="m_ct">Contact</span></a><a href="#admin"><i aria-hidden="true">🔐</i><span data-i18n="m_adm">Admin</span></a></nav>
+        <nav class="x-menu" aria-label="Main menu"><a href="#home"><i aria-hidden="true">🏠</i><span data-i18n="m_home">Home</span></a><a href="#dates"><i aria-hidden="true">📅</i><span>Last Date</span></a><a href="#tools"><i aria-hidden="true">🧰</i><span data-i18n="m_tools">Tools</span></a><a href="#services"><i aria-hidden="true">📋</i><span data-i18n="m_svc">Services</span></a><a href="#enquiry"><i aria-hidden="true">✉️</i><span data-i18n="m_enq">Enquiry</span></a><a href="#contact"><i aria-hidden="true">📞</i><span data-i18n="m_ct">Contact</span></a><a href="#admin"><i aria-hidden="true">🔐</i><span data-i18n="m_adm">Admin</span></a></nav>
         <div class="x-lang" role="group" aria-label="Language"><button type="button" data-lang="0">EN</button><button type="button" data-lang="1">हिंदी</button><button type="button" data-lang="2">संताली</button></div>
       </header>
       <main class="main">
@@ -188,6 +194,17 @@
             <input class="x-input" id="q" type="search" placeholder="जैसे: पैन, आधार, टाइपिंग…" autocomplete="off" />
             <p class="x-count" id="q-count" aria-live="polite"></p>
           </div>
+        </section>
+
+        <section class="section" id="dates" data-nav="Last Date">
+          <div class="head">
+            <p class="head__eyebrow">सरकारी लास्ट डेट</p>
+            <h2>फॉर्म की आखिरी तारीख, एक नज़र में</h2>
+            <p class="head__sub">नौकरी, स्कॉलरशिप और फ्री अपडेट। नाम दबाएं, ऑफिशियल पेज खुलेगा। फॉर्म भरवाने के लिए BOSC आएं।</p>
+          </div>
+          <div class="x-filters" id="dl-chips"><button class="x-filter" type="button" data-c="all" aria-pressed="true">सभी</button><button class="x-filter" type="button" data-c="job" aria-pressed="false">नौकरी</button><button class="x-filter" type="button" data-c="scholarship" aria-pressed="false">स्कॉलरशिप</button><button class="x-filter" type="button" data-c="document" aria-pressed="false">दस्तावेज़</button></div>
+          <ol class="x-dl" id="dl-list"><li>लोड हो रहा है…</li></ol>
+          <p class="x-count" id="dl-upd"></p>
         </section>
 
         <section class="section" id="services" data-nav="Services">
@@ -1422,10 +1439,10 @@
           $("tools-empty").hidden = shown > 0;
         }
         tq.addEventListener("input", filterTools);
-        [].forEach.call(document.querySelectorAll(".x-filter"), function (b) {
+        [].forEach.call(document.querySelectorAll("#tools .x-filter"), function (b) {
           b.addEventListener("click", function () {
             cat = b.getAttribute("data-cat");
-            [].forEach.call(document.querySelectorAll(".x-filter"), function (o) {
+            [].forEach.call(document.querySelectorAll("#tools .x-filter"), function (o) {
               o.setAttribute("aria-pressed", o === b ? "true" : "false");
             });
             filterTools();
@@ -2107,6 +2124,7 @@ document.addEventListener("visibilitychange",function(){if(document.hidden)clear
 <script src="tools3.js" defer></script>
 <script src="tools4.js" defer></script>
 <script src="tools5.js" defer></script>
+<script src="dates.js" defer></script>
 <script src="admin.js" defer></script>
 <script>if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("/sw.js")});</script>
 
