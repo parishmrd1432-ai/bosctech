@@ -272,3 +272,14 @@ section.hero#home > :not(.x-hero-show) { position:relative; z-index:2; }
 /* transparent jump buttons */
 .x-jump button { background: rgba(255,255,255,.35) !important; color: #3b2a8a !important; border: 1.5px solid rgba(59,42,138,.45) !important; box-shadow: none !important; backdrop-filter: blur(4px); display: grid; place-items: center; opacity: .75; }
 .x-jump button:hover { opacity: 1; background: rgba(255,255,255,.7) !important; }
+/* tool thumbnails */
+#tool-grid [data-tool] { overflow: hidden; }
+.x-ta { margin: -16px -16px 12px; height: 128px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; background: radial-gradient(circle at 20% 20%, rgba(255,255,255,.7), transparent 45%), linear-gradient(135deg, var(--ta1), var(--ta2)); color: var(--ta3); border-bottom: 1px solid rgba(0,0,0,.05); }
+.x-ta__ico { position: relative; width: 70px; height: 70px; border-radius: 18px; background: #fff; display: grid; place-items: center; box-shadow: 0 8px 20px rgba(20,30,70,.12); }
+.x-ta__badge { position: absolute; right: -10px; bottom: -6px; color: #fff; font: 800 11px/1 system-ui, sans-serif; padding: 4px 6px; border-radius: 7px; box-shadow: 0 3px 8px rgba(0,0,0,.18); white-space: nowrap; }
+.x-ta__t { font: 700 13px/1.1 system-ui, sans-serif; letter-spacing: .2px; color: var(--ta3); }
+#tool-grid [data-tool]:hover .x-ta__ico { transform: translateY(-2px) scale(1.04); transition: transform .2s; }
+.x-tools > div::before { display: none !important; }
+.x-tools > div { padding-top: 0 !important; }
+.x-ta { margin: 0 -24px 6px; }
+@media (max-width: 599px) { .x-ta { margin: 0 -18px 6px; height: 112px; } }
