@@ -50,6 +50,14 @@
       ["JPSC (झारखंड सिविल सेवा)", "झारखंड", "https://jpsc.gov.in"], ["JSSC CGL / अन्य भर्ती", "झारखंड", "https://jssc.jharkhand.gov.in"], ["JTET (झारखंड शिक्षक पात्रता)", "झारखंड", "https://jac.jharkhand.gov.in"],
       ["BPSC / शिक्षक भर्ती (TRE)", "बिहार", "https://bpsc.bihar.gov.in"], ["BSSC (इंटर/स्नातक स्तर)", "बिहार", "https://bssc.bihar.gov.in"], ["बिहार पुलिस सिपाही (CSBC)", "बिहार", "https://csbc.bihar.gov.in"], ["बिहार पुलिस दारोगा (BPSSC)", "बिहार", "https://bpssc.bih.nic.in"]
     ],
+    res: [
+      ["CBSE 10वीं/12वीं रिज़ल्ट", "CBSE", "https://results.cbse.nic.in"], ["JAC झारखंड बोर्ड रिज़ल्ट", "JAC", "https://jacresults.com"], ["BSEB बिहार बोर्ड रिज़ल्ट", "BSEB", "https://results.biharboardonline.com"], ["NIOS रिज़ल्ट", "NIOS", "https://results.nios.ac.in"], ["DigiLocker मार्कशीट / सर्टिफिकेट", "DigiLocker", "https://www.digilocker.gov.in"],
+      ["UPSC एडमिट कार्ड / रिज़ल्ट", "UPSC", "https://upsc.gov.in"], ["SSC एडमिट कार्ड / रिज़ल्ट", "SSC", "https://ssc.gov.in"], ["रेलवे (RRB) एडमिट / रिज़ल्ट", "RRB", "https://www.rrbcdg.gov.in"], ["IBPS एडमिट / रिज़ल्ट", "IBPS", "https://www.ibps.in"], ["SBI भर्ती एडमिट / रिज़ल्ट", "SBI", "https://sbi.co.in/web/careers"],
+      ["इंडिया पोस्ट GDS मेरिट लिस्ट", "डाक विभाग", "https://indiapostgdsonline.gov.in"], ["अग्निवीर थल सेना एडमिट / रिज़ल्ट", "सेना", "https://joinindianarmy.nic.in"], ["अग्निवीर वायु एडमिट / रिज़ल्ट", "वायुसेना", "https://agnipathvayu.cdac.in"],
+      ["NTA परीक्षाएँ (JEE, NEET, CUET, NET) एडमिट / रिज़ल्ट", "NTA", "https://exams.nta.ac.in"], ["नवोदय (JNV) एडमिट / रिज़ल्ट", "NVS", "https://navodaya.gov.in"], ["CTET एडमिट / रिज़ल्ट", "CBSE", "https://ctet.nic.in"],
+      ["JPSC एडमिट / रिज़ल्ट", "झारखंड", "https://jpsc.gov.in"], ["JSSC एडमिट / रिज़ल्ट", "झारखंड", "https://jssc.jharkhand.gov.in"], ["JCECEB (पॉलिटेक्निक/नर्सिंग) रिज़ल्ट", "झारखंड", "https://jceceb.jharkhand.gov.in"],
+      ["BPSC एडमिट / रिज़ल्ट", "बिहार", "https://bpsc.bihar.gov.in"], ["BSSC एडमिट / रिज़ल्ट", "बिहार", "https://bssc.bihar.gov.in"], ["CSBC बिहार पुलिस एडमिट / रिज़ल्ट", "बिहार", "https://csbc.bihar.gov.in"], ["BPSSC दारोगा एडमिट / रिज़ल्ट", "बिहार", "https://bpssc.bih.nic.in"], ["BCECE एडमिट / रिज़ल्ट", "बिहार", "https://bceceboard.bihar.gov.in"]
+    ],
     stu: [
       ["नवोदय (JNV) कक्षा 6", "NVS", "https://navodaya.gov.in"], ["नवोदय (JNV) कक्षा 9", "NVS", "https://navodaya.gov.in"], ["नवोदय कक्षा 11 लेटरल", "NVS", "https://navodaya.gov.in"],
       ["सैनिक स्कूल (AISSEE) कक्षा 6", "NTA", "https://aissee.nta.nic.in"], ["सैनिक स्कूल (AISSEE) कक्षा 9", "NTA", "https://aissee.nta.nic.in"], ["RIMC देहरादून", "रक्षा मंत्रालय", "https://www.rimc.gov.in"], ["राष्ट्रीय मिलिट्री स्कूल (RMS)", "सेना", "https://www.rashtriyamilitaryschools.edu.in"],
