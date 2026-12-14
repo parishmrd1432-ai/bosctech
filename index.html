@@ -148,6 +148,12 @@
       .x-tick__txt { font-weight: 700; font-size: 15px; }
       .x-tick__new { background: #d61f2c; color: #fff; font-weight: 800; font-size: 11px; letter-spacing: .5px; padding: 3px 8px; border-radius: 999px; animation: xnew 1.2s ease-in-out infinite; }
       @keyframes xnew { 50% { opacity: .55; } }
+      .x-tick { background: #f4f8ff !important; color: #12305f !important; border: 1px solid #d6e2f5; box-shadow: none !important; }
+      .x-tick__run { will-change: transform; transform: translateZ(0); backface-visibility: hidden; }
+      .x-tick__run a { color: #12305f !important; }
+      .x-tick__run a b { color: #c81e1e !important; }
+      .x-tick__run a i { color: #1e5bb8 !important; }
+      .x-tick__lab { border-right: 1px solid #d6e2f5 !important; }
       @keyframes xtick { from { transform: translateX(0); } to { transform: translateX(-50%); } }
       /* ticker always scrolls (user request) */
       @media print {
