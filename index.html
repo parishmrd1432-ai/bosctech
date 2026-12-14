@@ -139,6 +139,10 @@
       .x-tick__run a:hover { text-decoration: underline; }
       .x-tick__run a b { color: #fbbf24; font-weight: 600; }
       .x-tick__run a i { font-style: normal; color: #93c5fd; }
+      .x-lock { color: #eab308 !important; display: inline-flex; align-items: center; }
+      .x-lock .x-lock__open { display: none; }
+      .x-lock.is-in { color: #16a34a !important; }
+      .x-lock.is-in .x-lock__open { display: inline; } .x-lock.is-in .x-lock__shut { display: none; }
       @keyframes xtick { from { transform: translateX(0); } to { transform: translateX(-50%); } }
       /* ticker always scrolls (user request) */
       @media print {
@@ -182,7 +186,7 @@
     <div class="page" id="top">
       <header class="x-top" id="x-top">
         <a class="x-brand" href="#home"><img class="x-logo" src="logo-96.png" alt="BOSC Tech &amp; Education logo" width="44" height="44" /><span><b>BOSC</b><small>Tech &amp; Education</small></span></a>
-        <nav class="x-menu" aria-label="Main menu"><a href="#home"><i aria-hidden="true">🏠</i><span data-i18n="m_home">Home</span></a><a href="#tools"><i aria-hidden="true">🧰</i><span data-i18n="m_tools">Tools</span></a><a href="#services"><i aria-hidden="true">📋</i><span data-i18n="m_svc">Services</span></a><a href="#vacancy"><i aria-hidden="true">🔔</i><span>Vacancy</span></a><a href="#exams"><i aria-hidden="true">📚</i><span>Exams</span></a><a href="#helpline"><i aria-hidden="true">📞</i><span>Helpline</span></a><a href="#enquiry"><i aria-hidden="true">✉️</i><span data-i18n="m_enq">Enquiry</span></a><a href="#admin"><i aria-hidden="true">🔐</i><span data-i18n="m_adm">Admin</span></a></nav>
+        <nav class="x-menu" aria-label="Main menu"><a href="#home"><i aria-hidden="true">🏠</i><span data-i18n="m_home">Home</span></a><a href="#tools"><i aria-hidden="true">🧰</i><span data-i18n="m_tools">Tools</span></a><a href="#services"><i aria-hidden="true">📋</i><span data-i18n="m_svc">Services</span></a><a href="#vacancy"><i aria-hidden="true">🔔</i><span>Vacancy</span></a><a href="#exams"><i aria-hidden="true">📚</i><span>Exams</span></a><a href="#helpline"><i aria-hidden="true">📞</i><span>Helpline</span></a><a href="#enquiry"><i aria-hidden="true">✉️</i><span data-i18n="m_enq">Enquiry</span></a><a href="#admin" class="x-lock" id="x-lock" aria-label="Admin" title="Admin"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2.5" fill="currentColor"/><path class="x-lock__shut" d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path class="x-lock__open" d="M8 10V7a4 4 0 0 1 7.6-1.7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="15.5" r="1.6" fill="#fff"/></svg></a></nav>
         <div class="x-lang" role="group" aria-label="Language"><button type="button" data-lang="0">EN</button><button type="button" data-lang="1">हिंदी</button><button type="button" data-lang="2">संताली</button></div>
       </header>
       <main class="main">
@@ -2222,5 +2226,6 @@ document.addEventListener("visibilitychange",function(){if(document.hidden)clear
 <script src="admin.js" defer></script>
 <script>if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("/sw.js")});</script>
 
+<script>(function(){var l=document.getElementById("x-lock");function u(){if(l)l.classList.toggle("is-in",!!sessionStorage.getItem("bosc-tok"));}u();setInterval(u,1000);})();</script>
 </body>
 </html>
