@@ -120,6 +120,14 @@
       .x-dl .soon b { color: #dc2626; }
       #services a.x-lnk { color: inherit; text-decoration: none; border-bottom: 1px dashed currentColor; }
       #services a.x-lnk:hover { border-bottom-style: solid; }
+      #vacancy,#exams{content-visibility:auto;contain-intrinsic-size:900px}
+      .x-vac__sub{margin:-4px 0 12px;color:#4b5563;font-size:14px}.x-vac__sub span{font-weight:600;color:#0b1f44}
+      .x-vac__tabs{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}.x-vac__tabs button{border:1px solid #cbd5e1;background:#fff;border-radius:999px;padding:8px 14px;font:inherit;font-weight:600;cursor:pointer}
+      .x-vac__tabs button.is-on{background:#0b1f44;color:#fff;border-color:#0b1f44}.x-vac__tabs small{background:#c81e1e;color:#fff;border-radius:999px;padding:0 7px;margin-left:4px;font-size:12px}.x-vac__tabs small:empty{display:none}
+      .x-vac{list-style:none;margin:0;padding:0;display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+      .x-vac li a{display:flex;flex-direction:column;gap:2px;padding:12px 14px;background:#fff;border:1px solid #e5e7eb;border-left:4px solid #0b1f44;border-radius:10px;text-decoration:none;color:#111827}
+      .x-vac li a:active{transform:scale(.99)}.x-vac b{font-size:15px}.x-vac span{font-size:13px;color:#6b7280}.x-vac em{font-style:normal;font-size:13px;color:#0b1f44;font-weight:600}.x-vac em.is-hot{color:#c81e1e}
+      .x-vac--exam li a{border-left-color:#c81e1e}.x-vac__none{padding:12px;color:#6b7280}.x-vac__q{margin-bottom:12px;max-width:420px}.x-vac__note{font-size:13px;color:#6b7280;margin-top:10px}
       .x-tick { display: flex; align-items: stretch; background: #0b1f44; color: #fff; border-radius: 10px; overflow: hidden; margin: 8px 0 12px; font-size: 14px; box-shadow: 0 2px 8px rgba(0,0,0,.15); }
       .x-tick__lab { flex: none; display: flex; align-items: center; padding: 8px 12px; background: #c81e1e; color: #fff; font-weight: 700; text-decoration: none; white-space: nowrap; position: relative; }
       .x-tick__lab::after { content: ""; position: absolute; right: -8px; top: 0; bottom: 0; width: 0; border-left: 8px solid #c81e1e; border-top: 18px solid transparent; border-bottom: 18px solid transparent; }
@@ -173,13 +181,13 @@
     <div class="page" id="top">
       <header class="x-top" id="x-top">
         <a class="x-brand" href="#home"><img class="x-logo" src="logo-96.png" alt="BOSC Tech &amp; Education logo" width="44" height="44" /><span><b>BOSC</b><small>Tech &amp; Education</small></span></a>
-        <nav class="x-menu" aria-label="Main menu"><a href="#home"><i aria-hidden="true">🏠</i><span data-i18n="m_home">Home</span></a><a href="#tools"><i aria-hidden="true">🧰</i><span data-i18n="m_tools">Tools</span></a><a href="#services"><i aria-hidden="true">📋</i><span data-i18n="m_svc">Services</span></a><a href="#enquiry"><i aria-hidden="true">✉️</i><span data-i18n="m_enq">Enquiry</span></a><a href="#contact"><i aria-hidden="true">📞</i><span data-i18n="m_ct">Contact</span></a><a href="#admin"><i aria-hidden="true">🔐</i><span data-i18n="m_adm">Admin</span></a></nav>
+        <nav class="x-menu" aria-label="Main menu"><a href="#home"><i aria-hidden="true">🏠</i><span data-i18n="m_home">Home</span></a><a href="#tools"><i aria-hidden="true">🧰</i><span data-i18n="m_tools">Tools</span></a><a href="#services"><i aria-hidden="true">📋</i><span data-i18n="m_svc">Services</span></a><a href="#vacancy"><i aria-hidden="true">🔔</i><span>Vacancy</span></a><a href="#exams"><i aria-hidden="true">📚</i><span>Exams</span></a><a href="#enquiry"><i aria-hidden="true">✉️</i><span data-i18n="m_enq">Enquiry</span></a><a href="#contact"><i aria-hidden="true">📞</i><span data-i18n="m_ct">Contact</span></a><a href="#admin"><i aria-hidden="true">🔐</i><span data-i18n="m_adm">Admin</span></a></nav>
         <div class="x-lang" role="group" aria-label="Language"><button type="button" data-lang="0">EN</button><button type="button" data-lang="1">हिंदी</button><button type="button" data-lang="2">संताली</button></div>
       </header>
       <main class="main">
 
         <div class="x-tick" id="x-tick" hidden aria-label="नई वैकेंसी">
-          <span class="x-tick__lab">🔔 नई वैकेंसी</span>
+          <a class="x-tick__lab" href="#vacancy">🔔 नई वैकेंसी</a>
           <div class="x-tick__win"><div class="x-tick__run" id="x-tick-run"></div></div>
         </div>
         <section class="hero" id="home">
@@ -338,6 +346,20 @@
           <div class="stat"><span class="stat__fig">₹0</span><span class="stat__label">टूल्स की फीस</span></div>
         </section>
 
+        <section class="section" id="vacancy" data-nav="Vacancy">
+          <h2>🔔 नई सरकारी वैकेंसी</h2>
+          <p class="x-vac__sub">सिर्फ़ असली सरकारी भर्ती, ऑफिशियल लिंक के साथ। रोज़ सुबह अपने आप अपडेट। <span id="vac-upd"></span></p>
+          <div class="x-vac__tabs" role="tablist"><button type="button" class="is-on" data-vac="jharkhand">झारखंड <small id="vac-cnt-jh"></small></button><button type="button" data-vac="central">केंद्र / ऑल इंडिया <small id="vac-cnt-c"></small></button></div>
+          <ul class="x-vac" id="vac-list"><li class="x-vac__none">लोड हो रहा है…</li></ul>
+          <p class="x-vac__note">आवेदन से पहले ऑफिशियल नोटिफिकेशन ज़रूर पढ़ें। फॉर्म भरवाने के लिए BOSC आएँ या <a href="#enquiry" data-pick="Form filling">Enquiry</a> भेजें।</p>
+        </section>
+        <section class="section" id="exams" data-nav="Exams">
+          <h2>📚 प्रतियोगी और प्रवेश परीक्षाएँ</h2>
+          <p class="x-vac__sub">हर परीक्षा का नाम सीधे उसकी सरकारी वेबसाइट खोलता है, जहाँ तारीख़ और फॉर्म मिलेगा।</p>
+          <div class="x-vac__tabs" role="tablist"><button type="button" class="is-on" data-exam="comp">नौकरी वाली (UPSC, SSC…) <small></small></button><button type="button" data-exam="stu">छात्र (नवोदय, सैनिक…) <small></small></button></div>
+          <input class="x-input x-vac__q" id="exam-q" type="search" placeholder="परीक्षा खोजें, जैसे नवोदय, SSC" aria-label="परीक्षा खोजें">
+          <ul class="x-vac x-vac--exam" id="exam-list"></ul>
+        </section>
         <section class="section" id="tools" data-nav="Tools">
           <div class="head">
             <p class="head__eyebrow">Smart Tools</p>
@@ -2166,7 +2188,7 @@ document.addEventListener("visibilitychange",function(){if(document.hidden)clear
 <script src="tools3.js" defer></script>
 <script src="tools4.js" defer></script>
 <script src="tools5.js" defer></script>
-<script src="dates.js" defer></script>
+<script src="exams.js" defer></script>
 <script src="admin.js" defer></script>
 <script>if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("/sw.js")});</script>
 
