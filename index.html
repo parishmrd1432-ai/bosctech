@@ -118,6 +118,20 @@
       .x-dl small { display: block; color: var(--text-secondary); font-size: 13px; margin-top: 2px; }
       .x-dl .d { text-align: right; white-space: nowrap; font-size: 13px; } .x-dl .d b { display: block; font-size: 16px; }
       .x-dl .soon b { color: #dc2626; }
+      #services a.x-lnk { color: inherit; text-decoration: none; border-bottom: 1px dashed currentColor; }
+      #services a.x-lnk:hover { border-bottom-style: solid; }
+      .x-tick { display: flex; align-items: stretch; background: #0b1f44; color: #fff; border-radius: 10px; overflow: hidden; margin: 8px 0 12px; font-size: 14px; box-shadow: 0 2px 8px rgba(0,0,0,.15); }
+      .x-tick__lab { flex: none; display: flex; align-items: center; padding: 8px 12px; background: #c81e1e; color: #fff; font-weight: 700; text-decoration: none; white-space: nowrap; position: relative; }
+      .x-tick__lab::after { content: ""; position: absolute; right: -8px; top: 0; bottom: 0; width: 0; border-left: 8px solid #c81e1e; border-top: 18px solid transparent; border-bottom: 18px solid transparent; }
+      .x-tick__win { flex: 1; overflow: hidden; display: flex; align-items: center; padding-left: 14px; }
+      .x-tick__run { display: inline-flex; white-space: nowrap; animation: xtick var(--tick-s, 60s) linear infinite; }
+      .x-tick:hover .x-tick__run, .x-tick:focus-within .x-tick__run, .x-tick.is-paused .x-tick__run { animation-play-state: paused; }
+      .x-tick__run a { color: #fff; text-decoration: none; padding: 8px 0; margin-right: 34px; }
+      .x-tick__run a:hover { text-decoration: underline; }
+      .x-tick__run a b { color: #fbbf24; font-weight: 600; }
+      .x-tick__run a i { font-style: normal; color: #93c5fd; }
+      @keyframes xtick { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+      @media (prefers-reduced-motion: reduce) { .x-tick__win { overflow-x: auto; } .x-tick__run { animation: none; } }
       @media print {
         body > *:not(.x-doc-print) { display: none !important; }
         body { background: white; }
@@ -164,6 +178,10 @@
       </header>
       <main class="main">
 
+        <div class="x-tick" id="x-tick" hidden aria-label="नई वैकेंसी">
+          <a class="x-tick__lab" href="#dates">🔔 नई वैकेंसी</a>
+          <div class="x-tick__win"><div class="x-tick__run" id="x-tick-run"></div></div>
+        </div>
         <section class="hero" id="home">
           <div class="x-hero-show" id="hero-show" aria-live="polite"></div>
                     <div class="hero__copy">
@@ -2109,7 +2127,7 @@ document.getElementById("enq-close").onclick=hide;m.addEventListener("click",fun
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!m.hidden)hide()});
 if(location.hash==="#enquiry")open();
 var L={"Aadhaar card work":"https://uidai.gov.in","PAN card":"https://www.incometax.gov.in","Voter ID card":"https://voters.eci.gov.in","Ration card":"https://epds.bihar.gov.in","e-Shram card":"https://eshram.gov.in","Ayushman card":"https://beneficiary.nha.gov.in","PAN-Aadhaar link":"https://www.incometax.gov.in","Income certificate":"https://serviceonline.bihar.gov.in","Caste certificate":"https://serviceonline.bihar.gov.in","Residence certificate":"https://serviceonline.bihar.gov.in","PM-Kisan application":"https://pmkisan.gov.in","Driving licence application":"https://sarathi.parivahan.gov.in","Birth certificate":"https://dc.crsorgi.gov.in","Death certificate":"https://dc.crsorgi.gov.in","Pension form":"https://sspmis.bihar.gov.in","Electricity connection application":"https://nbpdcl.co.in","College admission":"https://ofssbihar.in","Scholarship form":"https://scholarships.gov.in","GST registration / filing":"https://www.gst.gov.in","Income tax return (ITR)":"https://www.incometax.gov.in","Ticket booking":"https://www.irctc.co.in"};
-window.BOSC_links=function(){document.querySelectorAll("#services li[data-item]").forEach(function(li){var u=L[li.getAttribute("data-item")];if(!u||li.querySelector(".x-off"))return;var a=document.createElement("a");a.className="x-off";a.href=u;a.target="_blank";a.rel="noopener";a.textContent="🔗 आधिकारिक साइट";a.title=u.replace("https://","");li.appendChild(a);});};window.BOSC_links();
+window.BOSC_links=function(){document.querySelectorAll("#services li[data-item]").forEach(function(li){var u=L[li.getAttribute("data-item")];li.querySelectorAll(".x-off").forEach(function(o){o.remove();});if(!u||li.querySelector("a.x-lnk"))return;var s=li.querySelector("span");if(!s)return;var a=document.createElement("a");a.className="x-lnk";a.href=u;a.target="_blank";a.rel="noopener";a.title=u.replace("https://","");li.insertBefore(a,s);a.appendChild(s);a.appendChild(document.createTextNode(" 👉"));});};window.BOSC_links();
 })();</script>
 <script>(function(){var box=document.getElementById("hero-show"),src=document.querySelectorAll("#sl-track .x-slide");if(!box||!src.length)return;
 var items=[].map.call(src,function(a){var c=a.cloneNode(true);c.classList.add("x-hs");c.removeAttribute("id");box.appendChild(c);return c;});
