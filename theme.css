@@ -258,3 +258,17 @@ section.hero#home > :not(.x-hero-show) { position:relative; z-index:2; }
 @media (max-width: 899px) { .x-menu a i { display: none; } }
 @media (max-width: 599px) { .x-menu { justify-content: space-between; } .x-menu a { padding: 6px 3px !important; font-size: 11px !important; letter-spacing: -.2px; } }
 @media (max-width: 380px) { .x-menu a { font-size: 10px !important; padding: 5px 2px !important; } }
+/* admin lock at far right of header */
+.x-top > .x-lock { flex: none; padding: 6px; border-radius: 10px; order: 9; }
+.x-top > .x-lock:hover { background: rgba(255,255,255,.15); }
+/* How + FAQ side by side in cards */
+.x-duo { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; padding: 0 var(--gutter, 16px); max-width: 1200px; margin: 24px auto; }
+.x-duo__box { background: #fff; border: 1px solid #e3e8f2; border-radius: 18px; box-shadow: 0 10px 30px rgba(20,30,70,.08); padding: 22px !important; margin: 0 !important; max-width: none !important; }
+.x-duo__box .head { margin-bottom: 14px; } .x-duo__box .head h2 { font-size: clamp(19px, 2vw, 24px); }
+.x-duo__box .steps { display: grid !important; grid-template-columns: 1fr !important; gap: 10px; }
+.x-duo__box .step { margin: 0; padding: 12px; border-radius: 12px; background: #f6f8fc; }
+.x-duo__box .x-faqs { display: grid; gap: 8px; }
+@media (max-width: 799px) { .x-duo { grid-template-columns: 1fr; } }
+/* transparent jump buttons */
+.x-jump button { background: rgba(255,255,255,.35) !important; color: #3b2a8a !important; border: 1.5px solid rgba(59,42,138,.45) !important; box-shadow: none !important; backdrop-filter: blur(4px); display: grid; place-items: center; opacity: .75; }
+.x-jump button:hover { opacity: 1; background: rgba(255,255,255,.7) !important; }
