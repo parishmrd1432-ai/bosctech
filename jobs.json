@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14",
+ "updated": "2026-12-15",
  "jharkhand": [
   {
    "title": "JRHMS CHO (कम्युनिटी हेल्थ ऑफिसर) भर्ती",
@@ -284,6 +284,20 @@
    "link": "https://rmlh.nic.in/"
   },
   {
+   "title": "WAPCOS फील्ड सुपरवाइजर, फील्ड इंजीनियर व अन्य",
+   "org": "WAPCOS",
+   "posts": "184 पद",
+   "deadline": "2027-01-03",
+   "link": "https://www.wapcos.co.in/english/career/"
+  },
+  {
+   "title": "NHPC ग्रेजुएट, डिप्लोमा व ITI अप्रेंटिस",
+   "org": "NHPC",
+   "posts": "136 पद",
+   "deadline": "2027-01-05",
+   "link": "https://www.nhpcindia.com/"
+  },
+  {
    "title": "पूर्व रेलवे स्पोर्ट्स कोटा भर्ती",
    "org": "RRC ER",
    "posts": "60 पद",
@@ -312,6 +326,27 @@
    "link": "https://aiimsnagpur.edu.in/"
   },
   {
+   "title": "BSF डिप्टी कमांडेंट (पायलट) भर्ती",
+   "org": "BSF Air Wing",
+   "posts": "6 पद",
+   "deadline": "2027-01-12",
+   "link": "https://rectt.bsf.gov.in/"
+  },
+  {
+   "title": "GRID-INDIA ग्रेजुएट अप्रेंटिस 2026-27",
+   "org": "Grid Controller of India",
+   "posts": "52 पद",
+   "deadline": "2027-01-14",
+   "link": "https://grid-india.in/hi/careers/engagement-of-apprentices"
+  },
+  {
+   "title": "SECR गुड्स ट्रेन मैनेजर GDCE (विभागीय)",
+   "org": "RRC SECR Bilaspur",
+   "posts": "410 पद",
+   "deadline": "2027-01-14",
+   "link": "https://secr.indianrailways.gov.in/offerings/custom/recruitment/preview/1010"
+  },
+  {
    "title": "BSF सब-इंस्पेक्टर (GD) LDCE (विभागीय)",
    "org": "BSF",
    "posts": "1167 पद",
@@ -324,6 +359,13 @@
    "posts": "52 पद",
    "deadline": "2027-01-21",
    "link": "https://www.isical.ac.in/"
+  },
+  {
+   "title": "PGIMER चंडीगढ़ ग्रुप B व C भर्ती",
+   "org": "PGIMER Chandigarh",
+   "posts": "47 पद",
+   "deadline": "2027-01-30",
+   "link": "https://pgimer.edu.in/"
   }
  ]
 }
