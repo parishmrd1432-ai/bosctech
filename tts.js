@@ -25,10 +25,30 @@
     "जोहार! बास्की ऑनलाइन सर्विस सेंटर में आपका स्वागत है। आधार, पैन, प्रमाण पत्र और सरकारी फॉर्म की ऑनलाइन मदद यहाँ मिलती है।",
     "सूचना: सभी सेवाएँ अभी ऑनलाइन उपलब्ध हैं। अपने दस्तावेज़ WhatsApp या ईमेल से भेजें। फीस के लिए enquiry करें।",
     "Welcome to BOSC. We help you with online government services, forms, certificates and job applications, all from your phone.",
-    "सावधान! कोई भी व्यक्ति OTP, PIN या पासवर्ड माँगे तो न दें। साइबर फ्रॉड होने पर तुरंत 1930 पर कॉल करें।"
+    "सावधान! कोई भी व्यक्ति OTP, PIN या पासवर्ड माँगे तो न दें। साइबर फ्रॉड होने पर तुरंत 1930 पर कॉल करें।",
+    "जोहार! आपे जोतो को सागुनदाराम! आबो रोड़, आबो उपरुम, आबो गोरोब।",
+    "बेस गे मेनाञा। जोहार, आपे चेदाक् मेनाक् आ?"
   ];
   function persona() { for (var i = 0; i < P.length; i++) if (P[i].id === pref.persona) return P[i]; return P[0]; }
-  function mode() { return pref.mode === "hi" || pref.mode === "en" ? pref.mode : "all"; }
+  function mode() { return pref.mode === "hi" || pref.mode === "en" || pref.mode === "sat" ? pref.mode : "all"; }
+
+  // ---------- Santali: Ol Chiki -> Devanagari (same map as Santal Aarsi), read with Hindi voice ----------
+  var OV = { "ᱚ": ["अ", ""], "ᱟ": ["आ", "ा"], "ᱤ": ["इ", "ि"], "ᱩ": ["उ", "ु"], "ᱮ": ["ए", "े"], "ᱳ": ["ओ", "ो"] };
+  var OC = { "ᱛ": "त", "ᱜ": "ग", "ᱝ": "ंग", "ᱞ": "ल", "ᱠ": "क", "ᱡ": "ज", "ᱢ": "म", "ᱣ": "व", "ᱥ": "स", "ᱦ": "ह", "ᱧ": "ंय", "ᱨ": "र", "ᱪ": "च", "ᱫ": "द", "ᱬ": "ण", "ᱭ": "य", "ᱯ": "प", "ᱰ": "ड", "ᱱ": "न", "ᱲ": "ड़", "ᱴ": "ट", "ᱵ": "ब", "ᱶ": "ँ", "ᱷ": "ह" };
+  var OX = { "᱐": "0", "᱑": "1", "᱒": "2", "᱓": "3", "᱔": "4", "᱕": "5", "᱖": "6", "᱗": "7", "᱘": "8", "᱙": "9", "ᱸ": "ं", "ᱹ": "", "ᱺ": "ं", "ᱻ": "", "ᱼ": "", "ᱽ": "्", "᱾": "।", "᱿": "।" };
+  function olToDev(t) {
+    if (!/[\u1C50-\u1C7F]/.test(t)) return t;
+    var a = Array.from(t), o = "", c = false;
+    a.forEach(function (ch) {
+      if (OV[ch]) { o += c ? OV[ch][1] : OV[ch][0]; c = false; }
+      else if (OC[ch]) { o += OC[ch]; c = ch !== "ᱝ" && ch !== "ᱧ" && ch !== "ᱶ"; }
+      else if (OX[ch] !== undefined) { o += OX[ch]; if (ch === "᱾" || ch === "᱿" || ch === "ᱽ") c = false; }
+      else { o += ch; c = false; }
+    });
+    return o;
+  }
+  // Santali Devanagari: drop nukta on vowels (आ़ -> आ) so the Hindi voice reads it cleanly.
+  function normSat(t) { return olToDev(t).replace(/([\u0904-\u0914\u093E-\u094C])\u093C/g, "$1"); }
 
   // ---------- voices ----------
   var hiV = [], enV = [];
@@ -97,12 +117,13 @@
   }
   function utter(text, scriptHint) {
     var per = persona(), m = mode(), s;
-    if (m === "hi") s = "h"; else if (m === "en") s = "e"; else s = scriptHint || (isDev(text) ? "h" : "e");
+    if (m === "hi" || m === "sat") s = "h"; else if (m === "en") s = "e"; else s = scriptHint || (isDev(text) ? "h" : "e");
+    if (s === "h") text = normSat(text);
     var u = new SpeechSynthesisUtterance(text);
     var v = s === "h" ? pick(hiV, "hv", per) : pick(enV, "ev", per);
     if (v) { u.voice = v; u.lang = v.lang; } else u.lang = s === "h" ? "hi-IN" : "en-IN";
     var r = $("tts-rate"), pt = $("tts-pitch");
-    u.rate = r ? +r.value : per.r; u.pitch = pt ? +pt.value : per.p;
+    u.rate = (r ? +r.value : per.r) * (m === "sat" ? 0.94 : 1); u.pitch = pt ? +pt.value : per.p;
     return u;
   }
   // items: [{t: text, el: element|null, i: index}]
@@ -111,7 +132,7 @@
     stop();
     var my = ++run, q = [];
     items.forEach(function (it) {
-      split(it.t).forEach(function (c) {
+      split(olToDev(it.t)).forEach(function (c) {
         if (mode() === "all") runs(c).forEach(function (r) { q.push({ t: r.t.trim(), s: r.s, it: it }); });
         else q.push({ t: c, s: null, it: it });
       });
@@ -268,7 +289,7 @@
       playText(txt);
     };
     $("tts-quick").addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; ta.value = QUICK[+b.getAttribute("data-q")]; count(); playText(ta.value); });
-    $("tts-test").onclick = function () { playText(mode() === "en" ? "Hello! This is a voice test from BOSC." : mode() === "hi" ? "नमस्ते! यह BOSC की आवाज़ जांच है।" : "नमस्ते! Hello! यह BOSC की आवाज़ जांच है।"); };
+    $("tts-test").onclick = function () { var m = mode(); playText(m === "en" ? "Hello! This is a voice test from BOSC." : m === "hi" ? "नमस्ते! यह BOSC की आवाज़ जांच है।" : m === "sat" ? "जोहार! आबो रोड़, आबो उपरुम, आबो गोरोब।" : "नमस्ते! Hello! जोहार! यह BOSC की आवाज़ जांच है।"); };
     $("tts-page").onclick = function () {
       var c = document.getElementById("panel-back");
       if (c) c.click();

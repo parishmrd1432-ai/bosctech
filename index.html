@@ -1406,13 +1406,13 @@
             .tts-lbl{font-size:13px;font-weight:600;margin:8px 0 2px}
             @media (max-width:600px){.tts-sliders,.tts-two{grid-template-columns:1fr}.tts-bar .btn{min-width:calc(50% - 8px)}}
           </style>
-          <p class="fineprint">कोई भी हिन्दी या English पाठ लिखें, हर शब्द साफ़ उच्चारण के साथ पूरा पढ़कर सुनाया जाएगा।</p>
+          <p class="fineprint">कोई भी हिन्दी, English या संताली (देवनागरी / ओल चिकी) पाठ लिखें, हर शब्द साफ़ उच्चारण के साथ पूरा पढ़कर सुनाया जाएगा।</p>
           <div class="tts-bar"><button class="btn" type="button" id="tts-page">📄 इस पेज का पूरा पाठ पढ़ें</button><button class="btn" type="button" id="tts-test">🔈 आवाज़ जांचें</button></div>
           <p class="tts-lbl">वाचन भाषा चुनें</p>
-          <div class="tts-chips" id="tts-mode"><button type="button" data-m="all">2 भाषा (Auto)</button><button type="button" data-m="hi">हिन्दी</button><button type="button" data-m="en">English</button></div>
+          <div class="tts-chips" id="tts-mode"><button type="button" data-m="all">3 भाषा (Auto)</button><button type="button" data-m="hi">हिन्दी</button><button type="button" data-m="en">English</button><button type="button" data-m="sat">संताली देवनागरी</button></div>
           <p class="tts-lbl">त्वरित वाक्य (चुनते ही पढ़ें)</p>
-          <div class="tts-chips" id="tts-quick"><button type="button" data-q="0">2-भाषा टेस्ट</button><button type="button" data-q="1">जोहार परिचय</button><button type="button" data-q="2">सेवा सूचना</button><button type="button" data-q="3">English Intro</button><button type="button" data-q="4">सावधानी संदेश</button></div>
-          <div class="x-field"><label for="tts-text">पाठ लिखें या पेस्ट करें (हिन्दी / English)</label><textarea class="x-input" id="tts-text" rows="6" placeholder="यहाँ हिन्दी या English टेक्स्ट लिखें…"></textarea></div>
+          <div class="tts-chips" id="tts-quick"><button type="button" data-q="0">2-भाषा टेस्ट</button><button type="button" data-q="1">जोहार परिचय</button><button type="button" data-q="2">सेवा सूचना</button><button type="button" data-q="3">English Intro</button><button type="button" data-q="4">सावधानी संदेश</button><button type="button" data-q="5">संताली जोहार</button><button type="button" data-q="6">संताली बोलचाल</button></div>
+          <div class="x-field"><label for="tts-text">पाठ लिखें या पेस्ट करें (हिन्दी / English / संताली देवनागरी / ओल चिकी)</label><textarea class="x-input" id="tts-text" rows="6" placeholder="यहाँ हिन्दी या English टेक्स्ट लिखें…"></textarea></div>
           <div class="tts-bar"><button class="btn" type="button" id="tts-paste">📋 पेस्ट करें</button><button class="btn" type="button" id="tts-clear">🧹 साफ़ करें</button></div>
           <p class="fineprint" id="tts-count">अक्षर: 0 · शब्द: 0</p>
           <div class="x-field"><label for="tts-persona">आवाज़ मॉडल चुनें (Top 10 महिला / पुरुष)</label><select class="x-input" id="tts-persona"></select></div>
@@ -1428,7 +1428,7 @@
           <div class="tts-bar"><button class="btn" type="button" id="tts-play">▶ पूरा पढ़कर सुनाएं</button><button class="btn" type="button" id="tts-pause">⏸ रोकें</button><button class="btn" type="button" id="tts-stop">⏹ बंद करें</button></div>
           <p class="x-error" id="tts-err"></p>
           <div class="tts-view" id="tts-view" hidden aria-live="polite"></div>
-          <p class="fineprint">टिप: सबसे प्राकृतिक आवाज़ के लिए Microsoft Edge (Swara, Neerja Natural) या Chrome (Google हिन्दी) इस्तेमाल करें। आवाज़ें आपके डिवाइस में इंस्टॉल आवाज़ों से आती हैं; यह टूल सिर्फ़ सुनाता है, MP3 नहीं बनाता।</p>
+          <p class="fineprint">टिप: सबसे प्राकृतिक आवाज़ के लिए Microsoft Edge (Swara, Neerja Natural) या Chrome (Google हिन्दी) इस्तेमाल करें। आवाज़ें आपके डिवाइस में इंस्टॉल आवाज़ों से आती हैं; संताली पाठ हिन्दी आवाज़ से पढ़ा जाता है और ओल चिकी अपने-आप देवनागरी में बदलकर पढ़ी जाती है। यह टूल सिर्फ़ सुनाता है, MP3 नहीं बनाता।</p>
         </div>
         <div class="x-tool" data-panel="whatsapp" hidden>
           <div class="x-row">
@@ -1500,7 +1500,7 @@
     <div class="x-doc-print" id="x-print" aria-hidden="true"></div>
     <div class="x-tts-mini" id="x-tts-mini" hidden role="dialog" aria-label="Reader">
       <div class="x-tts-mini__row"><b>🔊 Reader</b><select id="tm-persona" aria-label="आवाज़"></select><button type="button" class="x-tts-mini__x" id="tm-close" aria-label="बंद">✕</button></div>
-      <div class="x-tts-mini__chips" id="tm-mode"><button type="button" data-m="all">2 भाषा</button><button type="button" data-m="hi">हिन्दी</button><button type="button" data-m="en">English</button></div>
+      <div class="x-tts-mini__chips" id="tm-mode"><button type="button" data-m="all">3 भाषा</button><button type="button" data-m="hi">हिन्दी</button><button type="button" data-m="en">English</button><button type="button" data-m="sat">संताली</button></div>
       <div class="x-tts-mini__row"><button type="button" id="tm-page">📄 पूरा पेज पढ़ें</button><button type="button" id="tm-tap">👆 टैप-पढ़ें</button></div>
       <div class="x-tts-mini__row"><button type="button" id="tm-stop">⏹ रोकें</button><button type="button" id="tm-full" data-open-tool="tts">⚙️ पूरा Reader</button></div>
       <p class="x-tts-mini__hint" id="tm-hint">टैप-पढ़ें चालू करके पेज की किसी भी लाइन या कार्ड पर टैप करें, वह पढ़ा जाएगा।</p>

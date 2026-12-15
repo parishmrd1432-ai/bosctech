@@ -292,8 +292,8 @@ section.hero#home > :not(.x-hero-show) { position:relative; z-index:2; }
 .x-tts-mini__row > button.on { background: #3b2a8a; color: #fff; }
 .x-tts-mini__row select { flex: 1; min-width: 0; border: 1px solid rgba(59,42,138,.3); border-radius: 8px; padding: 6px; font-size: 13px; background: #fff; }
 .x-tts-mini__x { flex: 0 0 32px !important; background: transparent !important; padding: 4px !important; }
-.x-tts-mini__chips { display: flex; gap: 6px; }
-.x-tts-mini__chips button { flex: 1; border: 1.5px solid rgba(59,42,138,.35); background: #fff; color: #3b2a8a; border-radius: 999px; padding: 4px 6px; font-size: 12px; cursor: pointer; }
+.x-tts-mini__chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.x-tts-mini__chips button { flex: 1 1 auto; border: 1.5px solid rgba(59,42,138,.35); background: #fff; color: #3b2a8a; border-radius: 999px; padding: 4px 6px; font-size: 12px; cursor: pointer; }
 .x-tts-mini__chips button.on { background: #3b2a8a; color: #fff; border-color: #3b2a8a; }
 .x-tts-mini__hint { margin: 0; font-size: 12px; color: #5b5480; }
 .x-tts-reading { outline: 3px solid #f5b400 !important; outline-offset: 3px; background: rgba(255,229,138,.35) !important; border-radius: 6px; }
