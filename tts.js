@@ -310,3 +310,64 @@
   } else { var n = $("tts-note"); if (n) { n.hidden = false; n.textContent = "⚠️ यह ब्राउज़र बोलकर पढ़ने (Text-to-Speech) का सपोर्ट नहीं करता। Chrome या Edge इस्तेमाल करें।"; } }
   window.addEventListener("pagehide", function () { if (OK) S.cancel(); });
 })();
+/* BOSC Reader extras: voice typing + PDF text (pdf.js loads only on click) */
+(function () {
+  var $ = function (i) { return document.getElementById(i); };
+  var ta = $("tts-text"), err = $("tts-err"), note = $("tts-xnote");
+  if (!ta) return;
+  var bump = function () { ta.dispatchEvent(new Event("input")); };
+  var add = function (t) { t = (t || "").trim(); if (!t) return; ta.value = ta.value && !/\s$/.test(ta.value) ? ta.value + " " + t : ta.value + t; bump(); };
+  var say = function (m) { if (note) note.textContent = m; };
+
+  var mic = $("tts-mic"), SR = window.SpeechRecognition || window.webkitSpeechRecognition, rec = null, on = false;
+  if (mic) mic.onclick = function () {
+    err.textContent = "";
+    if (!SR) { err.textContent = "यह ब्राउज़र बोलकर लिखने का सपोर्ट नहीं करता। Android पर Chrome इस्तेमाल करें।"; return; }
+    if (on && rec) { rec.stop(); return; }
+    if (window.speechSynthesis) speechSynthesis.cancel();
+    rec = new SR(); rec.lang = $("tts-miclang").value; rec.interimResults = false; rec.continuous = true;
+    rec.onresult = function (e) { for (var i = e.resultIndex; i < e.results.length; i++) if (e.results[i].isFinal) add(e.results[i][0].transcript); };
+    rec.onerror = function (e) { err.textContent = e.error === "not-allowed" ? "माइक की अनुमति नहीं मिली। ब्राउज़र सेटिंग में माइक चालू करें।" : (e.error === "no-speech" ? "कोई आवाज़ नहीं सुनाई दी, फिर से बोलें।" : "बोलकर लिखना रुक गया (" + e.error + ")।"); };
+    rec.onend = function () { on = false; mic.textContent = "🎤 बोलकर लिखें"; };
+    try { rec.start(); on = true; mic.textContent = "⏹ सुनना बंद करें"; say("🎤 सुन रहा है… साफ़ बोलें। रुकने के लिए फिर से दबाएँ।"); } catch (x) { err.textContent = "माइक शुरू नहीं हो सका।"; }
+  };
+
+  var V = "https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/", libP = null;
+  var lib = function () {
+    if (window.pdfjsLib) return Promise.resolve(window.pdfjsLib);
+    if (libP) return libP;
+    libP = new Promise(function (ok, no) {
+      var s = document.createElement("script"); s.src = V + "pdf.min.js";
+      s.onload = function () { window.pdfjsLib.GlobalWorkerOptions.workerSrc = V + "pdf.worker.min.js"; ok(window.pdfjsLib); };
+      s.onerror = function () { libP = null; no(); }; document.head.appendChild(s);
+    });
+    return libP;
+  };
+  var pb = $("tts-pdf"), pf = $("tts-pdffile");
+  if (pb && pf) {
+    pb.onclick = function () { err.textContent = ""; lib().catch(function () {}); pf.click(); };
+    pf.onchange = function () {
+      var f = pf.files && pf.files[0]; pf.value = ""; if (!f) return;
+      if (f.size > 15 * 1024 * 1024) { err.textContent = "PDF 15 MB से छोटी चुनें।"; return; }
+      say("📄 PDF पढ़ी जा रही है…"); pb.disabled = true;
+      Promise.all([lib(), f.arrayBuffer()]).then(function (r) {
+        return r[0].getDocument({ data: r[1] }).promise;
+      }).then(function (doc) {
+        var n = Math.min(doc.numPages, 30), out = [], i = 1;
+        var next = function () {
+          if (i > n) return out;
+          return doc.getPage(i++).then(function (pg) { return pg.getTextContent(); }).then(function (tc) {
+            out.push(tc.items.map(function (it) { return it.str + (it.hasEOL ? "\n" : " "); }).join("").replace(/[ \t]+/g, " ").trim());
+            return next();
+          });
+        };
+        return Promise.resolve(next()).then(function (o) { return { t: o.join("\n\n").trim(), all: doc.numPages, n: n }; });
+      }).then(function (r) {
+        if (!r.t) { err.textContent = "इस PDF में पढ़ने लायक टेक्स्ट नहीं मिला (शायद स्कैन/फोटो वाली है)।"; say(""); return; }
+        ta.value = r.t; bump();
+        say("✅ " + r.n + " पेज का पाठ आ गया" + (r.all > r.n ? " (पहले 30 पेज)" : "") + "। अब ▶ दबाकर सुनें। अगर अक्षर अजीब दिखें तो PDF पुराने फ़ॉन्ट (Kruti Dev) में है।");
+      }).catch(function () { err.textContent = "PDF नहीं खुल सकी। इंटरनेट जांचें या दूसरी PDF चुनें।"; say(""); })
+        .then(function () { pb.disabled = false; });
+    };
+  }
+})();
