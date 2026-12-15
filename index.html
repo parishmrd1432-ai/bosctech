@@ -380,7 +380,7 @@
   <p class="x-empty" id="services-empty" hidden data-i18n="sv_empty">No service found. Send an enquiry, we will help.</p>
 </section>
         <section class="stats" aria-label="BOSC एक नज़र में">
-          <div class="stat"><span class="stat__fig">50</span><span class="stat__label">Free tools</span></div>
+          <div class="stat"><span class="stat__fig">51</span><span class="stat__label">Free tools</span></div>
           <div class="stat"><span class="stat__fig">64</span><span class="stat__label" data-i18n="st_s">Services</span></div>
           <div class="stat"><span class="stat__fig">₹0</span><span class="stat__label">टूल्स की फीस</span></div>
         </section>
@@ -408,7 +408,7 @@
         <section class="section" id="tools" data-nav="Tools">
           <div class="head">
             <p class="head__eyebrow">Smart Tools</p>
-            <h2>50 टूल्स, सीधे ब्राउज़र में। कार्ड दबाएं, टूल खुलेगा।</h2>
+            <h2>51 टूल्स, सीधे ब्राउज़र में। कार्ड दबाएं, टूल खुलेगा।</h2>
             <p class="head__sub">फोटो और डेटा आपके फोन से बाहर नहीं जाता।</p>
           </div>
           <div class="x-search">
@@ -473,6 +473,7 @@
             <div data-tool="pvc" data-cat="pdf"><p class="x-cat">PDF Tools</p><h3>PVC Card Print</h3><p>आगे-पीछे की फोटो से असली PVC कार्ड साइज़ (85.6×54 mm) प्रिंट PDF।</p><button class="btn" type="button">खोलें</button></div>
             <div data-tool="w2p" data-cat="pdf"><p class="x-cat">PDF Tools</p><h3>Word to PDF</h3><p>.docx फाइल खोलकर सीधे PDF में सेव करें।</p><button class="btn" type="button">खोलें</button></div>
             <div data-tool="bgrm" data-cat="photo"><p class="x-cat">Photo Tools</p><h3>Background Remover</h3><p>सादे (एक रंग के) बैकग्राउंड वाली फोटो का बैकग्राउंड हटाएं या सफेद/नीला करें।</p><button class="btn" type="button">खोलें</button></div>
+            <div data-tool="tts" data-cat="util"><p class="x-cat">Utilities</p><h3>Text Reader (बोलकर पढ़ें)</h3><p>हिंदी/English टेक्स्ट को भारतीय आवाज़ में सुनें।</p><button class="btn" type="button">खोलें</button></div>
             <div data-tool="whatsapp" data-cat="util"><p class="x-cat">Utilities</p><h3>WhatsApp Direct Message</h3><p>नंबर सेव किए बिना WhatsApp मैसेज भेजें।</p><button class="btn" type="button">खोलें</button></div>
           </div>
           <p class="x-empty" id="tools-empty" hidden>इस नाम से कोई टूल नहीं मिला।</p>
@@ -1385,6 +1386,18 @@
           <button class="btn" type="button" id="bg-go">बैकग्राउंड हटाएं</button>
           <div id="bg-out"></div>
         </div>
+        <div class="x-tool" data-panel="tts" hidden>
+          <div class="x-field"><label for="tts-text">टेक्स्ट लिखें या पेस्ट करें</label><textarea class="x-input" id="tts-text" rows="6" placeholder="यहाँ हिंदी या English टेक्स्ट लिखें…"></textarea></div>
+          <div class="x-field"><label for="tts-voice">आवाज़ चुनें (भारतीय, अधिकतम 10)</label><select class="x-input" id="tts-voice"></select></div>
+          <p class="fineprint" id="tts-note" hidden></p>
+          <div class="x-row">
+            <div class="x-field"><label for="tts-rate">रफ़्तार: <span id="tts-ratev">1.0</span>x</label><input id="tts-rate" type="range" min="0.5" max="2" step="0.1" value="1" /></div>
+            <div class="x-field"><label for="tts-pitch">पिच: <span id="tts-pitchv">1.0</span></label><input id="tts-pitch" type="range" min="0.5" max="2" step="0.1" value="1" /></div>
+          </div>
+          <div class="links"><button class="btn" type="button" id="tts-play">▶ सुनें</button><button class="btn" type="button" id="tts-pause">⏸ रोकें</button><button class="btn" type="button" id="tts-stop">⏹ बंद करें</button></div>
+          <p class="x-error" id="tts-err"></p>
+          <p class="fineprint">आवाज़ें आपके फ़ोन/कंप्यूटर में पहले से इंस्टॉल आवाज़ों से आती हैं, इसलिए हर डिवाइस पर अलग हो सकती हैं। टेक्स्ट कहीं भेजा नहीं जाता।</p>
+        </div>
         <div class="x-tool" data-panel="whatsapp" hidden>
           <div class="x-row">
             <div class="x-field"><label for="wa-cc">Country code</label><input class="x-input" id="wa-cc" value="91" inputmode="numeric" /></div>
@@ -2274,6 +2287,7 @@ document.addEventListener("visibilitychange",function(){if(document.hidden)clear
 <script src="tools4.js" defer></script>
 <script src="tools5.js" defer></script>
 <script src="tools6.js" defer></script>
+<script src="tts.js" defer></script>
     <script src="toolart.js" defer></script>
     <script src="exams.js" defer></script>
 <script src="admin.js" defer></script>
