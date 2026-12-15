@@ -47,6 +47,7 @@
     });
     return o;
   }
+  window.boscOlToDev = olToDev;
   // Santali Devanagari: drop nukta on vowels (आ़ -> आ) so the Hindi voice reads it cleanly.
   function normSat(t) { return olToDev(t).replace(/([\u0904-\u0914\u093E-\u094C])\u093C/g, "$1"); }
 
@@ -318,6 +319,14 @@
   var bump = function () { ta.dispatchEvent(new Event("input")); };
   var add = function (t) { t = (t || "").trim(); if (!t) return; ta.value = ta.value && !/\s$/.test(ta.value) ? ta.value + " " + t : ta.value + t; bump(); };
   var say = function (m) { if (note) note.textContent = m; };
+  var satMode = function () { var b = document.querySelector('#tts-mode [data-m="sat"]'); if (b) b.click(); };
+  var conv = window.boscOlToDev || function (t) { return t; };
+  // Ol Chiki -> Devanagari; switch to Santali mode when the text looks Santali
+  var putText = function (t) {
+    var ol = /[\u1C50-\u1C7F]/.test(t); t = conv(t); ta.value = t; bump();
+    var hits = (t.match(/[\u0904-\u0914\u093E-\u094C]\u093C|ञ(?!\u094D)|\u0921\u093C\u0947\u0928/g) || []).length;
+    if (ol || hits >= 3) satMode();
+  };
 
   var mic = $("tts-mic"), SR = window.SpeechRecognition || window.webkitSpeechRecognition, rec = null, on = false;
   if (mic) mic.onclick = function () {
@@ -325,7 +334,7 @@
     if (!SR) { err.textContent = "यह ब्राउज़र बोलकर लिखने का सपोर्ट नहीं करता। Android पर Chrome इस्तेमाल करें।"; return; }
     if (on && rec) { rec.stop(); return; }
     if (window.speechSynthesis) speechSynthesis.cancel();
-    rec = new SR(); rec.lang = $("tts-miclang").value; rec.interimResults = false; rec.continuous = true;
+    var ml = $("tts-miclang").value; rec = new SR(); rec.lang = ml === "sat" ? "hi-IN" : ml; if (ml === "sat") satMode(); rec.interimResults = false; rec.continuous = true;
     rec.onresult = function (e) { for (var i = e.resultIndex; i < e.results.length; i++) if (e.results[i].isFinal) add(e.results[i][0].transcript); };
     rec.onerror = function (e) { err.textContent = e.error === "not-allowed" ? "माइक की अनुमति नहीं मिली। ब्राउज़र सेटिंग में माइक चालू करें।" : (e.error === "no-speech" ? "कोई आवाज़ नहीं सुनाई दी, फिर से बोलें।" : "बोलकर लिखना रुक गया (" + e.error + ")।"); };
     rec.onend = function () { on = false; mic.textContent = "🎤 बोलकर लिखें"; };
@@ -343,31 +352,91 @@
     });
     return libP;
   };
+  var T = "https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js", tP = null;
+  var tess = function () {
+    if (window.Tesseract) return Promise.resolve(window.Tesseract);
+    if (tP) return tP;
+    tP = new Promise(function (ok, no) { var s = document.createElement("script"); s.src = T; s.onload = function () { ok(window.Tesseract); }; s.onerror = function () { tP = null; no(); }; document.head.appendChild(s); });
+    return tP;
+  };
+  var ocr = function (imgs) {
+    say("🔍 स्कैन पढ़ा जा रहा है (OCR)… पहली बार लगभग 10 MB डेटा डाउनलोड होगा, थोड़ा रुकें।");
+    return tess().then(function (Ts) { return Ts.createWorker("hin+eng"); }).then(function (w) {
+      var out = [], k = 0;
+      var next = function () {
+        if (k >= imgs.length) return w.terminate().then(function () { return out.join("\n\n").trim(); });
+        say("🔍 OCR: पेज " + (k + 1) + " / " + imgs.length + " …");
+        return w.recognize(imgs[k++]).then(function (r) { out.push((r.data.text || "").trim()); return next(); });
+      };
+      return next();
+    });
+  };
+  var render = function (doc, n) {
+    var imgs = [], i = 1;
+    var next = function () {
+      if (i > n) return Promise.resolve(imgs);
+      return doc.getPage(i++).then(function (pg) {
+        var vp = pg.getViewport({ scale: 2 }), c = document.createElement("canvas");
+        c.width = vp.width; c.height = vp.height;
+        return pg.render({ canvasContext: c.getContext("2d"), viewport: vp }).promise.then(function () { imgs.push(c); return next(); });
+      });
+    };
+    return next();
+  };
   var pb = $("tts-pdf"), pf = $("tts-pdffile");
   if (pb && pf) {
-    pb.onclick = function () { err.textContent = ""; lib().catch(function () {}); pf.click(); };
+    pb.onclick = function () { err.textContent = ""; pf.click(); };
     pf.onchange = function () {
       var f = pf.files && pf.files[0]; pf.value = ""; if (!f) return;
-      if (f.size > 15 * 1024 * 1024) { err.textContent = "PDF 15 MB से छोटी चुनें।"; return; }
-      say("📄 PDF पढ़ी जा रही है…"); pb.disabled = true;
-      Promise.all([lib(), f.arrayBuffer()]).then(function (r) {
-        return r[0].getDocument({ data: r[1] }).promise;
-      }).then(function (doc) {
-        var n = Math.min(doc.numPages, 30), out = [], i = 1;
-        var next = function () {
-          if (i > n) return out;
-          return doc.getPage(i++).then(function (pg) { return pg.getTextContent(); }).then(function (tc) {
-            out.push(tc.items.map(function (it) { return it.str + (it.hasEOL ? "\n" : " "); }).join("").replace(/[ \t]+/g, " ").trim());
-            return next();
+      if (f.size > 15 * 1024 * 1024) { err.textContent = "फ़ाइल 15 MB से छोटी चुनें।"; return; }
+      pb.disabled = true; err.textContent = "";
+      var done = function (t, msg) {
+        if (!t) { err.textContent = "इस फ़ाइल में पढ़ने लायक अक्षर नहीं मिले। साफ़ और सीधी फोटो/स्कैन लें।"; say(""); return; }
+        putText(t); say(msg);
+      };
+      var job;
+      if (/^image\//.test(f.type)) {
+        job = ocr([f]).then(function (t) { done(t, "✅ फोटो का पाठ आ गया। अब ▶ दबाकर सुनें। OCR में कुछ शब्द गलत हो सकते हैं, एक बार जांच लें।"); });
+      } else {
+        say("📄 PDF पढ़ी जा रही है…");
+        job = Promise.all([lib(), f.arrayBuffer()]).then(function (r) { return r[0].getDocument({ data: r[1] }).promise; }).then(function (doc) {
+          var n = Math.min(doc.numPages, 30), out = [], i = 1;
+          var next = function () {
+            if (i > n) return Promise.resolve(out);
+            return doc.getPage(i++).then(function (pg) { return pg.getTextContent(); }).then(function (tc) {
+              out.push(tc.items.map(function (it) { return it.str + (it.hasEOL ? "\n" : " "); }).join("").replace(/[ \t]+/g, " ").trim()); return next();
+            });
+          };
+          return next().then(function (o) {
+            var t = o.join("\n\n").trim();
+            if (t.replace(/\s/g, "").length > 20 * n) return done(t, "✅ " + n + " पेज का पाठ आ गया" + (doc.numPages > n ? " (पहले 30 पेज)" : "") + "। अब ▶ दबाकर सुनें। अक्षर अजीब दिखें तो PDF पुराने फ़ॉन्ट (Kruti Dev) में है।");
+            var m = Math.min(doc.numPages, 5);
+            return render(doc, m).then(ocr).then(function (t2) { done(t2, "✅ स्कैन PDF के " + m + " पेज पढ़े गए" + (doc.numPages > m ? " (स्कैन में पहले 5 पेज)" : "") + "। अब ▶ दबाकर सुनें। OCR में कुछ शब्द गलत हो सकते हैं।"); });
           });
-        };
-        return Promise.resolve(next()).then(function (o) { return { t: o.join("\n\n").trim(), all: doc.numPages, n: n }; });
-      }).then(function (r) {
-        if (!r.t) { err.textContent = "इस PDF में पढ़ने लायक टेक्स्ट नहीं मिला (शायद स्कैन/फोटो वाली है)।"; say(""); return; }
-        ta.value = r.t; bump();
-        say("✅ " + r.n + " पेज का पाठ आ गया" + (r.all > r.n ? " (पहले 30 पेज)" : "") + "। अब ▶ दबाकर सुनें। अगर अक्षर अजीब दिखें तो PDF पुराने फ़ॉन्ट (Kruti Dev) में है।");
-      }).catch(function () { err.textContent = "PDF नहीं खुल सकी। इंटरनेट जांचें या दूसरी PDF चुनें।"; say(""); })
-        .then(function () { pb.disabled = false; });
+        });
+      }
+      job.catch(function () { err.textContent = "फ़ाइल नहीं पढ़ी जा सकी। इंटरनेट जांचें या दूसरी फ़ाइल चुनें।"; say(""); }).then(function () { pb.disabled = false; });
     };
   }
+
+  // Voice search on site search boxes
+  if (SR) ["q", "exam-q", "tq"].forEach(function (id) {
+    var inp = $(id); if (!inp || inp.dataset.vmic) return; inp.dataset.vmic = "1";
+    var w = document.createElement("span"); w.style.cssText = "position:relative;display:block";
+    inp.parentNode.insertBefore(w, inp); w.appendChild(inp); inp.style.paddingRight = "46px";
+    var b = document.createElement("button"); b.type = "button"; b.textContent = "🎤"; b.setAttribute("aria-label", "बोलकर खोजें");
+    b.style.cssText = "position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:#3b2a8a;color:#fff;border-radius:50%;width:34px;height:34px;font-size:16px;cursor:pointer;line-height:1";
+    w.appendChild(b);
+    var r = null;
+    b.onclick = function () {
+      if (r) { r.stop(); return; }
+      if (window.speechSynthesis) speechSynthesis.cancel();
+      r = new SR(); r.lang = "hi-IN"; r.interimResults = true;
+      b.textContent = "⏺"; b.style.background = "#d33"; var ph = inp.placeholder; inp.placeholder = "बोलिए… जैसे: आधार, पैन कार्ड";
+      r.onresult = function (e) { var t = ""; for (var i = 0; i < e.results.length; i++) t += e.results[i][0].transcript; inp.value = t.replace(/[।.?]$/, ""); inp.dispatchEvent(new Event("input", { bubbles: true })); };
+      r.onerror = function (e) { if (e.error === "not-allowed") alert("माइक की अनुमति नहीं मिली। ब्राउज़र सेटिंग में माइक चालू करें।"); };
+      r.onend = function () { r = null; b.textContent = "🎤"; b.style.background = "#3b2a8a"; inp.placeholder = ph; };
+      try { r.start(); } catch (x) { r = null; }
+    };
+  });
 })();
