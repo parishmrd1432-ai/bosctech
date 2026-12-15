@@ -216,6 +216,7 @@
               <a class="btn" href="#tools" data-i18n="h_b1">Open tools</a>
               <a class="btn" href="#services" data-i18n="h_b2">See services</a>
               <a class="btn" href="#enquiry" data-i18n="h_b3">Send enquiry</a>
+              <a class="btn" href="#tools" data-open-tool="tts">🔊 Text Reader (बोलकर पढ़ें)</a>
             </div>
           </div>
           <aside class="callout" aria-label="अगला कदम">
@@ -1644,6 +1645,12 @@
         }
         $("panel-back").addEventListener("click", close);
         document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !panel.hidden) close(); });
+        document.addEventListener("click", function (e) {
+          var a = e.target.closest && e.target.closest("[data-open-tool]");
+          if (!a) return;
+          var c = grid.querySelector('[data-tool="' + a.getAttribute("data-open-tool") + '"] button');
+          if (c) { e.preventDefault(); c.click(); }
+        });
         tools.forEach(function (c) {
           var btn = c.querySelector("button");
           btn.addEventListener("click", function () {
