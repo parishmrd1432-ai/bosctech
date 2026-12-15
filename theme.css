@@ -283,3 +283,5 @@ section.hero#home > :not(.x-hero-show) { position:relative; z-index:2; }
 .x-tools > div { padding-top: 0 !important; }
 .x-ta { margin: 0 -24px 6px; }
 @media (max-width: 599px) { .x-ta { margin: 0 -18px 6px; height: 112px; } }
+.x-jump-tts { position: fixed; right: 66px; bottom: 24px; z-index: 35; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; cursor: pointer; background: rgba(255,255,255,.35); color: #3b2a8a; border: 1.5px solid rgba(59,42,138,.45); backdrop-filter: blur(4px); opacity: .75; }
+.x-jump-tts:hover, .x-jump-tts:focus-visible { opacity: 1; background: rgba(255,255,255,.7); }
