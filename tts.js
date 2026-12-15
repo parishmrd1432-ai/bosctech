@@ -27,7 +27,7 @@
     "Welcome to BOSC. We help you with online government services, forms, certificates and job applications, all from your phone.",
     "सावधान! कोई भी व्यक्ति OTP, PIN या पासवर्ड माँगे तो न दें। साइबर फ्रॉड होने पर तुरंत 1930 पर कॉल करें।",
     "जोहार! आपे जोतो को सागुनदाराम! आबो रोड़, आबो उपरुम, आबो गोरोब।",
-    "बेस गे मेनाञा। जोहार, आपे चेदाक् मेनाक् आ?"
+    "सागुन सेताक! बेस गे मेनाञा।"
   ];
   function persona() { for (var i = 0; i < P.length; i++) if (P[i].id === pref.persona) return P[i]; return P[0]; }
   function mode() { return pref.mode === "hi" || pref.mode === "en" || pref.mode === "sat" ? pref.mode : "all"; }
