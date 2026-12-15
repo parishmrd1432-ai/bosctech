@@ -285,3 +285,17 @@ section.hero#home > :not(.x-hero-show) { position:relative; z-index:2; }
 @media (max-width: 599px) { .x-ta { margin: 0 -18px 6px; height: 112px; } }
 .x-jump-tts { position: fixed; right: 66px; bottom: 24px; z-index: 35; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; cursor: pointer; background: rgba(255,255,255,.35); color: #3b2a8a; border: 1.5px solid rgba(59,42,138,.45); backdrop-filter: blur(4px); opacity: .75; }
 .x-jump-tts:hover, .x-jump-tts:focus-visible { opacity: 1; background: rgba(255,255,255,.7); }
+.x-tts-mini { position: fixed; right: 14px; bottom: 120px; z-index: 40; width: min(300px, calc(100vw - 28px)); background: #fff; color: #1d1640; border: 1.5px solid rgba(59,42,138,.25); border-radius: 16px; padding: 10px; box-shadow: 0 12px 32px rgba(46,16,101,.22); display: grid; gap: 8px; font-size: 14px; }
+.x-tts-mini[hidden] { display: none; }
+.x-tts-mini__row { display: flex; gap: 6px; align-items: center; }
+.x-tts-mini__row > button { flex: 1; border: 0; border-radius: 10px; padding: 9px 6px; background: #efeafd; color: #3b2a8a; font-weight: 600; cursor: pointer; font-size: 13px; }
+.x-tts-mini__row > button.on { background: #3b2a8a; color: #fff; }
+.x-tts-mini__row select { flex: 1; min-width: 0; border: 1px solid rgba(59,42,138,.3); border-radius: 8px; padding: 6px; font-size: 13px; background: #fff; }
+.x-tts-mini__x { flex: 0 0 32px !important; background: transparent !important; padding: 4px !important; }
+.x-tts-mini__chips { display: flex; gap: 6px; }
+.x-tts-mini__chips button { flex: 1; border: 1.5px solid rgba(59,42,138,.35); background: #fff; color: #3b2a8a; border-radius: 999px; padding: 4px 6px; font-size: 12px; cursor: pointer; }
+.x-tts-mini__chips button.on { background: #3b2a8a; color: #fff; border-color: #3b2a8a; }
+.x-tts-mini__hint { margin: 0; font-size: 12px; color: #5b5480; }
+.x-tts-reading { outline: 3px solid #f5b400 !important; outline-offset: 3px; background: rgba(255,229,138,.35) !important; border-radius: 6px; }
+body.x-tts-tapmode main :is(p,li,h1,h2,h3,h4,td,blockquote,.card,[data-tool]) { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Ctext y='20' font-size='20'%3E%F0%9F%94%8A%3C/text%3E%3C/svg%3E") 4 4, pointer; }
+.x-jump-tts.on { opacity: 1; background: #3b2a8a; color: #fff; }

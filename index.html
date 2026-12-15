@@ -1396,25 +1396,39 @@
           <style>
             .tts-bar{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
             .tts-bar .btn{flex:1 1 auto;min-width:96px}
-            .tts-sliders{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+            .tts-chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
+            .tts-chips button{border:1.5px solid rgba(59,42,138,.35);background:#fff;color:#3b2a8a;border-radius:999px;padding:5px 12px;font-size:13px;cursor:pointer}
+            .tts-chips button.on{background:#3b2a8a;color:#fff;border-color:#3b2a8a}
+            .tts-sliders,.tts-two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
             .tts-sliders input{width:100%}
             .tts-view{max-height:220px;overflow:auto;padding:10px;border:1px solid rgba(0,0,0,.12);border-radius:10px;line-height:1.7;background:#fafbff}
             .tts-view span.on{background:#ffe58a;border-radius:4px}
-            @media (max-width:600px){.tts-sliders{grid-template-columns:1fr}.tts-bar .btn{min-width:calc(50% - 8px)}}
+            .tts-lbl{font-size:13px;font-weight:600;margin:8px 0 2px}
+            @media (max-width:600px){.tts-sliders,.tts-two{grid-template-columns:1fr}.tts-bar .btn{min-width:calc(50% - 8px)}}
           </style>
-          <div class="x-field"><label for="tts-text">टेक्स्ट लिखें या पेस्ट करें</label><textarea class="x-input" id="tts-text" rows="6" placeholder="यहाँ हिंदी या English टेक्स्ट लिखें…"></textarea></div>
+          <p class="fineprint">कोई भी हिन्दी या English पाठ लिखें, हर शब्द साफ़ उच्चारण के साथ पूरा पढ़कर सुनाया जाएगा।</p>
+          <div class="tts-bar"><button class="btn" type="button" id="tts-page">📄 इस पेज का पूरा पाठ पढ़ें</button><button class="btn" type="button" id="tts-test">🔈 आवाज़ जांचें</button></div>
+          <p class="tts-lbl">वाचन भाषा चुनें</p>
+          <div class="tts-chips" id="tts-mode"><button type="button" data-m="all">2 भाषा (Auto)</button><button type="button" data-m="hi">हिन्दी</button><button type="button" data-m="en">English</button></div>
+          <p class="tts-lbl">त्वरित वाक्य (चुनते ही पढ़ें)</p>
+          <div class="tts-chips" id="tts-quick"><button type="button" data-q="0">2-भाषा टेस्ट</button><button type="button" data-q="1">जोहार परिचय</button><button type="button" data-q="2">सेवा सूचना</button><button type="button" data-q="3">English Intro</button><button type="button" data-q="4">सावधानी संदेश</button></div>
+          <div class="x-field"><label for="tts-text">पाठ लिखें या पेस्ट करें (हिन्दी / English)</label><textarea class="x-input" id="tts-text" rows="6" placeholder="यहाँ हिन्दी या English टेक्स्ट लिखें…"></textarea></div>
           <div class="tts-bar"><button class="btn" type="button" id="tts-paste">📋 पेस्ट करें</button><button class="btn" type="button" id="tts-clear">🧹 साफ़ करें</button></div>
           <p class="fineprint" id="tts-count">अक्षर: 0 · शब्द: 0</p>
-          <div class="x-field"><label for="tts-voice">आवाज़ चुनें (भारतीय, अधिकतम 10)</label><select class="x-input" id="tts-voice"></select></div>
+          <div class="x-field"><label for="tts-persona">आवाज़ मॉडल चुनें (Top 10 महिला / पुरुष)</label><select class="x-input" id="tts-persona"></select></div>
+          <div class="tts-two">
+            <div class="x-field"><label for="tts-hv">हिन्दी आवाज़</label><select class="x-input" id="tts-hv"></select></div>
+            <div class="x-field"><label for="tts-ev">English आवाज़</label><select class="x-input" id="tts-ev"></select></div>
+          </div>
           <p class="fineprint" id="tts-note" hidden></p>
           <div class="tts-sliders">
-            <div class="x-field"><label for="tts-rate">रफ़्तार: <span id="tts-ratev">1.0</span>x</label><input id="tts-rate" type="range" min="0.5" max="2" step="0.1" value="1" /></div>
-            <div class="x-field"><label for="tts-pitch">पिच: <span id="tts-pitchv">1.0</span></label><input id="tts-pitch" type="range" min="0.5" max="2" step="0.1" value="1" /></div>
+            <div class="x-field"><label for="tts-rate">वाचन गति: <span id="tts-ratev">0.92</span>x</label><input id="tts-rate" type="range" min="0.5" max="2" step="0.02" value="0.92" /></div>
+            <div class="x-field"><label for="tts-pitch">स्वर पिच: <span id="tts-pitchv">1.00</span></label><input id="tts-pitch" type="range" min="0.5" max="2" step="0.02" value="1" /></div>
           </div>
-          <div class="tts-bar"><button class="btn" type="button" id="tts-play">▶ सुनें</button><button class="btn" type="button" id="tts-pause">⏸ रोकें</button><button class="btn" type="button" id="tts-stop">⏹ बंद करें</button></div>
+          <div class="tts-bar"><button class="btn" type="button" id="tts-play">▶ पूरा पढ़कर सुनाएं</button><button class="btn" type="button" id="tts-pause">⏸ रोकें</button><button class="btn" type="button" id="tts-stop">⏹ बंद करें</button></div>
           <p class="x-error" id="tts-err"></p>
           <div class="tts-view" id="tts-view" hidden aria-live="polite"></div>
-          <p class="fineprint">आवाज़ें आपके फ़ोन/कंप्यूटर में इंस्टॉल आवाज़ों से आती हैं, इसलिए हर डिवाइस पर अलग हो सकती हैं। यह टूल सिर्फ़ सुनाता है, MP3 डाउनलोड नहीं बनाता। टेक्स्ट कहीं भेजा नहीं जाता।</p>
+          <p class="fineprint">टिप: सबसे प्राकृतिक आवाज़ के लिए Microsoft Edge (Swara, Neerja Natural) या Chrome (Google हिन्दी) इस्तेमाल करें। आवाज़ें आपके डिवाइस में इंस्टॉल आवाज़ों से आती हैं; यह टूल सिर्फ़ सुनाता है, MP3 नहीं बनाता।</p>
         </div>
         <div class="x-tool" data-panel="whatsapp" hidden>
           <div class="x-row">
@@ -1484,7 +1498,14 @@
       <div class="x-contact"><button class="btn" type="button" id="install-go">📲 इंस्टॉल करें</button><button class="btn x-btn-ghost" type="button" id="install-later">बाद में</button></div>
     </div></div>
     <div class="x-doc-print" id="x-print" aria-hidden="true"></div>
-    <button type="button" class="x-jump-tts" data-open-tool="tts" aria-label="Text Reader: बोलकर पढ़ें" title="Text Reader (बोलकर पढ़ें)"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    <div class="x-tts-mini" id="x-tts-mini" hidden role="dialog" aria-label="Reader">
+      <div class="x-tts-mini__row"><b>🔊 Reader</b><select id="tm-persona" aria-label="आवाज़"></select><button type="button" class="x-tts-mini__x" id="tm-close" aria-label="बंद">✕</button></div>
+      <div class="x-tts-mini__chips" id="tm-mode"><button type="button" data-m="all">2 भाषा</button><button type="button" data-m="hi">हिन्दी</button><button type="button" data-m="en">English</button></div>
+      <div class="x-tts-mini__row"><button type="button" id="tm-page">📄 पूरा पेज पढ़ें</button><button type="button" id="tm-tap">👆 टैप-पढ़ें</button></div>
+      <div class="x-tts-mini__row"><button type="button" id="tm-stop">⏹ रोकें</button><button type="button" id="tm-full" data-open-tool="tts">⚙️ पूरा Reader</button></div>
+      <p class="x-tts-mini__hint" id="tm-hint">टैप-पढ़ें चालू करके पेज की किसी भी लाइन या कार्ड पर टैप करें, वह पढ़ा जाएगा।</p>
+    </div>
+    <button type="button" class="x-jump-tts" id="x-tts-fab" aria-expanded="false" aria-label="Text Reader: बोलकर पढ़ें" title="Text Reader (बोलकर पढ़ें)"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
     <div class="x-jump" aria-label="Jump">
       <button type="button" id="go-top" aria-label="ऊपर जाएं"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <button type="button" id="go-end" aria-label="नीचे जाएं"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>

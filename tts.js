@@ -1,104 +1,91 @@
-// BOSC Text Reader: browser speechSynthesis, up to 10 Indian device voices (no paid API, no recording).
+// BOSC Text Reader (Santal Aarsi style): 10 voice models, Hindi+English auto-switch,
+// full-page read, tap-to-read, mini bar. Browser speechSynthesis only (no paid API, no recording).
 (function () {
   "use strict";
   var $ = function (id) { return document.getElementById(id); };
-  if (!$("tts-play")) return;
-  var sel = $("tts-voice"), note = $("tts-note"), err = $("tts-err"), ta = $("tts-text"), view = $("tts-view");
+  var S = window.speechSynthesis, OK = !!(S && window.SpeechSynthesisUtterance);
   var KEY = "bosc-tts";
   var pref = {}; try { pref = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) {}
   function save() { try { localStorage.setItem(KEY, JSON.stringify(pref)); } catch (e) {} }
 
-  // counts
-  function count() {
-    var t = ta.value, w = t.trim() ? t.trim().split(/\s+/).length : 0;
-    $("tts-count").textContent = "अक्षर: " + t.length + " · शब्द: " + w;
-  }
-  ta.addEventListener("input", function () { count(); autoHint(); });
-  count();
-  $("tts-clear").onclick = function () { stop(); ta.value = ""; count(); ta.focus(); };
-  $("tts-paste").onclick = function () {
-    err.textContent = "";
-    if (!navigator.clipboard || !navigator.clipboard.readText) { err.textContent = "यह ब्राउज़र सीधे पेस्ट नहीं करने देता। टेक्स्ट बॉक्स में लंबा दबाकर Paste करें।"; return; }
-    navigator.clipboard.readText().then(function (t) { ta.value = ta.value ? ta.value + "\n" + t : t; count(); autoHint(); })
-      .catch(function () { err.textContent = "क्लिपबोर्ड की अनुमति नहीं मिली। टेक्स्ट बॉक्स में लंबा दबाकर Paste करें।"; });
-  };
+  var P = [
+    { id: "swara", l: "१. स्वरा (शुद्ध द्वि-भाषी महिला स्वर)", g: "f", p: 1, r: .92, k: ["swara", "google हिन्दी", "hi-in-x-hia", "hi-in-x-hic", "neerja", "lekha", "heera", "kalpana", "zira"] },
+    { id: "aditi", l: "२. अदिति (स्पष्ट शिक्षिका महिला स्वर)", g: "f", p: 1, r: .82, k: ["swara", "google हिन्दी", "aditi", "lekha", "veena", "isha", "neerja", "heera", "kalpana"] },
+    { id: "kavya", l: "३. काव्या (सौम्य कथा वाचिका)", g: "f", p: 1.04, r: .87, k: ["swara", "kavya", "google हिन्दी", "shruti", "neerja", "samantha", "victoria", "heera"] },
+    { id: "neerja", l: "४. नीरजा (समाचार वाचक महिला स्वर)", g: "f", p: .99, r: .96, k: ["neerja", "aria", "swara", "google uk english female", "google हिन्दी", "zira", "heera"] },
+    { id: "fulo", l: "५. फूलो (जीवंत संवाद महिला स्वर)", g: "f", p: 1.06, r: .94, k: ["aria", "jenny", "swara", "google हिन्दी", "samantha", "zira", "heera"] },
+    { id: "madhur", l: "६. मधुर (संतुलित पुरुष स्वर)", g: "m", p: .86, r: .9, k: ["madhur", "hemant", "prabhat", "ravi", "male", "david"] },
+    { id: "sidhu", l: "७. सिद्धू (गंभीर समाचार व मंच स्वर)", g: "m", p: .74, r: .88, k: ["ravi", "george", "daniel", "mark", "male"] },
+    { id: "prabhat", l: "८. प्रभात (गुरुजी स्पष्ट वाचन)", g: "m", p: .82, r: .78, k: ["prabhat", "hemant", "rishabh", "male", "david"] },
+    { id: "marang", l: "९. मरांग हाड़ाम (बुज़ुर्ग लोक-वाचक)", g: "m", p: .68, r: .82, k: ["daniel", "ravi", "george", "male"] },
+    { id: "kisku", l: "१०. किस्कू (तेज़ व ऊर्जावान पुरुष स्वर)", g: "m", p: .94, r: .98, k: ["alex", "mark", "guy", "madhur", "male"] }
+  ];
+  var QUICK = [
+    "नमस्ते! BOSC में आपका स्वागत है। Welcome to Baski Online Service Center. हम आपकी हर ऑनलाइन सेवा में मदद करते हैं।",
+    "जोहार! बास्की ऑनलाइन सर्विस सेंटर में आपका स्वागत है। आधार, पैन, प्रमाण पत्र और सरकारी फॉर्म की ऑनलाइन मदद यहाँ मिलती है।",
+    "सूचना: सभी सेवाएँ अभी ऑनलाइन उपलब्ध हैं। अपने दस्तावेज़ WhatsApp या ईमेल से भेजें। फीस के लिए enquiry करें।",
+    "Welcome to BOSC. We help you with online government services, forms, certificates and job applications, all from your phone.",
+    "सावधान! कोई भी व्यक्ति OTP, PIN या पासवर्ड माँगे तो न दें। साइबर फ्रॉड होने पर तुरंत 1930 पर कॉल करें।"
+  ];
+  function persona() { for (var i = 0; i < P.length; i++) if (P[i].id === pref.persona) return P[i]; return P[0]; }
+  function mode() { return pref.mode === "hi" || pref.mode === "en" ? pref.mode : "all"; }
 
-  // sliders
-  function bind(id, k) {
-    var r = $(id), t = $(id + "v");
-    if (pref[k]) r.value = pref[k];
-    t.textContent = (+r.value).toFixed(1);
-    r.oninput = function () { t.textContent = (+r.value).toFixed(1); pref[k] = r.value; save(); };
-  }
-  bind("tts-rate", "rate"); bind("tts-pitch", "pitch");
-
-  var S = window.speechSynthesis;
-  if (!S || !window.SpeechSynthesisUtterance) {
-    note.hidden = false; note.textContent = "⚠️ यह ब्राउज़र बोलकर पढ़ने (Text-to-Speech) का सपोर्ट नहीं करता। Chrome या Edge इस्तेमाल करें।";
-    sel.disabled = true; $("tts-play").disabled = true; return;
-  }
-  var LANGS = { hi: "हिंदी", en: "English (भारत)", bn: "बांग्ला", ta: "तमिल", te: "तेलुगु", mr: "मराठी", gu: "गुजराती", kn: "कन्नड़", ml: "मलयालम", pa: "पंजाबी", ur: "उर्दू" };
-  var ORDER = ["hi", "en", "bn", "mr", "gu", "pa", "ur", "ta", "te", "kn", "ml"];
-  // Gender shown only when the voice name clearly shows it.
-  var FEMALE = ["swara", "kalpana", "heera", "neerja", "lekha", "veena", "aditi", "raveena", "ananya", "kavya", "aarti", "shruti", "pallavi", "vani", "gauri", "aarohi", "dhwani", "shreya", "sobhana", "shweta", "female"];
-  var MALE = ["madhur", "hemant", "ravi", "prabhat", "rishi", "kunal", "aarav", "arjun", "rehaan", "valluvar", "mohan", "manohar", "niranjan", "gagan", "bashkar", "prabhu", "salman", "male"];
-  var list = [], userPicked = !!pref.voice;
-  function code(v) { var m = /^([a-z]{2})[-_]IN$/i.exec((v.lang || "").trim()); return m ? m[1].toLowerCase() : null; }
-  function has(name, arr) { var n = name.toLowerCase(); return arr.some(function (w) { return new RegExp("(^|[^a-z])" + w + "([^a-z]|$)").test(n); }); }
-  function gender(v) {
-    if (has(v.name, ["female"])) return "महिला";
-    if (has(v.name, ["male"])) return "पुरुष";
-    if (has(v.name, FEMALE)) return "महिला";
-    if (has(v.name, MALE)) return "पुरुष";
-    return "";
-  }
-  function short(n) { return n.replace(/^(Microsoft|Google)\s+/i, "").replace(/\s*Online\s*\(Natural\)/i, "").replace(/\s*-\s*.*$/, "").trim() || n; }
-  function load() {
-    var all = S.getVoices() || [];
-    var ind = all.filter(function (v) { var c = code(v); return c && LANGS[c]; });
-    ind.sort(function (a, b) {
-      var d = ORDER.indexOf(code(a)) - ORDER.indexOf(code(b)); if (d) return d;
-      return (b.localService ? 0 : 1) - (a.localService ? 0 : 1) || a.name.localeCompare(b.name);
-    });
-    list = ind.slice(0, 10);
-    sel.innerHTML = "";
-    if (!list.length) {
-      var o = document.createElement("option"); o.value = ""; o.textContent = all.length ? "डिफ़ॉल्ट आवाज़" : "आवाज़ लोड हो रही है…"; sel.appendChild(o);
-      if (all.length) {
+  // ---------- voices ----------
+  var hiV = [], enV = [];
+  function lang(v) { return (v.lang || "").replace("_", "-").toLowerCase(); }
+  function loadVoices() {
+    var all = OK ? (S.getVoices() || []) : [];
+    hiV = all.filter(function (v) { return /^hi/.test(lang(v)); });
+    enV = all.filter(function (v) { return /^en/.test(lang(v)); });
+    var rank = function (v) { var l = lang(v); return l === "en-in" ? 0 : l === "en-gb" ? 1 : l === "en-us" ? 2 : 3; };
+    enV.sort(function (a, b) { return rank(a) - rank(b) || a.name.localeCompare(b.name); });
+    fillSel($("tts-hv"), hiV, "hv"); fillSel($("tts-ev"), enV.slice(0, 12), "ev");
+    var note = $("tts-note");
+    if (note) {
+      if (all.length && !hiV.length) {
         note.hidden = false;
-        note.textContent = "⚠️ इस डिवाइस में कोई भारतीय आवाज़ इंस्टॉल नहीं है। Android: Settings → Text-to-speech → Google TTS (Speech Recognition & Synthesis) → Install voice data → हिंदी आवाज़ इंस्टॉल करें। Windows: Settings → Time & Language → Speech → Add voices → Hindi (India)। फिर पेज रिफ्रेश करें।";
-      }
-      return;
+        note.textContent = "⚠️ इस डिवाइस में हिन्दी आवाज़ इंस्टॉल नहीं है। Android: Settings → Text-to-speech → Google TTS → Install voice data → हिंदी। Windows: Settings → Time & Language → Speech → Add voices → Hindi (India)। फिर पेज रिफ्रेश करें।";
+      } else note.hidden = true;
     }
-    note.hidden = true;
-    list.forEach(function (v, i) {
-      var o = document.createElement("option"); o.value = String(i);
-      var g = gender(v);
-      o.textContent = short(v.name) + " – " + LANGS[code(v)] + (g ? " (" + g + ")" : "");
-      sel.appendChild(o);
-      if (pref.voice && v.name === pref.voice) sel.value = String(i);
+  }
+  function short(n) { return n.replace(/^(Microsoft|Google)\s+/i, "").replace(/\s*Online\s*\(Natural\)/i, " Natural").replace(/\s+-\s+.*$/, "").trim() || n; }
+  function fillSel(sel, arr, k) {
+    if (!sel) return;
+    sel.innerHTML = "";
+    var o = document.createElement("option"); o.value = ""; o.textContent = arr.length ? "ऑटो सर्वश्रेष्ठ" : "डिफ़ॉल्ट आवाज़"; sel.appendChild(o);
+    arr.forEach(function (v) { var x = document.createElement("option"); x.value = v.name; x.textContent = short(v.name) + " (" + v.lang + ")"; sel.appendChild(x); });
+    sel.value = pref[k] && arr.some(function (v) { return v.name === pref[k]; }) ? pref[k] : "";
+  }
+  function pick(arr, k, per) {
+    if (!arr.length) return null;
+    if (pref[k]) for (var i = 0; i < arr.length; i++) if (arr[i].name === pref[k]) return arr[i];
+    var best = null, bs = -1;
+    arr.forEach(function (v, idx) {
+      var n = (v.name + " " + (v.voiceURI || "")).toLowerCase(), sc = 0;
+      per.k.forEach(function (w, j) { if (n.indexOf(w) >= 0) sc = Math.max(sc, 100 - j * 5); });
+      if (/natural|online/.test(n)) sc += 8;
+      if (per.g === "m" && /female/.test(n)) sc -= 40;
+      if (per.g === "f" && /(^|[^e])male/.test(n)) sc -= 40;
+      sc -= idx * 0.01;
+      if (sc > bs) { bs = sc; best = v; }
     });
-    autoHint();
-  }
-  load();
-  if ("onvoiceschanged" in S) S.addEventListener("voiceschanged", load);
-  setTimeout(load, 800); setTimeout(load, 2500);
-  sel.onchange = function () { var v = list[+sel.value]; if (v) { pref.voice = v.name; userPicked = true; save(); } };
-
-  // Language hint: Devanagari text -> Hindi voice, Latin text -> en-IN (only until user picks a voice).
-  function autoHint() {
-    if (userPicked || !list.length) return;
-    var t = ta.value, dev = (t.match(/[\u0900-\u097F]/g) || []).length, lat = (t.match(/[A-Za-z]/g) || []).length;
-    if (!dev && !lat) return;
-    var want = dev >= lat ? "hi" : "en", cur = list[+sel.value];
-    if (cur && code(cur) === want) return;
-    for (var i = 0; i < list.length; i++) if (code(list[i]) === want) { sel.value = String(i); return; }
+    return best;
   }
 
-  // Playback: sentence chunks + highlight
-  var spans = [], run = 0;
-  function mark(i) { spans.forEach(function (s, j) { s.classList.toggle("on", j === i); }); if (spans[i]) spans[i].scrollIntoView({ block: "nearest" }); }
-  function stop() { run++; S.cancel(); mark(-1); $("tts-pause").textContent = "⏸ रोकें"; }
+  // ---------- engine ----------
+  var run = 0, curEl = null, onMark = null;
+  function isDev(t) { return /[\u0900-\u097F]/.test(t); }
+  function runs(t) {
+    // split text into Devanagari / Latin runs (digits & punctuation stay with the current run)
+    var out = [], cur = "", cs = null;
+    for (var i = 0; i < t.length; i++) {
+      var ch = t[i], s = /[\u0900-\u097F]/.test(ch) ? "h" : /[A-Za-z]/.test(ch) ? "e" : null;
+      if (s && cs && s !== cs && cur.trim()) { out.push({ t: cur, s: cs }); cur = ""; }
+      if (s) cs = s; cur += ch;
+    }
+    if (cur.trim()) out.push({ t: cur, s: cs || "h" });
+    return out;
+  }
   function split(txt) {
     var out = [];
     (txt.match(/[^।॥.!?\n]+[।॥.!?]*\s*|\n+/g) || [txt]).forEach(function (p) {
@@ -108,32 +95,197 @@
     });
     return out;
   }
-  $("tts-play").onclick = function () {
-    err.textContent = "";
-    var txt = ta.value.trim();
-    if (!txt) { err.textContent = "पहले कुछ टेक्स्ट लिखें।"; return; }
-    if (S.paused && S.speaking) { S.resume(); $("tts-pause").textContent = "⏸ रोकें"; return; }
+  function utter(text, scriptHint) {
+    var per = persona(), m = mode(), s;
+    if (m === "hi") s = "h"; else if (m === "en") s = "e"; else s = scriptHint || (isDev(text) ? "h" : "e");
+    var u = new SpeechSynthesisUtterance(text);
+    var v = s === "h" ? pick(hiV, "hv", per) : pick(enV, "ev", per);
+    if (v) { u.voice = v; u.lang = v.lang; } else u.lang = s === "h" ? "hi-IN" : "en-IN";
+    var r = $("tts-rate"), pt = $("tts-pitch");
+    u.rate = r ? +r.value : per.r; u.pitch = pt ? +pt.value : per.p;
+    return u;
+  }
+  // items: [{t: text, el: element|null, i: index}]
+  function speakItems(items, done) {
+    if (!OK) return;
     stop();
-    var my = run, parts = split(txt), v = list[+sel.value];
-    view.innerHTML = ""; spans = parts.map(function (p) { var s = document.createElement("span"); s.textContent = p + " "; view.appendChild(s); return s; });
-    view.hidden = false;
-    var rate = +$("tts-rate").value, pitch = +$("tts-pitch").value;
-    // Speak one chunk at a time (Chrome cuts long utterances).
+    var my = ++run, q = [];
+    items.forEach(function (it) {
+      split(it.t).forEach(function (c) {
+        if (mode() === "all") runs(c).forEach(function (r) { q.push({ t: r.t.trim(), s: r.s, it: it }); });
+        else q.push({ t: c, s: null, it: it });
+      });
+    });
+    q = q.filter(function (x) { return x.t; });
     (function next(i) {
-      if (my !== run || i >= parts.length) { if (my === run) mark(-1); return; }
-      var u = new SpeechSynthesisUtterance(parts[i]);
-      if (v) { u.voice = v; u.lang = v.lang; } else u.lang = /[\u0900-\u097F]/.test(parts[i]) ? "hi-IN" : "en-IN";
-      u.rate = rate; u.pitch = pitch;
-      u.onstart = function () { if (my === run) mark(i); };
+      if (my !== run) return;
+      if (i >= q.length) { mark(null); if (done) done(); setFab(false); return; }
+      var u = utter(q[i].t, q[i].s);
+      u.onstart = function () { if (my === run) mark(q[i].it); };
       u.onend = function () { next(i + 1); };
-      u.onerror = function (e) { if (e.error !== "interrupted" && e.error !== "canceled") { err.textContent = "आवाज़ चलाने में दिक्कत: " + e.error; } };
+      u.onerror = function (e) { if (e.error !== "interrupted" && e.error !== "canceled") { var er = $("tts-err"); if (er) er.textContent = "आवाज़ चलाने में दिक्कत: " + e.error; next(i + 1); } };
       S.speak(u);
     })(0);
-  };
-  $("tts-pause").onclick = function () {
-    if (!S.speaking) return;
-    if (S.paused) { S.resume(); this.textContent = "⏸ रोकें"; } else { S.pause(); this.textContent = "▶ फिर से चलाएँ"; }
-  };
-  $("tts-stop").onclick = stop;
-  window.addEventListener("pagehide", function () { S.cancel(); });
+    setFab(true);
+  }
+  function mark(it) {
+    if (curEl && (!it || it.el !== curEl)) { curEl.classList.remove("x-tts-reading"); curEl = null; }
+    if (it && it.el && it.el !== curEl) {
+      curEl = it.el; curEl.classList.add("x-tts-reading");
+      try { curEl.scrollIntoView({ block: "center", behavior: "smooth" }); } catch (e) { curEl.scrollIntoView(); }
+    }
+    if (onMark) onMark(it);
+  }
+  function stop(keep) {
+    run++; if (OK) S.cancel(); mark(null); onMark = null;
+    var pb = $("tts-pause"); if (pb) pb.textContent = "⏸ रोकें";
+    setFab(false);
+  }
+  function setFab(on) { var f = $("x-tts-fab"); if (f) f.classList.toggle("on", !!on || !$("x-tts-mini").hidden); }
+
+  // ---------- page reading ----------
+  var SKIP = "#panel, .x-tts-mini, script, style, noscript, nav, header, .x-ticker, [aria-hidden='true'], .x-jump, [hidden]";
+  var BLOCK = "h1,h2,h3,h4,p,li,td,th,blockquote,figcaption,dt,dd,label";
+  function visible(el) { return !!(el.offsetParent || el.getClientRects().length) && !el.closest(SKIP); }
+  function clean(t) { return (t || "").replace(/\s+/g, " ").trim(); }
+  function pageItems() {
+    var root = document.querySelector("main") || document.body, seen = [], items = [];
+    root.querySelectorAll(BLOCK).forEach(function (el) {
+      if (!visible(el)) return;
+      if (el.querySelector(BLOCK)) { // container: read only its own direct text
+        var own = ""; el.childNodes.forEach(function (n) { if (n.nodeType === 3) own += n.textContent; });
+        own = clean(own); if (own.length > 2) items.push({ t: own, el: el });
+        return;
+      }
+      var t = clean(el.innerText || el.textContent);
+      if (t.length < 2 || seen.indexOf(t) >= 0) return;
+      seen.push(t); items.push({ t: t, el: el });
+    });
+    return items;
+  }
+  function readPage(fromEl) {
+    var items = pageItems();
+    if (fromEl) { var k = items.findIndex(function (x) { return x.el === fromEl || fromEl.contains(x.el); }); if (k > 0) items = items.slice(k); }
+    if (!items.length) return;
+    speakItems(items);
+  }
+
+  // ---------- tap to read ----------
+  var tapOn = false;
+  function setTap(on) {
+    tapOn = on; document.body.classList.toggle("x-tts-tapmode", on);
+    var b = $("tm-tap"); if (b) { b.classList.toggle("on", on); b.textContent = on ? "👆 टैप-पढ़ें चालू (Esc)" : "👆 टैप-पढ़ें"; }
+    var h = $("tm-hint"); if (h) h.textContent = on ? "अब पेज की किसी भी लाइन या कार्ड पर टैप करें। बंद करने के लिए फिर से दबाएँ या Esc।" : "टैप-पढ़ें चालू करके पेज की किसी भी लाइन या कार्ड पर टैप करें, वह पढ़ा जाएगा।";
+  }
+  document.addEventListener("click", function (e) {
+    if (!tapOn) return;
+    var t = e.target;
+    if (t.closest("#x-tts-mini, #x-tts-fab, .x-jump, #panel, header, nav")) return;
+    var el = t.closest(BLOCK + ",.card,[data-tool],a,button") || t;
+    if (!el.closest("main")) return;
+    var txt = clean(el.innerText || el.textContent);
+    if (!txt) return;
+    e.preventDefault(); e.stopPropagation();
+    speakItems([{ t: txt, el: el }]);
+  }, true);
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && (tapOn || run)) { setTap(false); stop(); } });
+
+  // ---------- mini bar ----------
+  var mini = $("x-tts-mini"), fab = $("x-tts-fab");
+  function fillPersona(sel) {
+    if (!sel) return;
+    sel.innerHTML = "";
+    P.forEach(function (p) { var o = document.createElement("option"); o.value = p.id; o.textContent = p.l; sel.appendChild(o); });
+    sel.value = persona().id;
+  }
+  function setPersona(id) {
+    pref.persona = id; var per = persona(); pref.rate = per.r; pref.pitch = per.p; save();
+    [$("tts-persona"), $("tm-persona")].forEach(function (s) { if (s) s.value = id; });
+    syncSliders();
+  }
+  function setMode(m) {
+    pref.mode = m; save();
+    ["tts-mode", "tm-mode"].forEach(function (id) { var w = $(id); if (w) w.querySelectorAll("button").forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-m") === m); }); });
+  }
+  if (mini && fab) {
+    fillPersona($("tm-persona"));
+    $("tm-persona").onchange = function () { setPersona(this.value); };
+    $("tm-mode").addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) setMode(b.getAttribute("data-m")); });
+    fab.addEventListener("click", function () {
+      mini.hidden = !mini.hidden; fab.setAttribute("aria-expanded", String(!mini.hidden)); setFab(false);
+      if (mini.hidden) setTap(false);
+    });
+    $("tm-close").onclick = function () { mini.hidden = true; fab.setAttribute("aria-expanded", "false"); setTap(false); stop(); };
+    $("tm-page").onclick = function () { if (!OK) return alert("यह ब्राउज़र बोलकर पढ़ने का सपोर्ट नहीं करता। Chrome या Edge इस्तेमाल करें।"); setTap(false); readPage(); };
+    $("tm-tap").onclick = function () { if (!OK) return; setTap(!tapOn); };
+    $("tm-stop").onclick = function () { stop(); };
+    $("tm-full").addEventListener("click", function () { mini.hidden = true; setTap(false); fab.setAttribute("aria-expanded", "false"); setFab(false); });
+  }
+
+  // ---------- full panel ----------
+  function syncSliders() {
+    var per = persona();
+    [["tts-rate", "rate", per.r], ["tts-pitch", "pitch", per.p]].forEach(function (a) {
+      var r = $(a[0]); if (!r) return;
+      r.value = pref[a[1]] != null ? pref[a[1]] : a[2];
+      $(a[0] + "v").textContent = (+r.value).toFixed(2);
+    });
+  }
+  var ta = $("tts-text");
+  if (ta) {
+    var view = $("tts-view"), err = $("tts-err");
+    var count = function () { var t = ta.value, w = t.trim() ? t.trim().split(/\s+/).length : 0; $("tts-count").textContent = "अक्षर: " + t.length + " · शब्द: " + w; };
+    ta.addEventListener("input", count); count();
+    $("tts-clear").onclick = function () { stop(); ta.value = ""; count(); view.hidden = true; ta.focus(); };
+    $("tts-paste").onclick = function () {
+      err.textContent = "";
+      if (!navigator.clipboard || !navigator.clipboard.readText) { err.textContent = "यह ब्राउज़र सीधे पेस्ट नहीं करने देता। टेक्स्ट बॉक्स में लंबा दबाकर Paste करें।"; return; }
+      navigator.clipboard.readText().then(function (t) { ta.value = ta.value ? ta.value + "\n" + t : t; count(); })
+        .catch(function () { err.textContent = "क्लिपबोर्ड की अनुमति नहीं मिली। टेक्स्ट बॉक्स में लंबा दबाकर Paste करें।"; });
+    };
+    fillPersona($("tts-persona"));
+    $("tts-persona").onchange = function () { setPersona(this.value); };
+    $("tts-mode").addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) setMode(b.getAttribute("data-m")); });
+    $("tts-hv").onchange = function () { pref.hv = this.value; save(); };
+    $("tts-ev").onchange = function () { pref.ev = this.value; save(); };
+    ["tts-rate", "tts-pitch"].forEach(function (id) {
+      $(id).oninput = function () { $(id + "v").textContent = (+this.value).toFixed(2); pref[id === "tts-rate" ? "rate" : "pitch"] = this.value; save(); };
+    });
+    syncSliders();
+    var playText = function (txt) {
+      err.textContent = "";
+      if (!OK) { err.textContent = "यह ब्राउज़र बोलकर पढ़ने का सपोर्ट नहीं करता। Chrome या Edge इस्तेमाल करें।"; return; }
+      var parts = split(txt);
+      view.innerHTML = "";
+      var items = parts.map(function (p, i) { var s = document.createElement("span"); s.textContent = p + " "; view.appendChild(s); return { t: p, el: null, i: i, sp: s }; });
+      view.hidden = false;
+      speakItems(items);
+      onMark = function (it) { items.forEach(function (x) { x.sp.classList.toggle("on", !!it && x === it); }); if (it && it.sp) it.sp.scrollIntoView({ block: "nearest" }); };
+    };
+    $("tts-play").onclick = function () {
+      if (OK && S.paused && S.speaking) { S.resume(); $("tts-pause").textContent = "⏸ रोकें"; return; }
+      var txt = ta.value.trim(); if (!txt) { err.textContent = "पहले कुछ टेक्स्ट लिखें।"; return; }
+      playText(txt);
+    };
+    $("tts-quick").addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; ta.value = QUICK[+b.getAttribute("data-q")]; count(); playText(ta.value); });
+    $("tts-test").onclick = function () { playText(mode() === "en" ? "Hello! This is a voice test from BOSC." : mode() === "hi" ? "नमस्ते! यह BOSC की आवाज़ जांच है।" : "नमस्ते! Hello! यह BOSC की आवाज़ जांच है।"); };
+    $("tts-page").onclick = function () {
+      var c = document.getElementById("panel-back");
+      if (c) c.click();
+      setTimeout(function () { readPage(); }, 250);
+    };
+    $("tts-pause").onclick = function () {
+      if (!OK || !S.speaking) return;
+      if (S.paused) { S.resume(); this.textContent = "⏸ रोकें"; } else { S.pause(); this.textContent = "▶ फिर से चलाएँ"; }
+    };
+    $("tts-stop").onclick = function () { stop(); };
+  }
+
+  setMode(mode());
+  if (OK) {
+    loadVoices();
+    if ("onvoiceschanged" in S) S.addEventListener("voiceschanged", loadVoices);
+    setTimeout(loadVoices, 800); setTimeout(loadVoices, 2500);
+  } else { var n = $("tts-note"); if (n) { n.hidden = false; n.textContent = "⚠️ यह ब्राउज़र बोलकर पढ़ने (Text-to-Speech) का सपोर्ट नहीं करता। Chrome या Edge इस्तेमाल करें।"; } }
+  window.addEventListener("pagehide", function () { if (OK) S.cancel(); });
 })();
