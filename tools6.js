@@ -109,7 +109,7 @@
 
 // ---------- AI background remover (person photos, MediaPipe selfie segmenter; loads only on click) ----------
 (function () {
-  var $ = function (i) { return document.getElementById(i); }, btn = $("bg-ai"); if (!btn) return;
+  var $ = function (i) { return document.getElementById(i); };
   var V = "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14", seg = null;
   function load() {
     if (seg) return Promise.resolve(seg);
@@ -119,37 +119,63 @@
       });
     }).then(function (s) { seg = s; return s; });
   }
-  btn.onclick = function () {
-    var out = $("bg-out"), f = $("bg-file").files[0];
-    if (!f) { out.textContent = "पहले फोटो चुनें।"; return; }
-    btn.disabled = true; out.textContent = "⏳ AI लोड हो रहा है (पहली बार ~2.5 MB)…";
-    var img = new Image(), url = URL.createObjectURL(f);
-    img.onload = function () {
-      var s = Math.min(1, 1600 / Math.max(img.naturalWidth, img.naturalHeight)), W = Math.round(img.naturalWidth * s), H = Math.round(img.naturalHeight * s);
-      var c = document.createElement("canvas"); c.width = W; c.height = H; var x = c.getContext("2d"); x.drawImage(img, 0, 0, W, H);
-      load().then(function (sg) {
-        out.textContent = "⏳ बैकग्राउंड हटाया जा रहा है…";
-        var r = sg.segment(c), ms = r.confidenceMasks || [], mk = ms.length > 1 ? ms[ms.length - 1] : ms[0];
-        if (!mk) throw new Error("no mask");
-        var mw = mk.width, mh = mk.height, a = mk.getAsFloat32Array().slice();
-        ms.forEach(function (q) { q.close && q.close(); });
-        // sanity: corners should be background; if not, mask is inverted
-        var cn = (a[0] + a[mw - 1] + a[(mh - 1) * mw] + a[mh * mw - 1]) / 4, ct = a[Math.floor(mh / 2) * mw + Math.floor(mw / 2)];
-        if (cn > 0.5 && ct < 0.5) for (var j = 0; j < a.length; j++) a[j] = 1 - a[j];
-        var d = x.getImageData(0, 0, W, H), p = d.data;
-        for (var yy = 0; yy < H; yy++) for (var xx = 0; xx < W; xx++) {
-          var v = a[Math.min(mh - 1, Math.floor(yy * mh / H)) * mw + Math.min(mw - 1, Math.floor(xx * mw / W))];
-          v = Math.max(0, Math.min(1, (v - 0.3) / 0.4)); p[(yy * W + xx) * 4 + 3] = Math.round(p[(yy * W + xx) * 4 + 3] * v);
-        }
-        x.putImageData(d, 0, 0);
-        var bgc = $("bg-color").value, o = c;
-        if (bgc !== "none") { o = document.createElement("canvas"); o.width = W; o.height = H; var y = o.getContext("2d"); y.fillStyle = bgc; y.fillRect(0, 0, W, H); y.drawImage(c, 0, 0); }
-        out.innerHTML = ""; var pv = new Image(); pv.src = o.toDataURL("image/png"); pv.style.cssText = "max-width:100%;max-height:320px;border-radius:10px;background:repeating-conic-gradient(#ddd 0 25%,#fff 0 50%) 0 0/16px 16px"; out.appendChild(pv);
-        o.toBlob(function (b) { var l = document.createElement("a"); l.className = "btn"; l.href = URL.createObjectURL(b); l.download = "ai-no-background.png"; l.textContent = "⬇️ PNG डाउनलोड"; l.style.marginTop = "8px"; l.style.display = "inline-block"; out.appendChild(document.createElement("br")); out.appendChild(l); }, "image/png");
-      }).catch(function (e) { out.textContent = "AI नहीं चल पाया (" + (e && e.message || e) + "). इंटरनेट जांचें या सादे बैकग्राउंड वाला बटन आज़माएं।"; })
-        .then(function () { btn.disabled = false; URL.revokeObjectURL(url); });
-    };
-    img.onerror = function () { btn.disabled = false; out.textContent = "फोटो नहीं खुली।"; };
-    img.src = url;
+  // cut(img) -> Promise<{c: canvas with transparent bg, box:{x0,y0,x1,y1}|null}>
+  function cut(img) {
+    var s = Math.min(1, 1600 / Math.max(img.naturalWidth || img.width, img.naturalHeight || img.height));
+    var W = Math.round((img.naturalWidth || img.width) * s), H = Math.round((img.naturalHeight || img.height) * s);
+    var c = document.createElement("canvas"); c.width = W; c.height = H; var x = c.getContext("2d"); x.drawImage(img, 0, 0, W, H);
+    return load().then(function (sg) {
+      var r = sg.segment(c), ms = r.confidenceMasks || [], mk = ms.length > 1 ? ms[ms.length - 1] : ms[0];
+      if (!mk) throw new Error("no mask");
+      var mw = mk.width, mh = mk.height, a = mk.getAsFloat32Array().slice();
+      ms.forEach(function (q) { q.close && q.close(); });
+      var cn = (a[0] + a[mw - 1] + a[(mh - 1) * mw] + a[mh * mw - 1]) / 4, ct = a[Math.floor(mh / 2) * mw + Math.floor(mw / 2)];
+      if (cn > 0.5 && ct < 0.5) for (var j = 0; j < a.length; j++) a[j] = 1 - a[j];
+      var d = x.getImageData(0, 0, W, H), p = d.data, x0 = W, y0 = H, x1 = -1, y1 = -1;
+      for (var yy = 0; yy < H; yy++) for (var xx = 0; xx < W; xx++) {
+        var v = a[Math.min(mh - 1, Math.floor(yy * mh / H)) * mw + Math.min(mw - 1, Math.floor(xx * mw / W))];
+        if (v > 0.5) { if (xx < x0) x0 = xx; if (xx > x1) x1 = xx; if (yy < y0) y0 = yy; if (yy > y1) y1 = yy; }
+        v = Math.max(0, Math.min(1, (v - 0.3) / 0.4)); p[(yy * W + xx) * 4 + 3] = Math.round(p[(yy * W + xx) * 4 + 3] * v);
+      }
+      x.putImageData(d, 0, 0);
+      return { c: c, box: x1 > x0 ? { x0: x0, y0: y0, x1: x1, y1: y1 } : null };
+    });
+  }
+  window.boscAICut = cut;
+  function readImg(f) { return new Promise(function (ok, no) { var i = new Image(), u = URL.createObjectURL(f); i.onload = function () { ok(i); }; i.onerror = no; i.src = u; }); }
+  function flat(c, bgc) { if (bgc === "none") return c; var o = document.createElement("canvas"); o.width = c.width; o.height = c.height; var y = o.getContext("2d"); y.fillStyle = bgc; y.fillRect(0, 0, o.width, o.height); y.drawImage(c, 0, 0); return o; }
+  function dlBtn(out, c, name, type) { c.toBlob(function (b) { var l = document.createElement("a"); l.className = "btn"; l.href = URL.createObjectURL(b); l.download = name; l.textContent = "⬇️ डाउनलोड"; l.style.cssText = "margin-top:8px;display:inline-block"; out.appendChild(document.createElement("br")); out.appendChild(l); }, type, 0.95); }
+  function prev(out, c) { out.innerHTML = ""; var pv = new Image(); pv.src = c.toDataURL("image/png"); pv.style.cssText = "max-width:100%;max-height:320px;border-radius:10px;background:repeating-conic-gradient(#ddd 0 25%,#fff 0 50%) 0 0/16px 16px"; out.appendChild(pv); }
+  function err(out, e) { out.textContent = "AI नहीं चल पाया (" + (e && e.message || e) + "). इंटरनेट जांचें और दोबारा आज़माएं।"; }
+
+  // Background Remover panel
+  var b1 = $("bg-ai");
+  if (b1) b1.onclick = function () {
+    var out = $("bg-out"), f = $("bg-file").files[0]; if (!f) { out.textContent = "पहले फोटो चुनें।"; return; }
+    b1.disabled = true; out.textContent = "⏳ AI लोड हो रहा है (पहली बार ~2.5 MB)…";
+    readImg(f).then(cut).then(function (r) { var o = flat(r.c, $("bg-color").value); prev(out, o); dlBtn(out, o, "ai-no-background.png", "image/png"); })
+      .catch(function (e) { err(out, e); }).then(function () { b1.disabled = false; });
+  };
+
+  // Passport panel: AI background + auto crop, then feed back into the sheet maker
+  var b2 = $("pp-ai");
+  if (b2) b2.onclick = function () {
+    var out = $("pp-out"), inp = $("pp-file"), f = inp.files[0]; if (!f) { out.textContent = "पहले फोटो चुनें।"; return; }
+    var mm = $("pp-size").value.split(","), ratio = +mm[1] / +mm[0], bgc = $("pp-bg").value;
+    b2.disabled = true; out.textContent = "⏳ AI लोड हो रहा है (पहली बार ~2.5 MB)…";
+    readImg(f).then(cut).then(function (r) {
+      var src = r.c, b = r.box || { x0: 0, y0: 0, x1: src.width - 1, y1: src.height - 1 };
+      var pw = (b.x1 - b.x0) * 1.05, cw = Math.max(pw, (b.y1 - b.y0) * 0.75 / ratio); // shoulders width, keep head+shoulders
+      var ch = cw * ratio, cx = (b.x0 + b.x1) / 2, top = b.y0 - ch * 0.1;
+      var OW = 700, OH = Math.round(OW * ratio), o = document.createElement("canvas"); o.width = OW; o.height = OH;
+      var g = o.getContext("2d"); g.fillStyle = bgc; g.fillRect(0, 0, OW, OH);
+      g.drawImage(src, cx - cw / 2, top, cw, ch, 0, 0, OW, OH);
+      prev(out, o);
+      o.toBlob(function (bl) {
+        try { var dt = new DataTransfer(); dt.items.add(new File([bl], "ai-passport.jpg", { type: "image/jpeg" })); inp.files = dt.files; } catch (e) {}
+        var n = document.createElement("p"); n.className = "fineprint"; n.textContent = "✅ AI फोटो तैयार। अब \"शीट बनाएं\" दबाएं, यही फोटो शीट में लगेगी। चेहरा ठीक न दिखे तो फोटो बदलकर फिर आज़माएं।"; out.appendChild(n);
+        dlBtn(out, o, "ai-passport.jpg", "image/jpeg");
+      }, "image/jpeg", 0.95);
+    }).catch(function (e) { err(out, e); }).then(function () { b2.disabled = false; });
   };
 })();

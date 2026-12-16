@@ -473,7 +473,7 @@
             <div data-tool="album" data-cat="pdf"><p class="x-cat">PDF Tools</p><h3>Mini Document Album</h3><p>8 कार्ड एक A4 पर, मोड़कर एल्बम।</p><button class="btn" type="button">खोलें</button></div>
             <div data-tool="admit" data-cat="util"><p class="x-cat">Utilities</p><h3>Admit Card Manager</h3><p>ग्राहकों की परीक्षा और एडमिट कार्ड तारीखें।</p><button class="btn" type="button">खोलें</button></div>
             <div data-tool="resize" data-cat="photo"><p class="x-cat">Photo Tools</p><h3>Image Resizer to KB</h3><p>फोटो को 20 KB, 50 KB जैसे सही साइज़ में लाएं।</p><button class="btn" type="button">खोलें</button></div>
-            <div data-tool="passport" data-cat="photo"><p class="x-cat">Photo Tools</p><h3>Passport Photo Sheet</h3><p>एक फोटो से A4 या 10 पेपर साइज़ पर पासपोर्ट फोटो, कटिंग लाइन के साथ।</p><button class="btn" type="button">खोलें</button></div>
+            <div data-tool="passport" data-cat="photo"><p class="x-cat">Photo Tools</p><h3>AI Passport Photo Sheet</h3><p>🤖 AI से सफेद/नीला बैकग्राउंड और ऑटो क्रॉप, फिर A4 या 10 पेपर साइज़ पर पासपोर्ट फोटो, कटिंग लाइन के साथ।</p><button class="btn" type="button">खोलें</button></div>
             <div data-tool="joiner" data-cat="photo"><p class="x-cat">Photo Tools</p><h3>Photo + Signature Joiner</h3><p>फोटो और साइन एक इमेज में, फॉर्म के लिए।</p><button class="btn" type="button">खोलें</button></div>
             <div data-tool="compress" data-cat="photo"><p class="x-cat">Photo Tools</p><h3>Image Compressor</h3><p>क्वालिटी चुनकर फोटो का साइज़ कम करें।</p><button class="btn" type="button">खोलें</button></div>
             <div data-tool="convert" data-cat="photo"><p class="x-cat">Photo Tools</p><h3>Image Converter</h3><p>JPG, PNG और WEBP के बीच बदलें।</p><button class="btn" type="button">खोलें</button></div>
@@ -1122,7 +1122,9 @@
               <select class="x-input" id="pp-count"><option>6</option><option selected>8</option><option>12</option><option>16</option><option value="99">पूरा पेज</option></select></div>
           </div>
           <label class="x-check"><input type="checkbox" id="pp-border" checked /> हल्का बॉर्डर</label> <label class="x-check"><input type="checkbox" id="pp-round" checked /> गोल कोने</label> <label class="x-check"><input type="checkbox" id="pp-cut" checked /> कटिंग लाइन</label>
-          <button class="btn" type="button" id="pp-go">शीट बनाएं</button>
+          <div class="x-field"><label for="pp-bg">🤖 AI बैकग्राउंड</label><select class="x-input" id="pp-bg"><option value="#ffffff">सफेद</option><option value="#dbe7f5">हल्का नीला</option><option value="#4a90e2">नीला</option></select></div>
+          <button class="btn" type="button" id="pp-ai">🤖 AI से फोटो तैयार करें (बैकग्राउंड + क्रॉप)</button> <button class="btn" type="button" id="pp-go">शीट बनाएं</button>
+          <p class="fineprint">AI बटन वैकल्पिक है: फोटो का बैकग्राउंड बदलकर चेहरा-कंधे बीच में क्रॉप करता है, फोन में ही। फिर "शीट बनाएं" दबाएं।</p>
           <div class="x-out" id="pp-out"></div>
         </div>
 
