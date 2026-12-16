@@ -1,27 +1,6 @@
 {
- "updated": "2026-12-15",
+ "updated": "2026-12-16",
  "jharkhand": [
-  {
-   "title": "JRHMS CHO (कम्युनिटी हेल्थ ऑफिसर) भर्ती",
-   "org": "JRHMS / NHM झारखंड",
-   "posts": "1038 पद",
-   "deadline": "2026-12-15",
-   "link": "https://recruitment.jharkhand.gov.in/"
-  },
-  {
-   "title": "NHM झारखंड स्पेशलिस्ट मेडिकल ऑफिसर भर्ती",
-   "org": "NHM Jharkhand",
-   "posts": "106 पद",
-   "deadline": "2026-12-15",
-   "link": "https://recruitment.jharkhand.gov.in/"
-  },
-  {
-   "title": "नॉन-टीचिंग स्पेशलिस्ट मेडिकल ऑफिसर भर्ती",
-   "org": "स्वास्थ्य विभाग, झारखंड",
-   "posts": "200 पद",
-   "deadline": "2026-12-15",
-   "link": "https://recruitment.jharkhand.gov.in/"
-  },
   {
    "title": "बोकारो होमगार्ड (गृह रक्षक) नामांकन",
    "org": "झारखंड गृह रक्षा वाहिनी, बोकारो",
@@ -73,13 +52,6 @@
   }
  ],
  "central": [
-  {
-   "title": "BHU नॉन-टीचिंग भर्ती (Advt 06/2026-27)",
-   "org": "BHU",
-   "posts": "601 पद",
-   "deadline": "2026-12-15",
-   "link": "https://www.bhu.ac.in/"
-  },
   {
    "title": "ICAR ASRB टेक्निकल असिस्टेंट (T-3, T-4)",
    "org": "ASRB / ICAR",
@@ -214,6 +186,13 @@
    "link": "https://www.iffco.in/"
   },
   {
+   "title": "NHPC ट्रेनी इंजीनियर (GATE)",
+   "org": "NHPC",
+   "posts": "205 पद",
+   "deadline": "2026-12-26",
+   "link": "https://www.nhpcindia.com/assests/pzi_public/job/details_1795520940_9576.pdf"
+  },
+  {
    "title": "कोस्ट गार्ड असिस्टेंट कमांडेंट (2028 बैच)",
    "org": "Indian Coast Guard",
    "posts": "170 पद",
@@ -270,6 +249,13 @@
    "link": "https://svnirtar.nic.in/"
   },
   {
+   "title": "बैंक ऑफ महाराष्ट्र जनरलिस्ट ऑफिसर",
+   "org": "Bank of Maharashtra",
+   "posts": "500 पद",
+   "deadline": "2026-12-31",
+   "link": "https://bankofmaharashtra.bank.in/current-openings"
+  },
+  {
    "title": "UPSC Advt 15/2026 असिस्टेंट लेजिस्लेटिव काउंसल",
    "org": "UPSC",
    "posts": "8 पद",
@@ -303,6 +289,13 @@
    "posts": "60 पद",
    "deadline": "2027-01-08",
    "link": "https://www.rrcer.org/Sports%20Notification%202026-27.pdf"
+  },
+  {
+   "title": "नेशनल सीड्स कॉर्पोरेशन ट्रेनी व MT भर्ती",
+   "org": "NSCL",
+   "posts": "177 पद",
+   "deadline": "2027-01-08",
+   "link": "https://www.indiaseeds.com/career/2026Rec/RecAdv2026.pdf"
   },
   {
    "title": "NIT आंध्र प्रदेश फैकल्टी भर्ती",

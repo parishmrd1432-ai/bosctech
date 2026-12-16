@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14",
+ "updated": "2026-12-16",
  "items": [
   {
    "category": "job",
@@ -10,8 +10,22 @@
   },
   {
    "category": "job",
+   "title": "वायुसेना AFCAT 01/2027",
+   "detail": "IAF • 284 पद • स्नातक • रात 11:30 तक",
+   "deadline": "2026-12-18",
+   "link": "https://afcat.edcil.co.in/"
+  },
+  {
+   "category": "job",
+   "title": "EXIM बैंक MT और मैनेजर भर्ती",
+   "detail": "EXIM Bank • 120 पद • तारीख बढ़ी",
+   "deadline": "2026-12-20",
+   "link": "https://eximbankindia.in/sites/default/files/2026-12/Addendum%20%283%29.pdf"
+  },
+  {
+   "category": "job",
    "title": "SBI राजभाषा अधिकारी भर्ती",
-   "detail": "SBI • 21 पद",
+   "detail": "SBI CRPD/SCO/2026-27/32 • 21 पद",
    "deadline": "2026-12-20",
    "link": "https://sbi.bank.in/web/careers/current-openings"
   },
@@ -45,6 +59,13 @@
   },
   {
    "category": "job",
+   "title": "NHPC ट्रेनी इंजीनियर (GATE)",
+   "detail": "NHPC • 205 पद • B.E./B.Tech • शाम 5 बजे तक",
+   "deadline": "2026-12-26",
+   "link": "https://www.nhpcindia.com/assests/pzi_public/job/details_1795520940_9576.pdf"
+  },
+  {
+   "category": "job",
    "title": "कोस्ट गार्ड असिस्टेंट कमांडेंट",
    "detail": "Indian Coast Guard • 170 पद • स्नातक",
    "deadline": "2026-12-27",
@@ -66,17 +87,45 @@
   },
   {
    "category": "scholarship",
+   "title": "NMMS (राष्ट्रीय मीन्स-कम-मेरिट) स्कॉलरशिप",
+   "detail": "NSP • NMMS पास छात्र",
+   "deadline": "2026-12-31",
+   "link": "https://scholarships.gov.in/All-Scholarships"
+  },
+  {
+   "category": "scholarship",
    "title": "NSP स्कॉलरशिप (CSSS, Pragati, Saksham आदि)",
    "detail": "scholarships.gov.in • केंद्रीय योजनाएँ",
    "deadline": "2026-12-31",
    "link": "https://scholarships.gov.in/All-Scholarships"
   },
   {
+   "category": "scholarship",
+   "title": "PM YASASVI टॉप क्लास स्कूल स्कॉलरशिप",
+   "detail": "NSP • OBC/EBC/DNT छात्र",
+   "deadline": "2026-12-31",
+   "link": "https://scholarships.gov.in/All-Scholarships"
+  },
+  {
    "category": "document",
    "title": "आधार ईमेल अपडेट (फ्री)",
-   "detail": "Aadhaar ऐप से फ्री, सेंटर पर ₹75",
+   "detail": "Aadhaar ऐप से फ्री, बाद में ₹75",
    "deadline": "2026-12-31",
    "link": "https://uidai.gov.in/en/announcements"
+  },
+  {
+   "category": "job",
+   "title": "बैंक ऑफ महाराष्ट्र जनरलिस्ट ऑफिसर",
+   "detail": "BoM • 500 पद • स्नातक + 3 साल बैंक अनुभव",
+   "deadline": "2026-12-31",
+   "link": "https://bankofmaharashtra.bank.in/current-openings"
+  },
+  {
+   "category": "job",
+   "title": "नेशनल सीड्स कॉर्पोरेशन भर्ती",
+   "detail": "NSCL • 177 पद • B.Sc Agri/B.Com/डिप्लोमा",
+   "deadline": "2027-01-08",
+   "link": "https://www.indiaseeds.com/career/2026Rec/RecAdv2026.pdf"
   },
   {
    "category": "job",
@@ -88,7 +137,7 @@
   {
    "category": "job",
    "title": "BPSC कृषि विभाग सहायक निदेशक",
-   "detail": "BPSC • 147 पद • 15 दिसंबर से आवेदन",
+   "detail": "BPSC Advt 17-21/2026 • 147 पद • फीस 11 जन. तक",
    "deadline": "2027-01-12",
    "link": "https://bpsconline.bihar.gov.in/candidate/main"
   },
