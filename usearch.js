@@ -132,17 +132,5 @@
   };
   q.addEventListener("input", function () { clearTimeout(tm); tm = setTimeout(run, 180); });
   q.addEventListener("keydown", function (e) { if (e.key === "Enter" && items.length) { e.preventDefault(); go(0); } });
-  var lb = wrap.querySelector('label[for="q"]'); if (lb) lb.textContent = "🔎 स्मार्ट सर्च: हिंदी, English या Hinglish में लिखें या 🎤 बोलें (गलत स्पेलिंग भी चलेगी)";
-  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if (SR) {
-    var mic = document.createElement("button"); mic.type = "button"; mic.textContent = "🎤 बोलकर खोजें"; mic.className = "btn"; mic.style.cssText = "margin-top:6px;padding:6px 12px;font-size:14px";
-    q.insertAdjacentElement("afterend", mic);
-    mic.onclick = function () {
-      var rec = new SR(); rec.lang = "hi-IN"; rec.interimResults = false; mic.textContent = "🎙️ सुन रहा हूँ…";
-      rec.onresult = function (e) { q.value = e.results[0][0].transcript.replace(/[।.?]/g, ""); run(); };
-      rec.onend = function () { mic.textContent = "🎤 बोलकर खोजें"; };
-      rec.onerror = function () { mic.textContent = "🎤 बोलकर खोजें"; };
-      try { rec.start(); } catch (x) {}
-    };
-  }
+  var lb = wrap.querySelector('label[for="q"]'); if (lb) lb.textContent = "स्मार्ट सर्च: हिंदी, English या Hinglish में लिखें या माइक दबाकर बोलें";
 })();

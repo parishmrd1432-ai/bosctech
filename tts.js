@@ -423,19 +423,19 @@
   if (SR) ["q", "exam-q", "tq"].forEach(function (id) {
     var inp = $(id); if (!inp || inp.dataset.vmic) return; inp.dataset.vmic = "1";
     var w = document.createElement("span"); w.style.cssText = "position:relative;display:block";
-    inp.parentNode.insertBefore(w, inp); w.appendChild(inp); inp.style.paddingRight = "46px";
-    var b = document.createElement("button"); b.type = "button"; b.textContent = "🎤"; b.setAttribute("aria-label", "बोलकर खोजें");
-    b.style.cssText = "position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:#3b2a8a;color:#fff;border-radius:50%;width:34px;height:34px;font-size:16px;cursor:pointer;line-height:1";
+    inp.parentNode.insertBefore(w, inp); w.appendChild(inp); inp.style.paddingRight = "52px";
+    var MIC = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4M8.5 21h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>', STOP = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg>';
+    var b = document.createElement("button"); b.type = "button"; b.className = "x-vmic"; b.innerHTML = MIC; b.setAttribute("aria-label", "बोलकर खोजें"); b.title = "बोलकर खोजें";
     w.appendChild(b);
     var r = null;
     b.onclick = function () {
       if (r) { r.stop(); return; }
       if (window.speechSynthesis) speechSynthesis.cancel();
       r = new SR(); r.lang = "hi-IN"; r.interimResults = true;
-      b.textContent = "⏺"; b.style.background = "#d33"; var ph = inp.placeholder; inp.placeholder = "बोलिए… जैसे: आधार, पैन कार्ड";
+      b.innerHTML = STOP; b.classList.add("rec"); var ph = inp.placeholder; inp.placeholder = "बोलिए… जैसे: आधार, पैन कार्ड";
       r.onresult = function (e) { var t = ""; for (var i = 0; i < e.results.length; i++) t += e.results[i][0].transcript; inp.value = t.replace(/[।.?]$/, ""); inp.dispatchEvent(new Event("input", { bubbles: true })); };
       r.onerror = function (e) { if (e.error === "not-allowed") alert("माइक की अनुमति नहीं मिली। ब्राउज़र सेटिंग में माइक चालू करें।"); };
-      r.onend = function () { r = null; b.textContent = "🎤"; b.style.background = "#3b2a8a"; inp.placeholder = ph; };
+      r.onend = function () { r = null; b.innerHTML = MIC; b.classList.remove("rec"); inp.placeholder = ph; };
       try { r.start(); } catch (x) { r = null; }
     };
   });
