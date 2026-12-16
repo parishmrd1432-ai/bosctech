@@ -386,7 +386,7 @@
   <p class="x-empty" id="services-empty" hidden data-i18n="sv_empty">No service found. Send an enquiry, we will help.</p>
 </section>
         <section class="stats" aria-label="BOSC एक नज़र में">
-          <div class="stat"><span class="stat__fig">58</span><span class="stat__label">Free tools</span></div>
+          <div class="stat"><span class="stat__fig">60</span><span class="stat__label">Free tools</span></div>
           <div class="stat"><span class="stat__fig">64</span><span class="stat__label" data-i18n="st_s">Services</span></div>
           <div class="stat"><span class="stat__fig">₹0</span><span class="stat__label">टूल्स की फीस</span></div>
         </section>
@@ -430,7 +430,7 @@
         <section class="section" id="tools" data-nav="Tools">
           <div class="head">
             <p class="head__eyebrow">Smart Tools</p>
-            <h2>58 टूल्स, सीधे ब्राउज़र में। कार्ड दबाएं, टूल खुलेगा।</h2>
+            <h2>60 टूल्स, सीधे ब्राउज़र में। कार्ड दबाएं, टूल खुलेगा।</h2>
             <p class="head__sub">फोटो और डेटा आपके फोन से बाहर नहीं जाता।</p>
           </div>
           <div class="x-search">
@@ -452,6 +452,7 @@
             <div data-tool="idcard" data-cat="pdf"><p class="x-cat">PDF Tools</p><h3>ID Card Print Maker</h3><p>आधार, वोटर, आयुष्मान, ABHA, DL की PDF/फोटो से असली साइज़ कार्ड प्रिंट शीट।</p><button class="btn" type="button">खोलें</button></div>
             <div data-tool="jpg2pdf" data-cat="pdf"><p class="x-cat">PDF Tools</p><h3>JPG to PDF</h3><p>फोटो से PDF, A4 या फोटो साइज़ पेज।</p><button class="btn" type="button">खोलें</button></div>
             <div data-tool="pdf2jpg" data-cat="pdf"><p class="x-cat">PDF Tools</p><h3>PDF to JPG</h3><p>PDF के पेज 300 DPI तक की फोटो में।</p><button class="btn" type="button">खोलें</button></div>
+            <div data-tool="pdforg" data-cat="pdf"><p class="x-cat">PDF Tools</p><h3>PDF Page Organizer</h3><p>PDF के पेज घुमाएं, हटाएं या क्रम बदलें।</p><button class="btn" type="button">खोलें</button></div>
             <div data-tool="pdfsplit" data-cat="pdf"><p class="x-cat">PDF Tools</p><h3>PDF Splitter</h3><p>चुने पेज निकालें या हर पेज अलग PDF।</p><button class="btn" type="button">खोलें</button></div>
             <div data-tool="pdfwm" data-cat="pdf"><p class="x-cat">PDF Tools</p><h3>PDF Watermark</h3><p>हर पेज पर टेक्स्ट या लोगो, हिंदी में भी।</p><button class="btn" type="button">खोलें</button></div>
             <div data-tool="scan" data-cat="pdf"><p class="x-cat">PDF Tools</p><h3>Cam Scanner</h3><p>टेढ़ी फोटो सीधी, साफ़ स्कैन JPG/PDF।</p><button class="btn" type="button">खोलें</button></div>
@@ -486,6 +487,7 @@
             <div data-tool="bank" data-cat="doc"><p class="x-cat">Document Makers</p><h3>Bank Application</h3><p>ATM, KYC, मोबाइल बदलना, स्टेटमेंट की अर्ज़ी।</p><button class="btn" type="button">खोलें</button></div>
             <div data-tool="affidavit" data-cat="doc"><p class="x-cat">Document Makers</p><h3>Affidavit / Self-declaration</h3><p>नाम, जन्म तिथि, आय या निवास का शपथ पत्र।</p><button class="btn" type="button">खोलें</button></div>
             <div data-tool="rates" data-cat="doc"><p class="x-cat">Document Makers</p><h3>Rate List</h3><p>दुकान की रेट लिस्ट, बड़े अक्षर में प्रिंट।</p><button class="btn" type="button">खोलें</button></div>
+            <div data-tool="land" data-cat="calc"><p class="x-cat">Calculators</p><h3>ज़मीन नाप कनवर्टर</h3><p>डिसमिल, एकड़, हेक्टेयर, वर्ग फुट, वर्ग मीटर, गज आपस में बदलें।</p><button class="btn" type="button">खोलें</button></div>
             <div data-tool="age" data-cat="calc"><p class="x-cat">Calculators</p><h3>Age Calculator</h3><p>किसी भी तारीख पर उम्र साल, महीने, दिन में।</p><button class="btn" type="button">खोलें</button></div>
             <div data-tool="emi" data-cat="calc"><p class="x-cat">Calculators</p><h3>EMI Calculator</h3><p>लोन की मासिक किस्त और कुल ब्याज।</p><button class="btn" type="button">खोलें</button></div>
             <div data-tool="gst" data-cat="calc"><p class="x-cat">Calculators</p><h3>GST Calculator</h3><p>GST जोड़ें या निकालें, CGST/SGST के साथ।</p><button class="btn" type="button">खोलें</button></div>
@@ -703,6 +705,30 @@
         </div>
 
         <!-- PDF Splitter -->
+        <div class="x-tool" data-panel="pdforg" hidden>
+          <p class="x-hint">पेज घुमाएं, हटाएं या नया क्रम दें। खाली छोड़ा तो वो बदलाव नहीं होगा। फाइल आपके फोन/PC से बाहर नहीं जाती।</p>
+          <div class="x-field"><label for="po-file">PDF</label><input class="x-input" type="file" id="po-file" accept="application/pdf,.pdf" /></div>
+          <p class="fineprint" id="po-info"></p>
+          <div class="x-row">
+            <div class="x-field"><label for="po-del">हटाने वाले पेज (जैसे 2,5-6)</label><input class="x-input" id="po-del" type="text" /></div>
+            <div class="x-field"><label for="po-order">नया क्रम (जैसे 3,1,2)</label><input class="x-input" id="po-order" type="text" /></div>
+          </div>
+          <div class="x-row">
+            <div class="x-field"><label for="po-rot">घुमाएं</label><select class="x-input" id="po-rot"><option value="0">नहीं</option><option value="90">90° दाएं</option><option value="180">180°</option><option value="270">90° बाएं</option></select></div>
+            <div class="x-field"><label for="po-rpages">किन पेज को घुमाना (खाली = सब)</label><input class="x-input" id="po-rpages" type="text" /></div>
+          </div>
+          <p class="fineprint">पेज नंबर हमेशा मूल PDF के हिसाब से लिखें।</p>
+          <button class="btn" type="button" id="po-go">PDF बनाएं</button>
+          <div class="x-out" id="po-out"></div>
+        </div>
+        <div class="x-tool" data-panel="land" hidden>
+          <div class="x-row">
+            <div class="x-field"><label for="ld-v">नाप</label><input class="x-input" id="ld-v" type="number" min="0" step="any" value="1" /></div>
+            <div class="x-field"><label for="ld-u">इकाई</label><select class="x-input" id="ld-u"><option value="435.6">डिसमिल</option><option value="43560">एकड़</option><option value="107639.104">हेक्टेयर</option><option value="1">वर्ग फुट</option><option value="10.7639104">वर्ग मीटर</option><option value="9">गज (वर्ग गज)</option></select></div>
+          </div>
+          <div class="x-out" id="ld-out"></div>
+          <p class="fineprint">1 एकड़ = 100 डिसमिल = 43,560 वर्ग फुट; 1 हेक्टेयर = 10,000 वर्ग मीटर। कट्ठा और बीघा हर इलाके में अलग होते हैं, इसलिए नहीं जोड़े; अपने अंचल/रजिस्ट्री ऑफिस से मान पूछें।</p>
+        </div>
         <div class="x-tool" data-panel="pdfsplit" hidden>
           <p class="x-hint">PDF से चुने हुए पेज निकालें, या हर पेज की अलग PDF बनाएं।</p>
           <div class="x-field"><label for="ps-file">PDF</label><input class="x-input" type="file" id="ps-file" accept="application/pdf,.pdf" /></div>

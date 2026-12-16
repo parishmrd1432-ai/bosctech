@@ -37,7 +37,7 @@
     namedate: ["image", "Aa", "Name & Date"], sign: ["pen", "KB", "Sign / Thumb"], resume: ["person", "CV", "Resume / CV"], biodata: ["heart", "", "Biodata"],
     invoice: ["file", "GST", "GST Invoice"], bank: ["bank", "", "Bank Application"], affidavit: ["file", "✓", "Affidavit"], rates: ["tag", "₹", "Rate List"],
     age: ["cal", "", "Age Calculator"], emi: ["calc", "₹", "EMI Calculator"], gst: ["calc", "%", "GST Calculator"], percent: ["calc", "%", "Percentage"],
-    datediff: ["cal", "↔", "Date Difference"], panps: ["person", "PAN", "PAN Photo & Sign"], pvc: ["card", "PVC", "PVC Card Print"], w2p: ["file", "→PDF", "Word to PDF"], bgrm: ["image", "BG", "Background Remover"], jointai: ["person", "2+", "AI Joint Photo"], tts: ["chat", "🔊", "Text Reader"], whatsapp: ["chat", "", "WhatsApp Direct"]
+    datediff: ["cal", "↔", "Date Difference"], panps: ["person", "PAN", "PAN Photo & Sign"], pvc: ["card", "PVC", "PVC Card Print"], w2p: ["file", "→PDF", "Word to PDF"], bgrm: ["image", "BG", "Background Remover"], pdforg: ["file", "↻", "PDF Organizer"], land: ["cal", "m²", "Land Converter"], jointai: ["person", "2+", "AI Joint Photo"], tts: ["chat", "🔊", "Text Reader"], whatsapp: ["chat", "", "WhatsApp Direct"]
   };
   function art(id, cat) {
     var t = T[id] || ["file", "", ""], c = C[cat] || C.util;

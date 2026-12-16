@@ -206,3 +206,47 @@
     }).catch(function (e) { err(out, e); }).then(function () { b3.disabled = false; });
   };
 })();
+
+// ---------- PDF page organizer + land area converter ----------
+(function () {
+  var $ = function (i) { return document.getElementById(i); }, B = window.BT;
+  if (!B || !$("po-go")) return;
+  var N = 0;
+  function pages(str, n) { var out = []; (str || "").split(",").forEach(function (p) { p = p.trim(); if (!p) return; var m = p.split("-"); var a = parseInt(m[0], 10), b = m[1] ? parseInt(m[1], 10) : a; if (!a || !b) return; for (var i = Math.min(a, b); i <= Math.max(a, b); i++) if (i >= 1 && i <= n && out.indexOf(i) < 0) out.push(i); }); return out; }
+  $("po-file").onchange = function () {
+    var f = $("po-file").files[0]; $("po-info").textContent = ""; if (!f) return;
+    B.readBuf(f).then(function (buf) { return B.pdflib().then(function (L) { return L.PDFDocument.load(buf, { ignoreEncryption: true }); }); })
+      .then(function (d) { N = d.getPageCount(); $("po-info").textContent = "इस PDF में " + N + " पेज हैं।"; }).catch(function () { $("po-info").textContent = "PDF नहीं खुली। पासवर्ड वाली हो तो पहले PDF Password Remover चलाएं।"; });
+  };
+  $("po-go").onclick = function () {
+    var out = $("po-out"), f = $("po-file").files[0]; if (!f) return B.say(out, "पहले PDF चुनें।");
+    B.say(out, "बन रही है…");
+    B.readBuf(f).then(function (buf) {
+      return B.pdflib().then(function (L) {
+        return L.PDFDocument.load(buf, { ignoreEncryption: true }).then(function (src) {
+          var n = src.getPageCount(), del = pages($("po-del").value, n), ord = pages($("po-order").value, n), list = [];
+          ord.forEach(function (p) { if (del.indexOf(p) < 0) list.push(p); });
+          for (var i = 1; i <= n; i++) if (list.indexOf(i) < 0 && del.indexOf(i) < 0) list.push(i);
+          if (!list.length) throw new Error("सारे पेज हटा दिए गए, कम से कम एक पेज रखें।");
+          var deg = +$("po-rot").value, rp = $("po-rpages").value.trim() ? pages($("po-rpages").value, n) : null;
+          return L.PDFDocument.create().then(function (dst) {
+            return dst.copyPages(src, list.map(function (p) { return p - 1; })).then(function (cp) {
+              cp.forEach(function (pg, k) { if (deg && (!rp || rp.indexOf(list[k]) >= 0)) pg.setRotation(L.degrees((pg.getRotation().angle + deg) % 360)); dst.addPage(pg); });
+              return dst.save().then(function (bytes) { return [bytes, list.length]; });
+            });
+          });
+        });
+      });
+    }).then(function (r) { out.innerHTML = ""; B.say(out, "तैयार: " + r[1] + " पेज।"); B.dl(out, r[0], "application/pdf", "organized.pdf", "PDF डाउनलोड"); })
+      .catch(function (e) { B.say(out, e.message || "नहीं बन पाया।"); });
+  };
+  // land converter
+  var U = [["डिसमिल", 435.6], ["एकड़", 43560], ["हेक्टेयर", 107639.104], ["वर्ग फुट", 1], ["वर्ग मीटर", 10.7639104], ["गज", 9]];
+  function land() {
+    var v = parseFloat($("ld-v").value), u = +$("ld-u").value, o = $("ld-out");
+    if (!(v >= 0)) { o.textContent = ""; return; }
+    var sq = v * u;
+    o.innerHTML = U.map(function (x) { var r = sq / x[1]; return "<div><b>" + x[0] + ":</b> " + r.toLocaleString("en-IN", { maximumFractionDigits: r < 1 ? 4 : 2 }) + "</div>"; }).join("");
+  }
+  if ($("ld-v")) { $("ld-v").oninput = land; $("ld-u").onchange = land; land(); }
+})();
