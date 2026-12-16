@@ -325,3 +325,6 @@ body.x-tts-tapmode main :is(p,li,h1,h2,h3,h4,td,blockquote,.card,[data-tool]) { 
 .x-tts-mini__x { flex: 0 0 32px !important; width: 32px; height: 32px; display: grid; place-items: center; color: #3b2a8a; font-size: 16px; }
 .x-tts-mini__chips button { min-width: 0; white-space: nowrap; }
 .x-tts-mini__hint { overflow-wrap: anywhere; line-height: 1.45; }
+.x-tts-mini__sl { display: grid; grid-template-columns: auto 1fr; gap: 6px 10px; align-items: center; margin: 8px 0 4px; font-size: 13px; color: #3b2a8a; }
+.x-tts-mini__sl b { font-weight: 600; font-variant-numeric: tabular-nums; }
+.x-tts-mini__sl input[type=range] { width: 100%; accent-color: #1f5fae; height: 18px; margin: 0; }

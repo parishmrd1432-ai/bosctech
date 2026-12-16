@@ -230,7 +230,7 @@
     ["tts-mode", "tm-mode"].forEach(function (id) { var w = $(id); if (w) w.querySelectorAll("button").forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-m") === m); }); });
   }
   if (mini && fab) {
-    fillPersona($("tm-persona"));
+    fillPersona($("tm-persona")); syncSliders();
     $("tm-persona").onchange = function () { setPersona(this.value); };
     $("tm-mode").addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) setMode(b.getAttribute("data-m")); });
     fab.addEventListener("click", function () {
@@ -241,6 +241,13 @@
     $("tm-page").onclick = function () { if (!OK) return alert("यह ब्राउज़र बोलकर पढ़ने का सपोर्ट नहीं करता। Chrome या Edge इस्तेमाल करें।"); setTap(false); readPage(); };
     $("tm-tap").onclick = function () { if (!OK) return; setTap(!tapOn); };
     $("tm-stop").onclick = function () { stop(); };
+    ["rate", "pitch"].forEach(function (k) {
+      var m = $("tm-" + k); if (!m) return;
+      m.oninput = function () {
+        var v = +this.value; pref[k] = v; save(); $("tm-" + k + "v").textContent = v.toFixed(2);
+        var f = $("tts-" + k); if (f) { f.value = v; var fv = $("tts-" + k + "v"); if (fv) fv.textContent = v.toFixed(2); }
+      };
+    });
     $("tm-full").addEventListener("click", function () { mini.hidden = true; setTap(false); fab.setAttribute("aria-expanded", "false"); setFab(false); });
   }
 
@@ -269,7 +276,7 @@
   // ---------- full panel ----------
   function syncSliders() {
     var per = persona();
-    [["tts-rate", "rate", per.r], ["tts-pitch", "pitch", per.p]].forEach(function (a) {
+    [["tts-rate", "rate", per.r], ["tts-pitch", "pitch", per.p], ["tm-rate", "rate", per.r], ["tm-pitch", "pitch", per.p]].forEach(function (a) {
       var r = $(a[0]); if (!r) return;
       r.value = pref[a[1]] != null ? pref[a[1]] : a[2];
       $(a[0] + "v").textContent = (+r.value).toFixed(2);
@@ -293,7 +300,7 @@
     $("tts-hv").onchange = function () { pref.hv = this.value; save(); };
     $("tts-ev").onchange = function () { pref.ev = this.value; save(); };
     ["tts-rate", "tts-pitch"].forEach(function (id) {
-      $(id).oninput = function () { $(id + "v").textContent = (+this.value).toFixed(2); pref[id === "tts-rate" ? "rate" : "pitch"] = this.value; save(); };
+      $(id).oninput = function () { $(id + "v").textContent = (+this.value).toFixed(2); pref[id === "tts-rate" ? "rate" : "pitch"] = this.value; save(); var mm = $(id.replace("tts-", "tm-")); if (mm) { mm.value = this.value; $(mm.id + "v").textContent = (+this.value).toFixed(2); } };
     });
     syncSliders();
     var playText = function (txt) {
