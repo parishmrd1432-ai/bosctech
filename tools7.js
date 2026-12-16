@@ -14,20 +14,7 @@
 
   // ---------- Google Translate (header button, no extra load) ----------
   var gt = $("x-gt");
-  if (gt) gt.onclick = function (e) {
-    e.stopPropagation();
-    var m = $("x-gt-menu");
-    if (m) { m.remove(); return; }
-    m = document.createElement("div"); m.id = "x-gt-menu";
-    m.style.cssText = "position:fixed;top:64px;right:10px;z-index:9999;background:#fff;border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,.2);padding:8px;display:grid;gap:4px;min-width:180px";
-    var L = [["hi", "हिन्दी"], ["en", "English"], ["sat", "ᱥᱟᱱᱛᱟᱲᱤ (ओल चिकी)"], ["sat-Latn", "Santali (Roman)"], ["bn", "বাংলা"], ["or", "ଓଡ଼ିଆ"], ["ur", "اردو"]];
-    var host = location.hostname.replace(/-/g, "--").replace(/\./g, "-");
-    m.innerHTML = '<b style="font-size:13px;padding:4px 6px">🌐 Google Translate</b>' + L.map(function (l) {
-      return '<a target="_blank" rel="noopener" style="padding:8px 10px;border-radius:8px;text-decoration:none;color:#3b2a8a;background:#f4f1ff" href="https://' + host + '.translate.goog' + location.pathname + '?_x_tr_sl=auto&_x_tr_tl=' + l[0] + '&_x_tr_hl=hi">' + l[1] + "</a>";
-    }).join("");
-    document.body.appendChild(m);
-    setTimeout(function () { document.addEventListener("click", function h(ev) { if (!m.contains(ev.target)) { m.remove(); document.removeEventListener("click", h); } }); }, 0);
-  };
+  if (gt) gt.onclick = function () { window.open("https://translate.google.com/?sl=auto&tl=hi&op=translate", "_blank", "noopener"); };
 
   // ---------- PDF password remover ----------
   if ($("pu-go") && B) $("pu-go").onclick = function () {
@@ -175,19 +162,9 @@
       var b = document.querySelector('#tts-mode [data-m="sat"]'); if (b) b.click(); speak(t);
     };
     $("st-hi").onclick = function () {
-      var t = sin.value.trim(); if (!t) { smsg.textContent = "पहले हिन्दी टेक्स्ट लिखें।"; return; }
-      var btn = this; btn.disabled = true; smsg.textContent = "अनुवाद हो रहा है…";
-      fetch("https://translate.googleapis.com/translate_a/single?client=gtx&sl=hi&tl=sat&dt=t&q=" + encodeURIComponent(t.slice(0, 4000)))
-        .then(function (r) { if (!r.ok) throw 0; return r.json(); })
-        .then(function (j) {
-          var ol = (j[0] || []).map(function (x) { return x[0]; }).join("");
-          if (!ol) throw 0;
-          sout.value = o2d(ol) + "\n\n" + ol; smsg.textContent = "✅ संताली (देवनागरी) और नीचे ओल चिकी में। मशीन अनुवाद है, एक बार जांच लें।";
-        })
-        .catch(function () {
-          smsg.innerHTML = 'सीधा अनुवाद नहीं हो सका। <a class="link" target="_blank" rel="noopener" href="https://translate.google.com/?sl=hi&tl=sat&op=translate&text=' + encodeURIComponent(t.slice(0, 4000)) + '">Google Translate में खोलें</a>, ओल चिकी नतीजा कॉपी करके ऊपर डालें और "→ देवनागरी" दबाएँ।';
-        })
-        .then(function () { btn.disabled = false; });
+      var t = o2d(sin.value); if (!t.trim()) { smsg.textContent = "पहले हिन्दी / देवनागरी टेक्स्ट लिखें।"; return; }
+      sout.value = devTo(t, 1) + "\n\n" + devTo(t, 0);
+      smsg.textContent = "✅ ऊपर ओल चिकी, नीचे Roman संताली। यह लिपि बदलाव है, अनुवाद नहीं।";
     };
   }
 
