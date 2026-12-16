@@ -494,7 +494,7 @@
             <div data-tool="panps" data-cat="photo"><p class="x-cat">Photo Tools</p><h3>PAN Photo &amp; Signature</h3><p>Protean (NSDL) साइज़: फोटो 3.5×2.5 cm 20 KB तक, सिग्नेचर 2×4.5 cm 10 KB तक।</p><button class="btn" type="button">खोलें</button></div>
             <div data-tool="pvc" data-cat="pdf"><p class="x-cat">PDF Tools</p><h3>PVC Card Print</h3><p>आगे-पीछे की फोटो से असली PVC कार्ड साइज़ (85.6×54 mm) प्रिंट PDF।</p><button class="btn" type="button">खोलें</button></div>
             <div data-tool="w2p" data-cat="pdf"><p class="x-cat">PDF Tools</p><h3>Word to PDF</h3><p>.docx फाइल खोलकर सीधे PDF में सेव करें।</p><button class="btn" type="button">खोलें</button></div>
-            <div data-tool="bgrm" data-cat="photo"><p class="x-cat">Photo Tools</p><h3>Background Remover</h3><p>सादे (एक रंग के) बैकग्राउंड वाली फोटो का बैकग्राउंड हटाएं या सफेद/नीला करें।</p><button class="btn" type="button">खोलें</button></div>
+            <div data-tool="bgrm" data-cat="photo"><p class="x-cat">Photo Tools</p><h3>AI Background Remover</h3><p>🤖 AI से किसी भी फोटो का बैकग्राउंड हटाएं और सफेद/नीला करें, पासपोर्ट फोटो के लिए बढ़िया।</p><button class="btn" type="button">खोलें</button></div>
             <div data-tool="tts" data-cat="util"><p class="x-cat">Utilities</p><h3>Text Reader (बोलकर पढ़ें)</h3><p>हिंदी/English टेक्स्ट को भारतीय आवाज़ में सुनें।</p><button class="btn" type="button">खोलें</button></div>
             <div data-tool="whatsapp" data-cat="util"><p class="x-cat">Utilities</p><h3>WhatsApp Direct Message</h3><p>नंबर सेव किए बिना WhatsApp मैसेज भेजें।</p><button class="btn" type="button">खोलें</button></div>
             <div data-tool="pdfunlock" data-cat="pdf"><p class="x-cat">PDF Tools</p><h3>PDF Password Remover</h3><p>आधार, बैंक स्टेटमेंट जैसी पासवर्ड वाली PDF को (सही पासवर्ड से) बिना पासवर्ड PDF बनाएं।</p><button class="btn" type="button">खोलें</button></div>
@@ -1410,8 +1410,8 @@
             <div class="x-field"><label for="bg-tol">कितना हटाना है</label><input id="bg-tol" type="range" min="10" max="120" value="45" /></div>
             <div class="x-field"><label for="bg-color">नया बैकग्राउंड</label><select class="x-input" id="bg-color"><option value="none">खाली (PNG)</option><option value="#ffffff">सफेद</option><option value="#4a90e2">नीला</option><option value="#e8eef7">हल्का नीला</option></select></div>
           </div>
-          <p class="fineprint">दीवार या पर्दे जैसे सादे एक रंग के बैकग्राउंड पर अच्छा काम करता है। भीड़ या डिज़ाइन वाले बैकग्राउंड पर नहीं।</p>
-          <button class="btn" type="button" id="bg-go">बैकग्राउंड हटाएं</button>
+          <p class="fineprint">🤖 AI बटन: इंसान की फोटो (पासपोर्ट/सेल्फी) पर किसी भी बैकग्राउंड में काम करता है, फोटो फोन में ही प्रोसेस होती है, कहीं अपलोड नहीं होती। बाल के किनारे थोड़े मुलायम दिख सकते हैं। "सादा" बटन: दीवार/पर्दे जैसे एक रंग के बैकग्राउंड के लिए; "कितना हटाना है" स्लाइडर सिर्फ़ इसी पर लागू।</p>
+          <button class="btn" type="button" id="bg-ai">🤖 AI से हटाएं (किसी भी बैकग्राउंड पर)</button> <button class="btn" type="button" id="bg-go">सादा बैकग्राउंड हटाएं</button>
           <div id="bg-out"></div>
         </div>
         <div class="x-tool" data-panel="tts" hidden>

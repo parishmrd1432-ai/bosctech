@@ -106,3 +106,50 @@
     toBlob(o, "image/png").then(function (b) { dl(out, b, "image/png", "no-background.png", "PNG डाउनलोड"); });
   };
 })();
+
+// ---------- AI background remover (person photos, MediaPipe selfie segmenter; loads only on click) ----------
+(function () {
+  var $ = function (i) { return document.getElementById(i); }, btn = $("bg-ai"); if (!btn) return;
+  var V = "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14", seg = null;
+  function load() {
+    if (seg) return Promise.resolve(seg);
+    return import(V + "/vision_bundle.mjs").then(function (m) {
+      return m.FilesetResolver.forVisionTasks(V + "/wasm").then(function (fs) {
+        return m.ImageSegmenter.createFromOptions(fs, { baseOptions: { modelAssetPath: "https://storage.googleapis.com/mediapipe-models/image_segmenter/selfie_segmenter/float16/latest/selfie_segmenter.tflite", delegate: "CPU" }, runningMode: "IMAGE", outputConfidenceMasks: true, outputCategoryMask: false });
+      });
+    }).then(function (s) { seg = s; return s; });
+  }
+  btn.onclick = function () {
+    var out = $("bg-out"), f = $("bg-file").files[0];
+    if (!f) { out.textContent = "पहले फोटो चुनें।"; return; }
+    btn.disabled = true; out.textContent = "⏳ AI लोड हो रहा है (पहली बार ~2.5 MB)…";
+    var img = new Image(), url = URL.createObjectURL(f);
+    img.onload = function () {
+      var s = Math.min(1, 1600 / Math.max(img.naturalWidth, img.naturalHeight)), W = Math.round(img.naturalWidth * s), H = Math.round(img.naturalHeight * s);
+      var c = document.createElement("canvas"); c.width = W; c.height = H; var x = c.getContext("2d"); x.drawImage(img, 0, 0, W, H);
+      load().then(function (sg) {
+        out.textContent = "⏳ बैकग्राउंड हटाया जा रहा है…";
+        var r = sg.segment(c), ms = r.confidenceMasks || [], mk = ms.length > 1 ? ms[ms.length - 1] : ms[0];
+        if (!mk) throw new Error("no mask");
+        var mw = mk.width, mh = mk.height, a = mk.getAsFloat32Array().slice();
+        ms.forEach(function (q) { q.close && q.close(); });
+        // sanity: corners should be background; if not, mask is inverted
+        var cn = (a[0] + a[mw - 1] + a[(mh - 1) * mw] + a[mh * mw - 1]) / 4, ct = a[Math.floor(mh / 2) * mw + Math.floor(mw / 2)];
+        if (cn > 0.5 && ct < 0.5) for (var j = 0; j < a.length; j++) a[j] = 1 - a[j];
+        var d = x.getImageData(0, 0, W, H), p = d.data;
+        for (var yy = 0; yy < H; yy++) for (var xx = 0; xx < W; xx++) {
+          var v = a[Math.min(mh - 1, Math.floor(yy * mh / H)) * mw + Math.min(mw - 1, Math.floor(xx * mw / W))];
+          v = Math.max(0, Math.min(1, (v - 0.3) / 0.4)); p[(yy * W + xx) * 4 + 3] = Math.round(p[(yy * W + xx) * 4 + 3] * v);
+        }
+        x.putImageData(d, 0, 0);
+        var bgc = $("bg-color").value, o = c;
+        if (bgc !== "none") { o = document.createElement("canvas"); o.width = W; o.height = H; var y = o.getContext("2d"); y.fillStyle = bgc; y.fillRect(0, 0, W, H); y.drawImage(c, 0, 0); }
+        out.innerHTML = ""; var pv = new Image(); pv.src = o.toDataURL("image/png"); pv.style.cssText = "max-width:100%;max-height:320px;border-radius:10px;background:repeating-conic-gradient(#ddd 0 25%,#fff 0 50%) 0 0/16px 16px"; out.appendChild(pv);
+        o.toBlob(function (b) { var l = document.createElement("a"); l.className = "btn"; l.href = URL.createObjectURL(b); l.download = "ai-no-background.png"; l.textContent = "⬇️ PNG डाउनलोड"; l.style.marginTop = "8px"; l.style.display = "inline-block"; out.appendChild(document.createElement("br")); out.appendChild(l); }, "image/png");
+      }).catch(function (e) { out.textContent = "AI नहीं चल पाया (" + (e && e.message || e) + "). इंटरनेट जांचें या सादे बैकग्राउंड वाला बटन आज़माएं।"; })
+        .then(function () { btn.disabled = false; URL.revokeObjectURL(url); });
+    };
+    img.onerror = function () { btn.disabled = false; out.textContent = "फोटो नहीं खुली।"; };
+    img.src = url;
+  };
+})();
