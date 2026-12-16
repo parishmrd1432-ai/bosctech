@@ -240,13 +240,17 @@
     }).then(function (r) { out.innerHTML = ""; B.say(out, "तैयार: " + r[1] + " पेज।"); B.dl(out, r[0], "application/pdf", "organized.pdf", "PDF डाउनलोड"); })
       .catch(function (e) { B.say(out, e.message || "नहीं बन पाया।"); });
   };
-  // land converter
+  // land converter (Jharkhand kattha/dhur/bigha by chosen local standard)
   var U = [["डिसमिल", 435.6], ["एकड़", 43560], ["हेक्टेयर", 107639.104], ["वर्ग फुट", 1], ["वर्ग मीटर", 10.7639104], ["गज", 9]];
+  function kat() { var v = $("ld-std").value; if (v !== "c") return +v; var d = parseFloat($("ld-kd").value); return d > 0 ? d * 435.6 : 0; }
   function land() {
-    var v = parseFloat($("ld-v").value), u = +$("ld-u").value, o = $("ld-out");
+    var v = parseFloat($("ld-v").value), uv = $("ld-u").value, o = $("ld-out"), k = kat();
+    $("ld-kd").parentNode.style.display = $("ld-std").value === "c" ? "" : "none";
     if (!(v >= 0)) { o.textContent = ""; return; }
-    var sq = v * u;
-    o.innerHTML = U.map(function (x) { var r = sq / x[1]; return "<div><b>" + x[0] + ":</b> " + r.toLocaleString("en-IN", { maximumFractionDigits: r < 1 ? 4 : 2 }) + "</div>"; }).join("");
+    var u = uv === "k" ? k : uv === "d" ? k / 20 : uv === "b" ? k * 20 : +uv;
+    if (!u) { o.textContent = "अपना स्थानीय कट्ठा मान डिसमिल में डालें।"; return; }
+    var sq = v * u, list = U.slice(); if (k) list = list.concat([["कट्ठा", k], ["धुर", k / 20], ["बीघा", k * 20]]);
+    o.innerHTML = list.map(function (x) { var r = sq / x[1]; return "<div><b>" + x[0] + ":</b> " + r.toLocaleString("en-IN", { maximumFractionDigits: r < 1 ? 4 : 2 }) + "</div>"; }).join("");
   }
-  if ($("ld-v")) { $("ld-v").oninput = land; $("ld-u").onchange = land; land(); }
+  if ($("ld-v")) { $("ld-v").oninput = land; $("ld-u").onchange = land; $("ld-std").onchange = land; $("ld-kd").oninput = land; land(); }
 })();
