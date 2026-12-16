@@ -318,3 +318,10 @@ body.x-tts-tapmode main :is(p,li,h1,h2,h3,h4,td,blockquote,.card,[data-tool]) { 
 .x-rdbar button.on { background: #fde68a; color: #1f5fae; }
 .x-tts-mini { bottom: 80px !important; }
 @media print { .x-rdbar { display: none; } }
+/* Reader mini panel: keep everything inside */
+.x-tts-mini { box-sizing: border-box; width: min(320px, calc(100vw - 32px)) !important; max-width: calc(100vw - 32px); overflow: hidden; }
+.x-tts-mini * { box-sizing: border-box; min-width: 0; }
+.x-tts-mini__row select { width: auto !important; flex: 1 1 0 !important; max-width: 100%; text-overflow: ellipsis; }
+.x-tts-mini__x { flex: 0 0 32px !important; width: 32px; height: 32px; display: grid; place-items: center; color: #3b2a8a; font-size: 16px; }
+.x-tts-mini__chips button { min-width: 0; white-space: nowrap; }
+.x-tts-mini__hint { overflow-wrap: anywhere; line-height: 1.45; }
