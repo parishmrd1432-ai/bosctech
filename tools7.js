@@ -163,8 +163,8 @@
     };
     $("st-hi").onclick = function () {
       var t = o2d(sin.value); if (!t.trim()) { smsg.textContent = "पहले हिन्दी / देवनागरी टेक्स्ट लिखें।"; return; }
-      sout.value = devTo(t, 1) + "\n\n" + devTo(t, 0);
-      smsg.textContent = "✅ ऊपर ओल चिकी, नीचे Roman संताली। यह लिपि बदलाव है, अनुवाद नहीं।";
+      sout.value = "देवनागरी:\n" + t + "\n\nRoman:\n" + devTo(t, 0) + "\n\nOl Chiki:\n" + devTo(t, 1);
+      smsg.textContent = "✅ क्रम: देवनागरी → Roman → ओल चिकी। यह लिपि बदलाव है, अनुवाद नहीं।";
     };
   }
 
