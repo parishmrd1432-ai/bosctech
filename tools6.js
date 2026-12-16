@@ -178,4 +178,31 @@
       }, "image/jpeg", 0.95);
     }).catch(function (e) { err(out, e); }).then(function () { b2.disabled = false; });
   };
+  // Joint / family photo: 2-4 people, AI cut each, same background, side by side
+  var b3 = $("jt-go");
+  if (b3) b3.onclick = function () {
+    var out = $("jt-out"), fs = Array.prototype.slice.call($("jt-file").files || []);
+    if (fs.length < 2 || fs.length > 4) { out.textContent = "2 से 4 फोटो एक साथ चुनें।"; return; }
+    var size = $("jt-size").value, bgc = $("jt-bg").value, DPI = 300, cm = DPI / 2.54, n = fs.length;
+    var cellW = Math.round(3.5 * cm), cellH = Math.round(4.5 * cm), W, H;
+    if (size === "pp") { W = cellW * n; H = cellH; }
+    else { var dim = size === "5x7" ? [7, 5] : [6, 4]; W = dim[0] * DPI; H = dim[1] * DPI; }
+    b3.disabled = true; out.textContent = "⏳ AI लोड हो रहा है, फिर एक-एक फोटो बनेगी…";
+    var cuts = [], chain = Promise.resolve();
+    fs.forEach(function (f, i) { chain = chain.then(function () { out.textContent = "⏳ फोटो " + (i + 1) + "/" + n + " प्रोसेस हो रही है…"; return readImg(f).then(cut).then(function (r) { cuts.push(r); }); }); });
+    chain.then(function () {
+      var o = document.createElement("canvas"); o.width = W; o.height = H; var g = o.getContext("2d"); g.fillStyle = bgc; g.fillRect(0, 0, W, H);
+      var cw = size === "pp" ? cellW : Math.floor(W * 0.94 / n), chh = size === "pp" ? cellH : Math.min(Math.round(cw * 4.5 / 3.5), Math.round(H * 0.94));
+      cw = size === "pp" ? cw : Math.round(chh * 3.5 / 4.5 * 1.0) > cw ? cw : Math.round(chh * 3.5 / 4.5);
+      var ratio = chh / cw, startX = Math.round((W - cw * n) / 2), y = H - chh;
+      cuts.forEach(function (r, i) {
+        var src = r.c, b = r.box || { x0: 0, y0: 0, x1: src.width - 1, y1: src.height - 1 };
+        var sw = Math.max((b.x1 - b.x0) * 1.05, (b.y1 - b.y0) * 0.75 / ratio), sh = sw * ratio, cx = (b.x0 + b.x1) / 2, top = b.y0 - sh * 0.1;
+        g.drawImage(src, cx - sw / 2, top, sw, sh, startX + i * cw, y, cw, chh);
+      });
+      prev(out, o);
+      var n2 = document.createElement("p"); n2.className = "fineprint"; n2.textContent = "✅ तैयार (" + (size === "pp" ? (3.5 * n) + "×4.5 cm" : size.replace("x", "×") + " इंच") + ", 300 DPI)। प्रिंट करते समय \"Actual size / 100%\" चुनें।"; out.appendChild(n2);
+      dlBtn(out, o, "joint-photo.jpg", "image/jpeg");
+    }).catch(function (e) { err(out, e); }).then(function () { b3.disabled = false; });
+  };
 })();
