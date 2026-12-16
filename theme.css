@@ -309,3 +309,12 @@ body.x-tts-tapmode main :is(p,li,h1,h2,h3,h4,td,blockquote,.card,[data-tool]) { 
 .x-vmic:hover, .x-vmic:focus-visible { transform: translateY(-50%) scale(1.08); }
 .x-vmic.rec { background: linear-gradient(135deg,#ef4444,#f97316); animation: xvm 1s infinite; }
 @keyframes xvm { 0%,100% { box-shadow: 0 0 0 0 rgba(239,68,68,.5); } 50% { box-shadow: 0 0 0 8px rgba(239,68,68,0); } }
+
+/* Reader pill bar, bottom-left */
+.x-jump-tts { display: none !important; }
+.x-rdbar { position: fixed; left: 16px; bottom: 24px; z-index: 36; display: flex; align-items: center; gap: 2px; background: #1f5fae; color: #fff; border-radius: 999px; padding: 4px 6px; box-shadow: 0 10px 24px -8px rgba(1,31,67,.45); font-size: 14px; }
+.x-rdbar button { border: 0; background: transparent; color: #fff; font-size: 16px; line-height: 1; padding: 8px 10px; border-radius: 999px; cursor: pointer; display: grid; place-items: center; }
+.x-rdbar button:hover, .x-rdbar button:focus-visible { background: rgba(255,255,255,.18); }
+.x-rdbar button.on { background: #fde68a; color: #1f5fae; }
+.x-tts-mini { bottom: 80px !important; }
+@media print { .x-rdbar { display: none; } }

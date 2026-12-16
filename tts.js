@@ -166,7 +166,7 @@
   function setFab(on) { var f = $("x-tts-fab"); if (f) f.classList.toggle("on", !!on || !$("x-tts-mini").hidden); }
 
   // ---------- page reading ----------
-  var SKIP = "#panel, .x-tts-mini, script, style, noscript, nav, header, .x-ticker, [aria-hidden='true'], .x-jump, [hidden]";
+  var SKIP = "#panel, .x-tts-mini, .x-rdbar, script, style, noscript, nav, header, .x-ticker, [aria-hidden='true'], .x-jump, [hidden]";
   var BLOCK = "h1,h2,h3,h4,p,li,td,th,blockquote,figcaption,dt,dd,label";
   function visible(el) { return !!(el.offsetParent || el.getClientRects().length) && !el.closest(SKIP); }
   function clean(t) { return (t || "").replace(/\s+/g, " ").trim(); }
@@ -202,7 +202,7 @@
   document.addEventListener("click", function (e) {
     if (!tapOn) return;
     var t = e.target;
-    if (t.closest("#x-tts-mini, #x-tts-fab, .x-jump, #panel, header, nav")) return;
+    if (t.closest("#x-tts-mini, #x-tts-fab, #x-rdbar, .x-jump, #panel, header, nav")) return;
     var el = t.closest(BLOCK + ",.card,[data-tool],a,button") || t;
     if (!el.closest("main")) return;
     var txt = clean(el.innerText || el.textContent);
@@ -242,6 +242,28 @@
     $("tm-tap").onclick = function () { if (!OK) return; setTap(!tapOn); };
     $("tm-stop").onclick = function () { stop(); };
     $("tm-full").addEventListener("click", function () { mini.hidden = true; setTap(false); fab.setAttribute("aria-expanded", "false"); setFab(false); });
+  }
+
+
+  // ---------- Reader pill bar (bottom-left) ----------
+  var rb = $("x-rdbar");
+  if (rb && mini && fab) {
+    var go = rb.querySelector('[data-rd="go"]'), tp = rb.querySelector('[data-rd="tap"]'), SPK = go.innerHTML,
+      STP = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg>', tm = null;
+    var sync = function () {
+      var sp = window.speechSynthesis && (speechSynthesis.speaking || speechSynthesis.pending);
+      go.innerHTML = sp ? STP : SPK; go.title = sp ? "रोकें" : "यह पेज पढ़कर सुनें"; go.classList.toggle("on", !!sp);
+      tp.classList.toggle("on", tapOn); tp.setAttribute("aria-pressed", String(tapOn));
+      if (!sp && !tapOn && tm) { clearInterval(tm); tm = null; }
+    };
+    var watch = function () { sync(); if (!tm) tm = setInterval(sync, 500); };
+    rb.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-rd]"); if (!b) return; var a = b.getAttribute("data-rd");
+      if (a === "go") { if (window.speechSynthesis && (speechSynthesis.speaking || speechSynthesis.pending)) $("tm-stop").click(); else $("tm-page").click(); }
+      else if (a === "tap") $("tm-tap").click();
+      else if (a === "set") { mini.hidden = !mini.hidden; fab.setAttribute("aria-expanded", String(!mini.hidden)); }
+      watch();
+    });
   }
 
   // ---------- full panel ----------
