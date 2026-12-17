@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16",
+ "updated": "2026-12-17",
  "items": [
   {
    "category": "job",
@@ -115,6 +115,20 @@
   },
   {
    "category": "job",
+   "title": "जूनियर ऑफिसर (क्लर्क ग्रेड) भर्ती",
+   "detail": "IBPS द्वारा • शाम 5 बजे तक",
+   "deadline": "2026-12-31",
+   "link": "https://ibpsreg.ibps.in/crnssbloct26/"
+  },
+  {
+   "category": "scholarship",
+   "title": "दिव्यांग छात्र पोस्ट मैट्रिक स्कॉलरशिप",
+   "detail": "NSP • 10वीं के बाद दिव्यांग छात्र",
+   "deadline": "2026-12-31",
+   "link": "https://scholarships.gov.in/All-Scholarships"
+  },
+  {
+   "category": "job",
    "title": "बैंक ऑफ महाराष्ट्र जनरलिस्ट ऑफिसर",
    "detail": "BoM • 500 पद • स्नातक + 3 साल बैंक अनुभव",
    "deadline": "2026-12-31",
@@ -147,6 +161,13 @@
    "detail": "BPSC Advt 22/2026 • 6 पद • गृह विभाग",
    "deadline": "2027-01-14",
    "link": "https://bpsconline.bihar.gov.in/candidate/main"
+  },
+  {
+   "category": "job",
+   "title": "पूर्व रेलवे अप्रेंटिस भर्ती",
+   "detail": "RRC ER • 3304 पद • 10वीं+ITI • 22 दिसंबर से",
+   "deadline": "2027-01-21",
+   "link": "https://www.rrcer.org/"
   },
   {
    "category": "job",
