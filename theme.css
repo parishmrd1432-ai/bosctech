@@ -328,3 +328,7 @@ body.x-tts-tapmode main :is(p,li,h1,h2,h3,h4,td,blockquote,.card,[data-tool]) { 
 .x-tts-mini__sl { display: grid; grid-template-columns: auto 1fr; gap: 6px 10px; align-items: center; margin: 8px 0 4px; font-size: 13px; color: #3b2a8a; }
 .x-tts-mini__sl b { font-weight: 600; font-variant-numeric: tabular-nums; }
 .x-tts-mini__sl input[type=range] { width: 100%; accent-color: #1f5fae; height: 18px; margin: 0; }
+.x-inst-fab { position: fixed; left: 16px; bottom: 76px; z-index: 36; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(31,95,174,.18); background: rgba(255,255,255,.72); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); color: #1f5fae; display: grid; place-items: center; cursor: pointer; box-shadow: 0 6px 18px -10px rgba(1,31,67,.35); }
+.x-inst-fab:hover, .x-inst-fab:focus-visible { background: rgba(31,95,174,.1); }
+.x-inst-fab[hidden] { display: none; }
+@media print { .x-inst-fab { display: none; } }
