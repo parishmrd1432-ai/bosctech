@@ -1,20 +1,6 @@
 {
- "updated": "2026-12-18",
+ "updated": "2026-12-19",
  "items": [
-  {
-   "category": "job",
-   "title": "UPSC Advt 14/2026 Specialist Grade III",
-   "detail": "UPSC • 8 पद • शाम 6 बजे तक",
-   "deadline": "2026-12-18",
-   "link": "https://upsc.gov.in/uploads/2026/11/AdvtNo-14-2026-Engl-271126.pdf"
-  },
-  {
-   "category": "job",
-   "title": "वायुसेना AFCAT 01/2027",
-   "detail": "IAF • 284 पद • स्नातक • रात 11:30 तक",
-   "deadline": "2026-12-18",
-   "link": "https://afcat.edcil.co.in/"
-  },
   {
    "category": "job",
    "title": "EXIM बैंक MT और मैनेजर भर्ती",
@@ -150,6 +136,13 @@
   },
   {
    "category": "job",
+   "title": "इंडियन नेवी 10+2 B.Tech कैडेट एंट्री",
+   "detail": "Indian Navy • 60 पद • 12वीं PCM + JEE Main 2026",
+   "deadline": "2027-01-11",
+   "link": "https://www.joinindiannavy.gov.in/"
+  },
+  {
+   "category": "job",
    "title": "BPSC कृषि विभाग सहायक निदेशक",
    "detail": "BPSC Advt 17-21/2026 • 147 पद • फीस 11 जन. तक",
    "deadline": "2027-01-12",
@@ -161,6 +154,13 @@
    "detail": "BPSC Advt 22/2026 • 6 पद • गृह विभाग",
    "deadline": "2027-01-14",
    "link": "https://bpsconline.bihar.gov.in/candidate/main"
+  },
+  {
+   "category": "job",
+   "title": "SECR बिलासपुर स्पोर्ट्स कोटा भर्ती",
+   "detail": "RRC SECR • 46 पद • 19 दिसंबर से",
+   "deadline": "2027-01-18",
+   "link": "https://secr.indianrailways.gov.in/"
   },
   {
    "category": "job",

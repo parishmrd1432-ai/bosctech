@@ -1,13 +1,6 @@
 {
- "updated": "2026-12-18",
+ "updated": "2026-12-19",
  "jharkhand": [
-  {
-   "title": "बोकारो होमगार्ड (गृह रक्षक) नामांकन",
-   "org": "झारखंड गृह रक्षा वाहिनी, बोकारो",
-   "posts": "199 पद",
-   "deadline": "2026-12-18",
-   "link": "https://recruitment.jharkhand.gov.in/"
-  },
   {
    "title": "IIT (ISM) धनबाद टेक्निकल ऑफिसर भर्ती",
    "org": "IIT (ISM) Dhanbad",
@@ -49,30 +42,17 @@
    "posts": "",
    "deadline": "2027-01-15",
    "link": "https://www.aiimsdeoghar.edu.in/"
+  },
+  {
+   "title": "NUSRL रांची असिस्टेंट इंजीनियर, हेड HR व अन्य (कॉन्ट्रैक्ट)",
+   "org": "NUSRL रांची",
+   "posts": "8 पद",
+   "deadline": "2027-01-19",
+   "link": "https://nusrlranchi.ac.in/recruitment-career/",
+   "added": "2026-12-19"
   }
  ],
  "central": [
-  {
-   "title": "वायुसेना AFCAT 01/2027",
-   "org": "Indian Air Force",
-   "posts": "284 पद",
-   "deadline": "2026-12-18",
-   "link": "https://afcat.edcil.co.in/"
-  },
-  {
-   "title": "UPSC Advt 14/2026 स्पेशलिस्ट ग्रेड III",
-   "org": "UPSC",
-   "posts": "8 पद",
-   "deadline": "2026-12-18",
-   "link": "https://upsc.gov.in/uploads/2026/11/AdvtNo-14-2026-Engl-271126.pdf"
-  },
-  {
-   "title": "HURL इंजीनियर, मैनेजर व अन्य पद",
-   "org": "HURL",
-   "posts": "80 पद",
-   "deadline": "2026-12-18",
-   "link": "https://hurl.net.in/"
-  },
   {
    "title": "NLC इंडिया एग्जीक्यूटिव भर्ती (Advt 11/2026)",
    "org": "NLC India",
@@ -249,6 +229,14 @@
    "link": "https://bankofmaharashtra.bank.in/current-openings"
   },
   {
+   "title": "ASRB ICAR टेक्निकल असिस्टेंट (T-3) व सीनियर टेक्निकल असिस्टेंट (T-4)",
+   "org": "ASRB",
+   "posts": "1393 पद",
+   "deadline": "2026-12-31",
+   "link": "https://asrb.gov.in/",
+   "added": "2026-12-19"
+  },
+  {
    "title": "UPSC Advt 15/2026 असिस्टेंट लेजिस्लेटिव काउंसल",
    "org": "UPSC",
    "posts": "8 पद",
@@ -312,6 +300,14 @@
    "link": "https://aiimsnagpur.edu.in/"
   },
   {
+   "title": "इंडियन नेवी 10+2 B.Tech कैडेट एंट्री (जुलाई 2027)",
+   "org": "Indian Navy",
+   "posts": "60 पद",
+   "deadline": "2027-01-11",
+   "link": "https://www.joinindiannavy.gov.in/",
+   "added": "2026-12-19"
+  },
+  {
    "title": "BSF डिप्टी कमांडेंट (पायलट) भर्ती",
    "org": "BSF Air Wing",
    "posts": "6 पद",
@@ -338,6 +334,14 @@
    "posts": "1167 पद",
    "deadline": "2027-01-15",
    "link": "https://rectt.bsf.gov.in/"
+  },
+  {
+   "title": "SECR बिलासपुर स्पोर्ट्स कोटा भर्ती",
+   "org": "RRC SECR",
+   "posts": "46 पद",
+   "deadline": "2027-01-18",
+   "link": "https://secr.indianrailways.gov.in/",
+   "added": "2026-12-19"
   },
   {
    "title": "ISI अप्रेंटिस (लाइब्रेरी साइंस, इलेक्ट्रिकल)",
