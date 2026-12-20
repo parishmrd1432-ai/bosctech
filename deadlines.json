@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19",
+ "updated": "2026-12-20",
  "items": [
   {
    "category": "job",
@@ -25,14 +25,14 @@
   {
    "category": "job",
    "title": "UPSC CDS (I) 2027",
-   "detail": "UPSC • 451 पद • स्नातक",
+   "detail": "UPSC • 451 पद • स्नातक • शाम 6 बजे तक",
    "deadline": "2026-12-22",
    "link": "https://upsconline.nic.in/"
   },
   {
    "category": "job",
    "title": "UPSC NDA & NA (I) 2027",
-   "detail": "UPSC • 394 पद • 12वीं पास",
+   "detail": "UPSC • 394 पद • 12वीं पास • शाम 6 बजे तक",
    "deadline": "2026-12-22",
    "link": "https://upsconline.nic.in/"
   },
@@ -72,6 +72,13 @@
    "link": "https://bpsconline.bihar.gov.in/candidate/main"
   },
   {
+   "category": "job",
+   "title": "ICAR टेक्निकल असिस्टेंट (T-3/T-4)",
+   "detail": "ASRB • 1393 पद • स्नातक/डिप्लोमा • तारीख बढ़ी",
+   "deadline": "2026-12-31",
+   "link": "https://asrb.gov.in/UserDocs/__/__3039bf87-5ed1-4316-b9a9-89820b1b0582_doc01689820261217193516_.pdf"
+  },
+  {
    "category": "scholarship",
    "title": "NMMS (राष्ट्रीय मीन्स-कम-मेरिट) स्कॉलरशिप",
    "detail": "NSP • NMMS पास छात्र",
@@ -97,7 +104,7 @@
    "title": "आधार ईमेल अपडेट (फ्री)",
    "detail": "Aadhaar ऐप से फ्री, बाद में ₹75",
    "deadline": "2026-12-31",
-   "link": "https://uidai.gov.in/en/announcements"
+   "link": "https://uidai.gov.in/images/OM_dated_18-06-2026.pdf"
   },
   {
    "category": "job",
@@ -118,7 +125,7 @@
    "title": "बैंक ऑफ महाराष्ट्र जनरलिस्ट ऑफिसर",
    "detail": "BoM • 500 पद • स्नातक + 3 साल बैंक अनुभव",
    "deadline": "2026-12-31",
-   "link": "https://bankofmaharashtra.bank.in/current-openings"
+   "link": "https://ibpsreg.ibps.in/bomgeooct26/"
   },
   {
    "category": "job",
@@ -174,7 +181,7 @@
    "title": "BPSC अन्वेषण एवं उत्खनन पदाधिकारी",
    "detail": "BPSC Advt 27/2026 • 2 पद • 23 दिसंबर से",
    "deadline": "2027-01-22",
-   "link": "https://bpsc.bihar.gov.in/wp-content/uploads/BPSC_content/Notices/Important-Notice-272026-Exploration-Excavation-Officer-Art-Culture-Dept_BPSC-20261207-k1n7fl.pdf"
+   "link": "https://bpsc.bihar.gov.in/wp-content/uploads/BPSC_content/Notices/Advertisement-272026-Exploration-Excavation-Officer-Art-Culture-Dept_BPSC-20261207-1oeckq.pdf"
   },
   {
    "category": "job",
