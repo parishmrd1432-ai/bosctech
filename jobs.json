@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21",
+ "updated": "2026-12-22",
  "jharkhand": [
   {
    "title": "CCL अप्रेंटिस भर्ती 2026-27",
@@ -46,27 +46,6 @@
   }
  ],
  "central": [
-  {
-   "title": "RCF टेक्नीशियन ट्रेनी व इक्विपमेंट अटेंडेंट",
-   "org": "RCF",
-   "posts": "56 पद",
-   "deadline": "2026-12-21",
-   "link": "https://www.rcfltd.com/"
-  },
-  {
-   "title": "नारियल विकास बोर्ड LDC, फील्ड ऑफिसर व अन्य",
-   "org": "Coconut Development Board",
-   "posts": "35 पद",
-   "deadline": "2026-12-21",
-   "link": "https://www.coconutboard.gov.in/"
-  },
-  {
-   "title": "CSIR MTS व ड्राइवर भर्ती (R&A/02/2026)",
-   "org": "CSIR",
-   "posts": "29 पद",
-   "deadline": "2026-12-21",
-   "link": "https://www.csir.res.in/"
-  },
   {
    "title": "SSC स्टेनोग्राफर ग्रेड C LDCE (विभागीय)",
    "org": "SSC",
@@ -307,6 +286,14 @@
    "posts": "52 पद",
    "deadline": "2027-01-21",
    "link": "https://www.isical.ac.in/"
+  },
+  {
+   "title": "पूर्व रेलवे (RRC ER) एक्ट अप्रेंटिस भर्ती",
+   "org": "RRC Eastern Railway",
+   "posts": "3304 पद",
+   "deadline": "2027-01-21",
+   "link": "https://www.rrcer.org/",
+   "added": "2026-12-22"
   },
   {
    "title": "PGIMER चंडीगढ़ ग्रुप B व C भर्ती",
