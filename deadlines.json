@@ -1,20 +1,6 @@
 {
- "updated": "2026-12-22",
+ "updated": "2026-12-23",
  "items": [
-  {
-   "category": "job",
-   "title": "UPSC CDS (I) 2027",
-   "detail": "UPSC • 451 पद • स्नातक • शाम 6 बजे तक",
-   "deadline": "2026-12-22",
-   "link": "https://upsconline.nic.in/"
-  },
-  {
-   "category": "job",
-   "title": "UPSC NDA & NA (I) 2027",
-   "detail": "UPSC • 394 पद • 12वीं पास • शाम 6 बजे तक",
-   "deadline": "2026-12-22",
-   "link": "https://upsconline.nic.in/"
-  },
   {
    "category": "job",
    "title": "RBI ग्रेड A ऑफिसर भर्ती",
@@ -82,6 +68,20 @@
    "category": "scholarship",
    "title": "PM YASASVI टॉप क्लास स्कूल स्कॉलरशिप",
    "detail": "NSP • OBC/EBC/DNT छात्र",
+   "deadline": "2026-12-31",
+   "link": "https://scholarships.gov.in/All-Scholarships"
+  },
+  {
+   "category": "job",
+   "title": "SBI स्पेशलिस्ट ऑफिसर (कॉन्ट्रैक्ट)",
+   "detail": "SBI • Advt CRPD/SCO/2026-27/33",
+   "deadline": "2026-12-31",
+   "link": "https://recruitment.sbi.bank.in/crpd-sco-2026-27-33/apply"
+  },
+  {
+   "category": "scholarship",
+   "title": "SC/OBC फ्री कोचिंग योजना",
+   "detail": "NSP • SC/OBC व PM CARES बच्चे",
    "deadline": "2026-12-31",
    "link": "https://scholarships.gov.in/All-Scholarships"
   },
@@ -158,7 +158,7 @@
   {
    "category": "job",
    "title": "पूर्व रेलवे अप्रेंटिस भर्ती",
-   "detail": "RRC ER • 3304 पद • 10वीं+ITI • 22 दिसंबर से",
+   "detail": "RRC ER • 3304 पद • 10वीं+ITI",
    "deadline": "2027-01-21",
    "link": "https://www.rrcer.org/"
   },
@@ -182,6 +182,13 @@
    "detail": "myAadhaar पर फ्री, सेंटर पर ₹75",
    "deadline": "2027-06-14",
    "link": "https://myaadhaar.uidai.gov.in/du"
+  },
+  {
+   "category": "document",
+   "title": "बच्चों का आधार बायोमेट्रिक अपडेट (फ्री)",
+   "detail": "5-17 साल • आधार सेंटर पर फ्री, बाद में ₹125",
+   "deadline": "2027-09-30",
+   "link": "https://backend.uidai.gov.in/get/files/media/document/2026-09/Extn-of-MBU-fee-waiver.pdf"
   }
  ]
 }

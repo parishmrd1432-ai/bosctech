@@ -1,13 +1,6 @@
 {
- "updated": "2026-12-22",
+ "updated": "2026-12-23",
  "jharkhand": [
-  {
-   "title": "CCL अप्रेंटिस भर्ती 2026-27",
-   "org": "Central Coalfields Ltd (CCL)",
-   "posts": "1181 पद",
-   "deadline": "2026-12-22",
-   "link": "https://www.centralcoalfields.in/"
-  },
   {
    "title": "वित्त विभाग PMU प्रोग्राम डायरेक्टर भर्ती",
    "org": "Finance Dept, Govt of Jharkhand",
@@ -21,6 +14,14 @@
    "posts": "5 पद",
    "deadline": "2027-01-02",
    "link": "https://www.jutranchi.ac.in/"
+  },
+  {
+   "title": "रांची यूनिवर्सिटी ग्रेजुएट अप्रेंटिस",
+   "org": "Ranchi University",
+   "posts": "123 पद",
+   "deadline": "2027-01-05",
+   "link": "https://dhteapprenticeship.jharkhand.gov.in",
+   "added": "2026-12-23"
   },
   {
    "title": "CSIR-NML जमशेदपुर टेक्नीशियन भर्ती",
@@ -46,34 +47,6 @@
   }
  ],
  "central": [
-  {
-   "title": "SSC स्टेनोग्राफर ग्रेड C LDCE (विभागीय)",
-   "org": "SSC",
-   "posts": "320 पद",
-   "deadline": "2026-12-22",
-   "link": "https://ssc.gov.in/"
-  },
-  {
-   "title": "UPSC CDS (I) 2027",
-   "org": "UPSC",
-   "posts": "451 पद",
-   "deadline": "2026-12-22",
-   "link": "https://upsconline.nic.in/"
-  },
-  {
-   "title": "UPSC NDA & NA (I) 2027",
-   "org": "UPSC",
-   "posts": "394 पद",
-   "deadline": "2026-12-22",
-   "link": "https://upsconline.nic.in/"
-  },
-  {
-   "title": "RITES असिस्टेंट मैनेजर (इलेक्ट्रिकल)",
-   "org": "RITES",
-   "posts": "20 पद",
-   "deadline": "2026-12-22",
-   "link": "https://www.rites.com/"
-  },
   {
    "title": "RBI ग्रेड A ऑफिसर भर्ती",
    "org": "RBI",
@@ -172,6 +145,22 @@
    "deadline": "2026-12-31",
    "link": "https://asrb.gov.in/",
    "added": "2026-12-19"
+  },
+  {
+   "title": "जूनियर ऑफिसर (क्लर्क ग्रेड) भर्ती",
+   "org": "IBPS",
+   "posts": "",
+   "deadline": "2026-12-31",
+   "link": "https://ibpsreg.ibps.in/crnssbloct26/",
+   "added": "2026-12-23"
+  },
+  {
+   "title": "स्पेशलिस्ट ऑफिसर (कॉन्ट्रैक्ट) Advt CRPD/SCO/2026-27/33",
+   "org": "SBI",
+   "posts": "",
+   "deadline": "2026-12-31",
+   "link": "https://recruitment.sbi.bank.in/crpd-sco-2026-27-33/apply",
+   "added": "2026-12-23"
   },
   {
    "title": "UPSC Advt 15/2026 असिस्टेंट लेजिस्लेटिव काउंसल",
